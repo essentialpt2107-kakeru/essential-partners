@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 3点セットのお申し込みと、はじめの設定アンケート（?c=担当コード）。担当者が送るリンクから開く。検索結果には出さない -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="3点セットのお申し込みと、はじめの設定アンケートです。答えをもとに、お店専用の設定を自動で作ります。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="はじめの設定アンケート">
+<meta property="og:description" content="3点セットのお申し込みと、はじめの設定アンケートです。答えをもとに、お店専用の設定を自動で作ります。">
+<title>はじめの設定アンケート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+/* 白とうすいミント・ロゴの青緑・細い明朝（美yond の資料・治療院向け体験デモと同じ見た目の決まり） */
+:root{
+  --bg:#FBFCFC;
+  --mint:#EDF5F4;
+  --teal:#0A6F6C;
+  --teal-line:#0ABAB5;
+  --ink:#1F2726;
+  --sub:#5F6B6A;
+  --line:#DCE7E6;
+  --warn:#A8433A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:var(--bg);
+  line-height:1.8;font-size:15.5px;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+a{color:var(--teal)}
+
+.wrap{max-width:620px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--line);background:#fff}
+header .wrap{padding-top:34px;padding-bottom:26px}
+.eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:15px;letter-spacing:.12em;color:var(--teal)}
+h1{font-family:"Shippori Mincho",serif;font-weight:500;font-size:27px;letter-spacing:.12em;line-height:1.5;margin-top:4px}
+.lead{color:var(--sub);font-size:14.5px;margin-top:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:13px;color:var(--sub)}
+.meta b{font-weight:500;color:var(--ink)}
+.demo{background:#FFF7E8;border-bottom:1px solid #F0DDB5;color:#7A5A1E;font-size:13px;padding:10px 18px;text-align:center}
+
+main .wrap{padding-top:10px;padding-bottom:60px}
+section{padding:30px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-head .no{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--teal)}
+h2{font-family:"Shippori Mincho",serif;font-weight:500;font-size:20px;letter-spacing:.1em}
+.sec-note{font-size:13px;color:var(--sub);margin-bottom:8px}
+
+.field{padding:16px 0}
+.field + .field{border-top:1px dashed var(--line)}
+label.q,.q{display:block;font-weight:500;font-size:15px}
+.req,.opt{display:inline-block;font-size:11px;letter-spacing:.08em;margin-left:8px;padding:1px 7px;border-radius:2px;vertical-align:2px;font-weight:500}
+.req{color:#fff;background:var(--teal)}
+.opt{color:var(--sub);border:1px solid var(--line)}
+.help{font-size:12.5px;color:var(--sub);margin-top:2px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{
+  width:100%;margin-top:8px;padding:12px 13px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:16px;line-height:1.6;
+  transition:border-color .15s, box-shadow .15s}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal-line);box-shadow:0 0 0 3px rgba(10,186,181,.14)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;transition:all .15s}
+.chips input:checked + span{border-color:var(--teal);background:var(--mint);color:var(--teal);font-weight:500}
+.chips input:focus-visible + span{box-shadow:0 0 0 3px rgba(10,186,181,.25)}
+.field.bad input,.field.bad textarea,.field.bad select,.field.bad .chips span{border-color:var(--warn)}
+.err{display:none;color:var(--warn);font-size:13px;margin-top:6px}
+.field.bad .err{display:block}
+.clinic-note{display:none;margin-top:10px;font-size:12.5px;color:var(--sub);background:var(--mint);padding:10px 12px;border-radius:6px}
+.clinic-note.on{display:block}
+
+.price{margin:18px 0 6px;padding:18px 16px;background:var(--mint);border-radius:8px}
+.price .big{font-family:"Shippori Mincho",serif;font-size:22px;letter-spacing:.06em}
+.price .big b{font-size:30px;font-weight:600;color:var(--teal)}
+.price p{font-size:13.5px;color:var(--sub);margin-top:4px}
+.agree{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14.5px}
+.agree input{width:22px;height:22px;margin-top:3px;accent-color:var(--teal);flex:none}
+
+.submit{margin-top:26px}
+.btn{display:block;width:100%;padding:16px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:16px;letter-spacing:.12em;transition:opacity .15s}
+.btn:disabled{opacity:.55;cursor:default}
+.after{font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px}
+.formerr{display:none;margin-top:14px;padding:12px 14px;border:1px solid var(--warn);color:var(--warn);border-radius:6px;font-size:14px}
+.formerr.on{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.panel{padding:70px 0;text-align:center}
+.panel h2{font-size:21px;line-height:1.7}
+.panel p{color:var(--sub);font-size:14px;margin-top:12px}
+.spinner{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--teal);margin:0 auto 20px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center;font-size:12px;color:var(--sub);letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>これは見本です。送っても、お店は作られません。</div>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Getting started</div>
+    <h1>はじめの設定アンケート</h1>
+    <p class="lead">3点セット（口コミ強化システム × SPINDLE × GBP連携）のお申し込みと、はじめの設定をこのページで行います。いただいた答えをもとに、お店専用の設定を自動で作ります。</p>
+    <div class="meta"><span>所要 <b>5分ほど</b></span><span id="repLine" hidden>担当 <b id="repName"></b></span><span><b>あとから直せます</b></span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <!-- 担当者のリンクで開いていないとき -->
+    <div class="panel" id="noCode" hidden>
+      <h2>このページは、担当者からお送りした<br>申し込みのリンクから開いてください</h2>
+      <p>リンクが開けないときは、担当者にお知らせください。</p>
+    </div>
+    <div class="panel" id="loading">
+      <div class="spinner"></div>
+      <p>読み込んでいます…</p>
+    </div>
+    <div class="panel" id="sending" hidden>
+      <div class="spinner"></div>
+      <h2>お店専用の設定を作っています</h2>
+      <p>このままお待ちください（10秒ほど）。</p>
+    </div>
+
+    <form id="form" novalidate hidden autocomplete="on">
+      <section>
+        <div class="sec-head"><span class="no">i.</span><h2>お店のこと</h2></div>
+        <div class="field" data-f="name">
+          <label class="q" for="name">店名<span class="req">必須</span></label>
+          <input type="text" id="name" maxlength="60" autocomplete="organization" placeholder="例）サロン ビヨンド">
+          <div class="err">店名を入れてください。</div>
+        </div>
+        <div class="field" data-f="kind">
+          <div class="q">業種<span class="req">必須</span></div>
+          <div class="chips" id="kind"></div>
+          <div class="clinic-note" id="clinicNote">治療院は、広告に書けることが法律で限られています。AI が作る文章は、効果を書かない形で作ります。</div>
+          <div class="err">業種を選んでください。</div>
+        </div>
+        <div class="field" data-f="kindDetail">
+          <label class="q" for="kindDetail">業種をくわしく<span class="opt" id="kindDetailTag">任意</span></label>
+          <p class="help">例）地中海料理・ナチュラルワイン、まつげパーマ専門</p>
+          <input type="text" id="kindDetail" maxlength="60">
+          <div class="err">「その他」のときは、業種を書いてください。</div>
+        </div>
+        <div class="field" data-f="area">
+          <label class="q" for="area">地域・最寄り駅<span class="req">必須</span></label>
+          <input type="text" id="area" maxlength="80" placeholder="例）二子玉川駅 東口から徒歩3分">
+          <div class="err">地域か最寄り駅を入れてください。</div>
+        </div>
+        <div class="field" data-f="person">
+          <label class="q" for="person">ご担当者のお名前<span class="req">必須</span></label>
+          <input type="text" id="person" maxlength="40" autocomplete="name">
+          <div class="err">お名前を入れてください。</div>
+        </div>
+        <div class="field" data-f="email">
+          <label class="q" for="email">メールアドレス<span class="req">必須</span></label>
+          <p class="help">設定のご案内と、低い評価のアンケートのお知らせが届きます。</p>
+          <input type="email" id="email" maxlength="120" autocomplete="email" inputmode="email">
+          <div class="err">メールアドレスの形をご確認ください。</div>
+        </div>
+        <div class="field" data-f="tel">
+          <label class="q" for="tel">電話番号<span class="opt">任意</span></label>
+          <p class="help">担当者からご連絡するときに使います。</p>
+          <input type="tel" id="tel" maxlength="30" autocomplete="tel" inputmode="tel">
+          <div class="err">電話番号の形をご確認ください。</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="no">ii.</span><h2>メニューとお店の強み</h2></div>
+        <div class="field" data-f="menus">
+          <label class="q" for="menus">主なメニュー<span class="req">必須</span></label>
+          <p class="help">1行に1つ。3〜10個ほど。お客様のアンケートで「受けたメニュー」として選べるようになります。</p>
+          <textarea id="menus" rows="4" placeholder="例）&#10;毛穴洗浄フェイシャル&#10;小顔リフト&#10;ボディトリートメント"></textarea>
+          <div class="err">メニューを1つ以上入れてください。</div>
+        </div>
+        <div class="field" data-f="strengths">
+          <label class="q" for="strengths">お店の強み・こだわり<span class="req">必須</span></label>
+          <p class="help">2〜3行で。AI が投稿や説明文を書くときの材料になります。書いていないこと（実績・資格・料金など）は書き足しません。</p>
+          <textarea id="strengths" rows="3" placeholder="例）完全個室で、毛穴ケアと肌質改善が得意。仕事帰りに寄れるよう22時まで。"></textarea>
+          <div class="err">強みを少しだけ書いてください。</div>
+        </div>
+        <div class="field">
+          <label class="q" for="customers">よく来られるお客様<span class="opt">任意</span></label>
+          <p class="help">年代・お悩み・目的など。</p>
+          <textarea id="customers" rows="2" placeholder="例）20代後半〜30代の会社員。毛穴や肌荒れの相談が多い。"></textarea>
+        </div>
+        <div class="field">
+          <label class="q" for="staff">担当スタッフのお名前<span class="opt">任意</span></label>
+          <p class="help">1行に1人。入れると、アンケートで「担当」を選んでもらえます（空なら聞きません）。</p>
+          <textarea id="staff" rows="2"></textarea>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="no">iii.</span><h2>言葉づかい</h2></div>
+        <p class="sec-note">口コミへの返信・投稿の下書きを、お店の雰囲気に合わせます。</p>
+        <div class="field">
+          <div class="q">お店の雰囲気に近いもの<span class="opt">任意</span></div>
+          <div class="chips" id="tone"></div>
+        </div>
+        <div class="field">
+          <div class="q">投稿の絵文字<span class="opt">任意</span></div>
+          <div class="chips" id="emoji"></div>
+        </div>
+        <div class="field">
+          <label class="q" for="wanted">検索で見つけてほしい言葉<span class="opt">任意</span></label>
+          <p class="help">例）二子玉川 フェイシャル。お店が書く文章（返信・投稿・説明文）に使う言葉の材料です。お客様に口コミへ書いてもらうものではありません。</p>
+          <input type="text" id="wanted" maxlength="300">
+        </div>
+        <div class="field">
+          <label class="q" for="avoid">使ってほしくない言葉<span class="opt">任意</span></label>
+          <p class="help">1行に1つ。例）激安</p>
+          <textarea id="avoid" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label class="q" for="replies">いつもの口コミへの返信<span class="opt">任意</span></label>
+          <p class="help">あれば1〜3件そのまま貼ってください。返信の下書きが、その書き方に合わせます。</p>
+          <textarea id="replies" rows="3"></textarea>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="no">iv.</span><h2>Google と SNS</h2></div>
+        <div class="field" data-f="reviewUrl">
+          <label class="q" for="reviewUrl">Google の口コミのリンク<span class="opt">任意</span></label>
+          <p class="help">Googleビジネスプロフィールの「口コミを増やす」で出るリンク（https:// で始まるもの）。わからなければ空で大丈夫です。あとで一緒に入れます。</p>
+          <input type="url" id="reviewUrl" maxlength="500" inputmode="url" placeholder="https://g.page/r/…/review">
+          <div class="err">https:// で始まるリンクを貼ってください。</div>
+        </div>
+        <div class="field" data-f="talk">
+          <label class="q" for="talk">お客様が直接相談できる先<span class="opt">任意</span></label>
+          <p class="help">LINE 公式アカウントの友だち追加のリンクか、電話番号。低い評価のお客様に「お店に直接相談する」を案内します。</p>
+          <input type="text" id="talk" maxlength="300" placeholder="例）https://lin.ee/… または 03-1234-5678">
+          <div class="err">https:// で始まるリンクか、電話番号を入れてください。</div>
+        </div>
+        <div class="field" data-f="instagram">
+          <label class="q" for="instagram">Instagram のアカウント名<span class="opt">任意</span></label>
+          <p class="help">@ のあとの名前。SPINDLE につなぐときに使います。</p>
+          <input type="text" id="instagram" maxlength="80" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例）salon_beyond">
+          <div class="err">英数字・ピリオド・アンダーバーの名前を入れてください。</div>
+        </div>
+        <div class="field">
+          <label class="agree" style="margin-top:0"><input type="checkbox" id="threads"><span>Threads も使う</span></label>
+        </div>
+        <div class="field" data-f="mac">
+          <div class="q">Mac をお持ちですか<span class="req">必須</span></div>
+          <p class="help">SPINDLE と GBP連携は Mac で動きます（予約投稿は Mac の電源が入っている間に出ます）。</p>
+          <div class="chips" id="mac"></div>
+          <div class="err">どれか1つ選んでください。</div>
+        </div>
+        <div class="field">
+          <div class="q">投稿の頻度の目安<span class="opt">任意</span></div>
+          <div class="chips" id="freq"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="no">v.</span><h2>お申し込みの確認</h2></div>
+        <div class="price">
+          <div class="big">3点セット　月額 <b>9,000</b> 円<small>（税抜）</small></div>
+          <p>税込 9,900円（1日あたり300円）。口コミ強化システム・SPINDLE・GBP連携の3つ全部です。契約期間の縛りはありません。12月中のお申し込みの価格です。</p>
+        </div>
+        <div class="field">
+          <label class="q" for="billing">請求書の宛名<span class="opt">任意</span></label>
+          <p class="help">会社名・屋号。空なら店名でお送りします。</p>
+          <input type="text" id="billing" maxlength="100">
+        </div>
+        <div class="field">
+          <label class="q" for="question">ご質問・ご要望<span class="opt">任意</span></label>
+          <textarea id="question" rows="2"></textarea>
+        </div>
+        <div class="field" data-f="agree">
+          <label class="agree"><input type="checkbox" id="agree"><span>3点セット（月額9,000円・税抜）に申し込みます。</span></label>
+          <div class="err">内容をご確認のうえ、チェックを入れてください。</div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>ウェブサイト<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="submit">
+          <button class="btn" type="submit" id="go">送って、お店の設定を作る</button>
+          <p class="after">送るとすぐ、お店専用の「はじめのガイド」が開きます。ご案内のメールも届きます。</p>
+          <div class="formerr" id="formErr"></div>
+        </div>
+      </section>
+    </form>
+  </div>
+</main>
+<footer>エッセンシャルパートナーズ合同会社</footer>
+
+<script>
+// データ係（site/review/gas/Code.gs）のウェブアプリの URL。空のままだと見本になる
+const API = 'https://script.google.com/macros/s/AKfycbwMwZ1ueJFTGyj9Y0z58rmdKbwnxBWoWzyY3ExMVtH5OGrhVM0RI-gdKHT6gebIRuPy7g/exec';
+
+const params = new URLSearchParams(location.search);
+const DEMO = !API || params.get('demo') === '1';
+const CODE = (params.get('c') || '').trim().toLowerCase();
+const $ = id => document.getElementById(id);
+// データ係の OB_KINDS・OB_TONES・OB_EMOJI・OB_MAC・OB_FREQ と同じ並び
+const KINDS = ['エステ・美容サロン', 'ネイル・まつげ・眉', '美容室', '整骨院・接骨院', '鍼灸院', '整体院', '飲食店', 'その他'];
+const CLINIC = ['整骨院・接骨院', '鍼灸院', '整体院'];
+const TONES = ['ていねい・落ち着いた', '親しみやすい・明るい', '上品・高級感', '元気・カジュアル'];
+const EMOJI = ['よく使う', '少しだけ', '使わない'];
+const MACS = ['はい', 'いいえ', 'わからない'];
+const FREQS = ['週1〜2回', '週3〜4回', 'ほぼ毎日'];
+const TEXTS = ['name', 'kindDetail', 'area', 'person', 'email', 'tel', 'menus', 'strengths', 'customers', 'staff', 'wanted', 'avoid', 'replies', 'reviewUrl', 'talk', 'instagram', 'billing', 'question'];
+const SAVE_KEY = 'ob_draft_' + (CODE || 'demo');
+
+function call(body) {
+  if (DEMO) return new Promise(r => setTimeout(() => r(body.action === 'onboard_code' ? { ok: true, rep: '見本' } : { ok: true, k: 'demo' }), 600));
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
+}
+
+function chips(id, list, type) {
+  const box = $(id);
+  list.forEach(v => {
+    const l = document.createElement('label');
+    const i = document.createElement('input');
+    i.type = type || 'radio';
+    i.name = id;
+    i.value = v;
+    const s = document.createElement('span');
+    s.textContent = v;
+    l.append(i, s);
+    box.append(l);
+  });
+}
+const picked = id => { const i = document.querySelector('input[name="' + id + '"]:checked'); return i ? i.value : ''; };
+
+chips('kind', KINDS);
+chips('tone', TONES);
+chips('emoji', EMOJI);
+chips('mac', MACS);
+chips('freq', FREQS);
+
+function onKind() {
+  const k = picked('kind');
+  $('clinicNote').classList.toggle('on', CLINIC.indexOf(k) >= 0);
+  $('kindDetailTag').textContent = k === 'その他' ? '必須' : '任意';
+  $('kindDetailTag').className = k === 'その他' ? 'req' : 'opt';
+}
+document.querySelectorAll('input[name="kind"]').forEach(i => i.addEventListener('change', onKind));
+
+// 書きかけをこの端末にだけ残す（読み込み直しても消えないように）。送ったら消す
+function saveDraft() {
+  const d = { threads: $('threads').checked };
+  TEXTS.forEach(k => { d[k] = $(k).value; });
+  ['kind', 'tone', 'emoji', 'mac', 'freq'].forEach(k => { d[k] = picked(k); });
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch (e) {}
+}
+function loadDraft() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {}
+  if (!d) return;
+  TEXTS.forEach(k => { if (typeof d[k] === 'string') $(k).value = d[k]; });
+  ['kind', 'tone', 'emoji', 'mac', 'freq'].forEach(k => {
+    const i = d[k] && Array.from(document.querySelectorAll('input[name="' + k + '"]')).find(x => x.value === d[k]);
+    if (i) i.checked = true;
+  });
+  $('threads').checked = !!d.threads;
+  onKind();
+}
+$('form').addEventListener('input', saveDraft);
+$('form').addEventListener('change', saveDraft);
+
+function fieldBox(f) { return document.querySelector('.field[data-f="' + f + '"]'); }
+function mark(f) {
+  const box = fieldBox(f);
+  if (box) box.classList.add('bad');
+  return box;
+}
+document.addEventListener('input', e => { const b = e.target.closest('.field.bad'); if (b) b.classList.remove('bad'); });
+document.addEventListener('change', e => { const b = e.target.closest('.field.bad'); if (b) b.classList.remove('bad'); });
+
+function check(d) {
+  const bad = [];
+  if (!d.name) bad.push('name');
+  if (!d.kind) bad.push('kind');
+  if (d.kind === 'その他' && !d.kindDetail) bad.push('kindDetail');
+  if (!d.area) bad.push('area');
+  if (!d.person) bad.push('person');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) bad.push('email');
+  if (d.tel && !/^\+?\d{9,15}$/.test(d.tel.normalize('NFKC').replace(/[\s\-‐ー()]/g, ''))) bad.push('tel');
+  if (!d.menus.split('\n').some(x => x.trim())) bad.push('menus');
+  if (!d.strengths) bad.push('strengths');
+  if (d.reviewUrl && !/^https:\/\/\S+$/.test(d.reviewUrl)) bad.push('reviewUrl');
+  if (d.talk && !/^https:\/\/\S+$/.test(d.talk) && !/^\+?\d{9,15}$/.test(d.talk.normalize('NFKC').replace(/[\s\-‐ー()]/g, ''))) bad.push('talk');
+  const ig = d.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^[@＠]/, '');
+  if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) bad.push('instagram');
+  if (!d.mac) bad.push('mac');
+  if (!d.agree) bad.push('agree');
+  return bad;
+}
+
+const ERRORS = {
+  bad_code: 'このリンクは使えなくなっています。担当者にお知らせください。',
+  busy: 'ただいま混み合っています。少し時間をおいて、もう一度お送りください。',
+  server: 'うまく送れませんでした。少し時間をおいて、もう一度お送りください。',
+};
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  document.querySelectorAll('.field.bad').forEach(b => b.classList.remove('bad'));
+  $('formErr').classList.remove('on');
+  const d = { action: 'onboard', c: CODE, threads: $('threads').checked, agree: $('agree').checked, website: $('website').value };
+  TEXTS.forEach(k => { d[k] = $(k).value.trim(); });
+  ['kind', 'tone', 'emoji', 'mac', 'freq'].forEach(k => { d[k] = picked(k); });
+  const bad = check(d);
+  if (bad.length) {
+    bad.forEach(mark);
+    const first = fieldBox(bad[0]);
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  $('go').disabled = true;
+  $('form').hidden = true;
+  $('sending').hidden = false;
+  window.scrollTo(0, 0);
+  let res;
+  try {
+    res = await call(d);
+  } catch (err) {
+    res = { error: 'server' };
+  }
+  if (res && res.ok) {
+    try { localStorage.removeItem(SAVE_KEY); } catch (e2) {}
+    location.href = '../guide/?k=' + encodeURIComponent(res.k || '') + (DEMO ? '&demo=1' : '');
+    return;
+  }
+  $('sending').hidden = true;
+  $('form').hidden = false;
+  $('go').disabled = false;
+  if (res && res.error === 'bad_input' && res.field) {
+    const box = mark(res.field);
+    if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  }
+  $('formErr').textContent = ERRORS[res && res.error] || ERRORS.server;
+  $('formErr').classList.add('on');
+});
+
+(async function start() {
+  if (DEMO) $('demoBar').hidden = false;
+  if (!DEMO && !/^[a-z2-9]{5}$/.test(CODE)) {
+    $('loading').hidden = true;
+    $('noCode').hidden = false;
+    return;
+  }
+  let res;
+  try {
+    res = await call({ action: 'onboard_code', c: CODE });
+  } catch (err) {
+    res = { error: 'server' };
+  }
+  $('loading').hidden = true;
+  if (!res || !res.ok) {
+    $('noCode').hidden = false;
+    if (res && res.error === 'busy') $('noCode').querySelector('p').textContent = ERRORS.busy;
+    return;
+  }
+  if (res.rep) { $('repName').textContent = res.rep; $('repLine').hidden = false; }
+  $('form').hidden = false;
+  loadDraft();
+})();
+</script>
+</body>
+</html>
