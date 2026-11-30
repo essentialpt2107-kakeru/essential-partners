@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- お店専用の「はじめのガイド」（?k=ガイドの鍵）。申し込みのあとに開き、自動の設定をここで進める。検索結果には出さない -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="お店専用のはじめのガイドです。自動でできた設定と、次にやることをまとめています。">
+<title>はじめのガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#FBFCFC;
+  --mint:#EDF5F4;
+  --teal:#0A6F6C;
+  --teal-line:#0ABAB5;
+  --ink:#1F2726;
+  --sub:#5F6B6A;
+  --line:#DCE7E6;
+  --warn:#A8433A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:var(--bg);
+  line-height:1.8;font-size:15.5px;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+a{color:var(--teal)}
+
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--line);background:#fff}
+header .wrap{padding-top:34px;padding-bottom:26px}
+.eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:15px;letter-spacing:.12em;color:var(--teal)}
+h1{font-family:"Shippori Mincho",serif;font-weight:500;font-size:27px;letter-spacing:.12em;line-height:1.5;margin-top:4px}
+.shop{font-family:"Shippori Mincho",serif;font-size:17px;letter-spacing:.08em;margin-top:8px}
+.lead{color:var(--sub);font-size:14.5px;margin-top:12px}
+.demo{background:#FFF7E8;border-bottom:1px solid #F0DDB5;color:#7A5A1E;font-size:13px;padding:10px 18px;text-align:center}
+
+main .wrap{padding-bottom:60px}
+section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.sec-head .en{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--teal);letter-spacing:.08em}
+h2{font-family:"Shippori Mincho",serif;font-weight:500;font-size:21px;letter-spacing:.1em}
+.sec-note{font-size:13px;color:var(--sub);margin:4px 0 10px}
+
+/* 自動でできたもの */
+.made{list-style:none;margin-top:12px}
+.made li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.made li:first-child{border-top:0}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;margin-top:3px;border:1.5px solid var(--line);position:relative}
+.dot.done{border-color:var(--teal);background:var(--teal)}
+.dot.done::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dot.wait{border-color:var(--line);border-top-color:var(--teal);animation:spin 1s linear infinite}
+.dot.skip,.dot.fail{border-color:#C9D6D4;background:#F2F6F5}
+.made .t{font-weight:500}
+.made .s{font-size:13px;color:var(--sub)}
+.bar{height:3px;background:var(--line);border-radius:2px;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .6s ease}
+.barnote{font-size:12.5px;color:var(--sub);margin-top:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 次にやること */
+.todo{list-style:none;margin-top:8px}
+.todo > li{padding:18px 0;border-top:1px solid var(--line)}
+.todo > li:first-child{border-top:0}
+.todo .head{display:flex;gap:12px;align-items:flex-start}
+.todo .head input{flex:none;width:22px;height:22px;margin-top:4px;accent-color:var(--teal);cursor:pointer}
+.todo .head label{flex:1;cursor:pointer}
+.todo .ttl{font-weight:700;font-size:16px}
+.todo .who{display:inline-block;font-size:11px;letter-spacing:.06em;margin-left:8px;padding:1px 7px;border:1px solid var(--line);border-radius:2px;color:var(--sub);font-weight:500;vertical-align:2px}
+.todo li.on .ttl{color:var(--sub);text-decoration:line-through;text-decoration-color:#9DB3B1}
+.todo .body{margin:8px 0 0 34px;font-size:14.5px}
+.todo .body p + p,.todo .body p + ol,.todo .body ol + p{margin-top:8px}
+.todo ol{padding-left:1.3em;font-size:14px}
+.todo ol li{margin:2px 0}
+.path{display:inline;background:var(--mint);padding:1px 6px;border-radius:3px;font-size:13.5px}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.qrbox canvas{width:132px;height:132px;border:1px solid var(--line);border-radius:4px;background:#fff;padding:6px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid var(--teal);color:var(--teal);font-size:13.5px;font-weight:500;text-decoration:none;background:#fff}
+.btn.fill{background:var(--teal);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.textbox{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14px;margin-top:10px}
+.muted{color:var(--sub);font-size:13px}
+
+/* 投稿の下書き */
+.pillars{list-style:none;margin-top:10px}
+.pillars li{padding:8px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.pillars li:first-child{border-top:0}
+.pillars b{font-weight:500}
+.post{padding:22px 0;border-top:1px solid var(--line)}
+.post:first-of-type{border-top:0}
+.post .day{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--teal);font-size:16px;letter-spacing:.06em}
+.post .theme{font-family:"Shippori Mincho",serif;font-size:17px;letter-spacing:.06em;margin-top:2px}
+.post .lab{font-size:12px;letter-spacing:.08em;color:var(--sub);margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.copy{font-size:12.5px;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:#fff}
+.copy.ok{border-color:var(--teal);background:var(--mint)}
+.tags{color:var(--teal);font-size:13.5px;margin-top:6px}
+.photo{font-size:13.5px;margin-top:4px}
+
+/* キーワード・選択肢 */
+.kw{list-style:none;margin-top:10px}
+.kw li{padding:10px 0;border-top:1px solid var(--line)}
+.kw li:first-child{border-top:0}
+.kw .w{font-weight:500}
+.kw .k{display:inline-block;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:2px;padding:0 6px;margin-left:8px;vertical-align:2px}
+.kw .r{font-size:13px;color:var(--sub)}
+.choice h3{font-size:14px;font-weight:500;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.notes{list-style:none;margin-top:8px}
+.notes li{font-size:14px;padding:8px 0 8px 14px;border-left:2px solid var(--teal-line);margin-top:8px;background:#fff}
+
+.panel{padding:70px 0;text-align:center}
+.panel h2{font-size:21px;line-height:1.7}
+.panel p{color:var(--sub);font-size:14px;margin-top:12px}
+.spinner{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--teal);margin:0 auto 20px;animation:spin 1s linear infinite}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:.92}
+footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center;font-size:12px;color:var(--sub);letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>これは見本です。実際のお店のガイドではありません。</div>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Your first steps</div>
+    <h1>はじめのガイド</h1>
+    <div class="shop" id="shop"></div>
+    <p class="lead" id="lead">アンケートの答えをもとに、お店専用の設定を自動で作ります。下の「次にやること」を上から順に進めてください。このページは、ご案内のメールのリンクからいつでも開けます。</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="panel" id="loading"><div class="spinner"></div><p>読み込んでいます…</p></div>
+    <div class="panel" id="missing" hidden>
+      <h2>このガイドは開けませんでした</h2>
+      <p>ご案内のメールのリンクから開き直してください。開けないときは、そのメールに返信してお知らせください。</p>
+    </div>
+
+    <div id="page" hidden>
+      <section id="madeSec">
+        <div class="sec-head"><h2>自動でできたもの</h2><span class="en">Made for you</span></div>
+        <ul class="made" id="made"></ul>
+        <div class="bar" id="bar"><i></i></div>
+        <p class="barnote" id="barNote"></p>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>次にやること</h2><span class="en">Checklist</span></div>
+        <p class="sec-note">終わったものにチェックを入れてください。チェックは担当者にも届きます。</p>
+        <ul class="todo" id="todo"></ul>
+      </section>
+
+      <section id="postsSec" hidden>
+        <div class="sec-head"><h2>1週間分の投稿の下書き</h2><span class="en">Posts</span></div>
+        <p class="sec-note">AI が作った下書きです。〇〇 のところはお店の情報で埋め、読んで直してからお使いください。写真はお店で撮ったものを使います。</p>
+        <div id="pillarsBox" hidden>
+          <h3 style="font-size:14px;font-weight:500;margin-top:10px">投稿の柱（くり返し使えるテーマ）</h3>
+          <ul class="pillars" id="pillars"></ul>
+        </div>
+        <div id="posts"></div>
+      </section>
+
+      <section id="kwSec" hidden>
+        <div class="sec-head"><h2>お店の文章に使う言葉</h2><span class="en">Keywords</span></div>
+        <p class="sec-note">口コミへの返信・投稿・説明文を書くときに、自然に入れていく言葉です。お客様に口コミへ書いてもらうものではありません。管理画面の「キーワード」で増やしたり消したりできます。</p>
+        <ul class="kw" id="kw"></ul>
+      </section>
+
+      <section id="choiceSec" hidden>
+        <div class="sec-head"><h2>アンケートの選択肢</h2><span class="en">Survey</span></div>
+        <p class="sec-note" id="choiceNote"></p>
+        <div class="choice" id="choices"></div>
+      </section>
+
+      <section id="notesSec" hidden>
+        <div class="sec-head"><h2>AI からのメモ</h2><span class="en">Notes</span></div>
+        <p class="sec-note">下書きを作るときに、AI が気づいたことです。</p>
+        <ul class="notes" id="notes"></ul>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>困ったときは</h2><span class="en">Help</span></div>
+        <p style="font-size:14.5px;margin-top:8px">わからないことは、ご案内のメール（件名「はじめの設定」）に返信してください。担当者からお返事します。</p>
+        <p class="muted" style="margin-top:6px">お店の合言葉やパスワードは、メールにもチャットにも書かないでください。</p>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<footer>エッセンシャルパートナーズ合同会社</footer>
+
+<script>
+// データ係（site/review/gas/Code.gs）のウェブアプリの URL。空のままだと見本になる
+const API = 'https://script.google.com/macros/s/AKfycbwMwZ1ueJFTGyj9Y0z58rmdKbwnxBWoWzyY3ExMVtH5OGrhVM0RI-gdKHT6gebIRuPy7g/exec';
+
+const params = new URLSearchParams(location.search);
+const KEY = (params.get('k') || '').trim().toLowerCase();
+const DEMO = !API || params.get('demo') === '1' || KEY === 'demo';
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let VIEW = null;
+
+/* ---------- 見本のデータ（?demo=1） ---------- */
+const DEMO_VIEW = {
+  name: 'サロン ビヨンド（見本）', person: '山田', category: 'エステサロン', survey: 'salon',
+  surveyUrl: 'https://essential-partners.co.jp/review/?demo=1', adminUrl: 'https://essential-partners.co.jp/review/admin/?demo=1',
+  mac: 'はい', instagram: '@salon_beyond', threads: 'はい',
+  steps: { survey: 'wait', keywords: 'wait', gbp: 'wait', posts1: 'wait', posts2: 'wait', posts3: 'wait' },
+  keywords: [], choices: { cares: [] }, description: '', pillars: [], posts: [], notes: [],
+  checks: {}, stopped: false,
+};
+const DEMO_FILL = {
+  survey: v => { v.choices = { cares: ['毛穴', 'くすみ', '乾燥', 'むくみ', '小顔', '肌荒れ', 'たるみ'] }; },
+  keywords: v => {
+    v.keywords = [
+      { keyword: '二子玉川 フェイシャル', kind: '地域×メニュー', reason: '駅名とメニューの組み合わせで探す人が多い言葉です。' },
+      { keyword: '二子玉川 エステ', kind: '地域×業種', reason: 'お店の種類と地域で探すときの基本の言葉です。' },
+      { keyword: '毛穴ケア', kind: '悩み・目的', reason: 'お店の強みに書かれていた悩みです。' },
+    ];
+  },
+  gbp: v => { v.description = '二子玉川駅から徒歩3分、完全個室のエステサロンです。毛穴洗浄フェイシャルや小顔リフトなど、お肌の状態に合わせたケアをご用意しています。お仕事帰りにも寄っていただけるよう、22時まで営業しています。'; },
+  posts1: v => {
+    v.pillars = [
+      { title: 'お肌の豆知識', about: '季節の乾燥や毛穴など、家でもできるケアの話' },
+      { title: 'メニューの紹介', about: '施術の流れと、どんな方に向いているか' },
+      { title: 'お店の日常', about: '個室の様子や、スタッフの準備の風景' },
+    ];
+    v.posts = [1, 2, 3].map(d => ({
+      day: d, theme: ['冬の乾燥と毛穴の話', '毛穴洗浄フェイシャルの流れ', '個室の準備の風景'][d - 1],
+      instagram: '寒くなると、毛穴が目立つと感じる方が増えます。\n\n乾燥した肌は、皮脂を出して守ろうとするため、毛穴が開いて見えやすくなります。\n\nご自宅では、洗顔のあとすぐに保湿するのがおすすめです。\n\n〇〇（お店で伝えたいひと言）',
+      hashtags: ['#二子玉川エステ', '#毛穴ケア', '#フェイシャル', '#二子玉川'],
+      threads: '冬になると毛穴が気になる、という声をよく聞きます。みなさんは、乾燥の季節にどんなケアをしていますか？',
+      photo: '施術ベッドに置いたタオルと、窓からの光',
+    }));
+  },
+  posts2: v => { v.posts = v.posts.concat([4, 5].map(d => Object.assign({}, v.posts[0], { day: d, theme: d + '日目のテーマ（見本）' }))); },
+  posts3: v => { v.posts = v.posts.concat([6, 7].map(d => Object.assign({}, v.posts[0], { day: d, theme: d + '日目のテーマ（見本）' }))); v.notes = ['料金は書いていません。投稿に入れるときは、管理画面のメニューと同じ金額にしてください。']; },
+};
+
+function call(body) {
+  if (DEMO) {
+    return sleep(body.action === 'guide_build' ? 1400 : 300).then(() => {
+      const v = JSON.parse(JSON.stringify(VIEW || DEMO_VIEW));
+      if (body.action === 'guide_build') {
+        const s = Object.keys(v.steps).filter(x => v.steps[x] === 'wait')[0];
+        if (s) { DEMO_FILL[s](v); v.steps[s] = 'done'; }
+      }
+      if (body.action === 'guide_check') { v.checks[body.item] = body.on; return { checks: v.checks }; }
+      return v;
+    });
+  }
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
+}
+
+function el(tag, attrs, children) {
+  const e = document.createElement(tag);
+  Object.keys(attrs || {}).forEach(k => {
+    if (k === 'text') e.textContent = attrs[k];
+    else if (k === 'class') e.className = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  });
+  (children || []).forEach(c => { if (c) e.append(c); });
+  return e;
+}
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('on'), 1800);
+}
+
+async function copyText(text, btn) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+    ta.remove();
+  }
+  if (ok && btn) {
+    btn.classList.add('ok');
+    btn.textContent = 'コピーしました';
+    setTimeout(() => { btn.classList.remove('ok'); btn.textContent = 'コピー'; }, 1600);
+  }
+  if (!ok) toast('コピーできませんでした。長押しで選んでコピーしてください');
+}
+function copyBtn(getText) {
+  const b = el('button', { class: 'copy', type: 'button', text: 'コピー' });
+  b.addEventListener('click', () => copyText(getText(), b));
+  return b;
+}
+
+/* ---------- 自動でできたもの ---------- */
+const MADE = [
+  { key: ['survey'], t: 'アンケートの選択肢', done: 'お店のメニューに合わせて作りました。下の「アンケートの選択肢」で見られます。' },
+  { key: ['keywords'], t: 'お店の文章に使う言葉（キーワード）', done: v => (v.keywords.length ? v.keywords.length + '個を' : '') + '登録しました。返信・投稿の下書きに自然に入ります。' },
+  { key: ['gbp'], t: 'Googleビジネスプロフィールの説明文の下書き', done: '「次にやること」の3番目にあります。' },
+  { key: ['posts1', 'posts2', 'posts3'], t: '1週間分の投稿の下書き（Instagram・Threads）', done: '下の「1週間分の投稿の下書き」にあります。' },
+];
+function madeState(v, keys) {
+  const s = keys.map(k => v.steps[k]);
+  if (s.some(x => x === 'wait')) return 'wait';
+  if (s.every(x => x === 'done')) return 'done';
+  if (s.some(x => x === 'done')) return 'done';
+  return s.indexOf('fail') >= 0 ? 'fail' : 'skip';
+}
+function madeNote(v, m, state) {
+  if (state === 'done') return typeof m.done === 'function' ? m.done(v) : m.done;
+  if (state === 'wait') return '作っています…';
+  if (m.key[0] === 'survey' && v.survey === 'clinic') return '治療院は、決まった選択肢（お悩み・知ったきっかけ）を使います。管理画面の「設定」で直せます。';
+  if (m.key[0] === 'survey') return '自動では作れませんでした。管理画面の「設定」で入れられます（空のままでもアンケートは使えます）。';
+  if (m.key[0] === 'keywords') return '自動では作れませんでした。管理画面の「キーワード」で、AI に候補を出してもらえます。';
+  if (m.key[0] === 'gbp') return '自動では作れませんでした。管理画面の「文章づくり」で作れます。';
+  return '自動では作れませんでした。わからなければ、メールに返信してください。';
+}
+function renderMade(v) {
+  const box = $('made');
+  box.textContent = '';
+  MADE.forEach(m => {
+    const st = madeState(v, m.key);
+    box.append(el('li', {}, [
+      el('span', { class: 'dot ' + st }),
+      el('div', {}, [el('div', { class: 't', text: m.t }), el('div', { class: 's', text: madeNote(v, m, st) })]),
+    ]));
+  });
+  const all = Object.keys(v.steps);
+  const fin = all.filter(k => v.steps[k] !== 'wait').length;
+  $('bar').firstElementChild.style.width = Math.round(fin / all.length * 100) + '%';
+  $('bar').hidden = fin === all.length;
+  $('lead').textContent = 'アンケートの答えをもとに、お店専用の設定を自動で' + (fin === all.length ? '作りました' : '作っています') + '。下の「次にやること」を上から順に進めてください。このページは、ご案内のメールのリンクからいつでも開けます。';
+  $('barNote').textContent = v.stopped ? 'このお店の設定は止まっています。'
+    : fin === all.length ? 'すべてできました。'
+    : 'お店専用の設定を作っています（全部で2〜3分ほど）。このページを開いたままお待ちください。閉じても、次に開いたときに続きから作ります。';
+}
+
+/* ---------- 次にやること ---------- */
+function steps(items) {
+  const ol = el('ol');
+  items.forEach(t => {
+    const li = el('li');
+    if (Array.isArray(t)) t.forEach(p => li.append(typeof p === 'string' ? document.createTextNode(p) : p));
+    else li.textContent = t;
+    ol.append(li);
+  });
+  return ol;
+}
+const path = t => el('span', { class: 'path', text: t });
+
+function todoItems(v) {
+  const mac = v.mac === 'はい';
+  const items = [];
+
+  // 1. QR コード
+  const qrBody = el('div', { class: 'body' }, [
+    el('p', { text: 'お客様のアンケートは、このQRコードから開きます。印刷して、お会計の近くに置いてください。お会計のときに「よろしければ、アンケートにご協力ください」とひと言添えてお渡しすると、答えてもらいやすくなります。' }),
+  ]);
+  const qr = el('div', { class: 'qrbox' });
+  const canvas = el('canvas', { width: '600', height: '600', 'aria-label': 'アンケートのQRコード' });
+  const dl = el('button', { class: 'btn fill', type: 'button', text: 'QRコードを保存' });
+  const open = el('a', { class: 'btn', href: v.surveyUrl, target: '_blank', rel: 'noopener', text: 'アンケートを開いてみる' });
+  qr.append(canvas, el('div', { class: 'links', style: 'margin-top:0' }, [dl, open]));
+  qrBody.append(qr, el('p', { class: 'muted', text: 'お客様全員に同じご案内をします。口コミを書いてくれた方だけに特典を付けることはしないでください（Google の決まりです）。' }));
+  drawQr(canvas, v.surveyUrl);
+  dl.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'アンケートQR_' + (v.name || 'お店') + '.png';
+    a.click();
+  });
+  items.push({ id: 'qr', ttl: 'QRコードを置く', who: 'お店', body: qrBody });
+
+  // 2. 管理画面
+  items.push({ id: 'admin', ttl: '管理画面を確かめる', who: 'お店', body: el('div', { class: 'body' }, [
+    el('p', { text: '管理画面では、届いたアンケートの回答を見たり、口コミへの返信・投稿の下書きを AI に作ってもらったりできます。合言葉は、ご案内のメールのいちばん下に書いてあります。' }),
+    steps([
+      ['「', path('設定'), '」で、メニュー・担当スタッフ・通知先のメールが合っているか確かめる'],
+      'Google の口コミのリンクがまだなら、ここで入れる（入れると、アンケートのあとに口コミの案内が出ます）',
+    ]),
+    el('div', { class: 'links' }, [el('a', { class: 'btn', href: v.adminUrl, target: '_blank', rel: 'noopener', text: '管理画面を開く' })]),
+  ]) });
+
+  // 3. Google の説明文
+  const gbpBody = el('div', { class: 'body' });
+  if (v.description) {
+    gbpBody.append(
+      el('p', { text: 'Googleビジネスプロフィール（Googleマップや検索に出るお店のページ）の「ビジネスの説明」の下書きです。読んで直してから貼ってください。' }),
+      el('div', { class: 'textbox', text: v.description }),
+      el('div', { class: 'links' }, [copyBtn(() => v.description)]),
+      steps([
+        'Google で店名を検索するか、Googleマップでお店のページを開く（お店の Google アカウントでログインした状態で）',
+        ['「', path('プロフィールを編集'), '」→「', path('ビジネス情報'), '」の「', path('説明'), '」に貼って保存'],
+      ]),
+      el('p', { class: 'muted', text: '反映まで少し時間がかかることがあります（Google の確認のため）。' }),
+    );
+  } else {
+    gbpBody.append(el('p', { class: 'muted', text: v.steps.gbp === 'wait' ? 'いま作っています。できると、ここに出ます。' : '下書きはまだありません。管理画面の「文章づくり」で作れます。' }));
+  }
+  items.push({ id: 'gbpText', ttl: 'Googleの説明文を貼る', who: 'お店', body: gbpBody });
+
+  if (mac) {
+    // 4. テスターの招待
+    const th = v.threads === 'はい';
+    const tb = el('div', { class: 'body' }, [
+      el('p', { text: '担当者が、お店の Instagram' + (th ? ' と Threads' : '') + ' に「テスター」の招待を送ります（1営業日ほど）。SPINDLE が投稿を予約できるようにするためのものです。届いたら、次の場所で承認してください。' }),
+      steps([
+        ['Instagram：パソコンかスマホのブラウザで instagram.com を開く →「', path('設定'), '」→「', path('ウェブサイトのアクセス許可'), '」→「', path('アプリとウェブサイト'), '」→「', path('テスターへの招待'), '」で承認'],
+      ].concat(th ? [[
+        'Threads：Threads アプリの「', path('設定'), '」→「', path('その他の設定'), '」→「', path('ウェブサイトのアクセス許可'), '」→「', path('招待'), '」で承認',
+      ]] : [])),
+      el('p', { class: 'muted', text: '招待が見つからないときは、メールに返信してください。パスワードを聞くことはありません。' }),
+    ]);
+    items.push({ id: 'tester', ttl: 'Instagramの招待を承認する', who: 'お店', body: tb });
+
+    // 5. SPINDLE
+    items.push({ id: 'spindle', ttl: 'SPINDLEを入れる', who: 'お店・担当者', body: el('div', { class: 'body' }, [
+      el('p', { text: '担当者と画面共有をしながら、お店の Mac に SPINDLE を入れます（15分ほど）。日にちは、ご案内のメールに返信して決めてください。' }),
+      el('p', { class: 'muted', text: '予約した投稿は、Mac の電源が入っている間に出ます。お店の Instagram へのログインは、お店の方がご自分で行います。' }),
+    ]) });
+
+    // 6. 投稿の予約
+    items.push({ id: 'posts', ttl: '投稿を予約する', who: 'お店', body: el('div', { class: 'body' }, [
+      el('p', { text: '下の「1週間分の投稿の下書き」を読んで直し、写真を選んで、SPINDLE で予約します。週に1回、1時間ほどでまとめて作ると続けやすくなります。' }),
+    ]) });
+
+    // 7. Google をつなぐ
+    items.push({ id: 'google', ttl: 'Googleをつなぐ', who: 'お店', body: el('div', { class: 'body' }, [
+      el('p', { text: 'Instagram に投稿すると、Googleビジネスプロフィールの「最新情報」にも自動で載るようになります（15分ごとに確かめて出します）。SPINDLE を入れた日に、担当者と一緒に行うこともできます。' }),
+      steps([
+        ['SPINDLE の「', path('設定'), '」にある Google の欄で「', path('Google で連携'), '」を押し、お店の Google アカウントでログインする'],
+        ['「', path('お店を読み込む'), '」→ 出す先のお店と、元にする Instagram アカウントを選んで「', path('保存'), '」'],
+        ['「', path('自動で出すのを始める'), '」を押す'],
+      ]),
+      el('p', { class: 'muted', text: 'つないだ日に、最初の1件が Google に出るかを一緒に確かめます。' }),
+    ]) });
+  } else {
+    items.push({ id: 'spindle', ttl: 'SPINDLE の進め方を相談する', who: '担当者', body: el('div', { class: 'body' }, [
+      el('p', { text: 'SPINDLE と GBP連携（Instagram の投稿を Google にも載せる機能）は、Mac で動きます。Mac がない・わからない場合の進め方を、担当者からご相談します。口コミのアンケート（QRコード・管理画面）は、今日から使えます。' }),
+    ]) });
+    items.push({ id: 'posts', ttl: '投稿の下書きを読む', who: 'お店', body: el('div', { class: 'body' }, [
+      el('p', { text: '下の「1週間分の投稿の下書き」は、Instagram のアプリからそのまま投稿するときにも使えます。読んで直してからお使いください。' }),
+    ]) });
+  }
+  return items;
+}
+
+function renderTodo(v) {
+  const box = $('todo');
+  box.textContent = '';
+  todoItems(v).forEach(it => {
+    const id = 'c_' + it.id;
+    const cb = el('input', { type: 'checkbox', id: id });
+    cb.checked = !!v.checks[it.id];
+    const li = el('li', { class: cb.checked ? 'on' : '' }, [
+      el('div', { class: 'head' }, [cb, el('label', { for: id }, [el('span', { class: 'ttl', text: it.ttl }), el('span', { class: 'who', text: it.who })])]),
+      it.body,
+    ]);
+    cb.addEventListener('change', async () => {
+      const on = cb.checked;
+      li.classList.toggle('on', on);
+      let res;
+      try { res = await call({ action: 'guide_check', k: KEY, item: it.id, on: on }); } catch (e) { res = null; }
+      if (!res || !res.checks) {
+        cb.checked = !on;
+        li.classList.toggle('on', !on);
+        toast('保存できませんでした。もう一度お試しください');
+        return;
+      }
+      VIEW.checks = res.checks;
+    });
+    box.append(li);
+  });
+}
+
+function drawQr(canvas, url) {
+  if (!url || typeof qrcode !== 'function') return;
+  const qr = qrcode(0, 'M');
+  qr.addData(url);
+  qr.make();
+  const n = qr.getModuleCount();
+  const size = 600;
+  const quiet = 4;
+  const cell = size / (n + quiet * 2);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#000';
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (qr.isDark(r, c)) ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+    }
+  }
+}
+
+/* ---------- 投稿・キーワード・選択肢・メモ ---------- */
+function renderPosts(v) {
+  const posts = v.posts || [];
+  $('postsSec').hidden = !posts.length && !(v.pillars || []).length;
+  const pl = $('pillars');
+  pl.textContent = '';
+  (v.pillars || []).forEach(p => pl.append(el('li', {}, [el('b', { text: p.title }), document.createTextNode(p.about ? '　' + p.about : '')])));
+  $('pillarsBox').hidden = !(v.pillars || []).length;
+  const box = $('posts');
+  box.textContent = '';
+  const th = v.threads === 'はい';
+  posts.forEach(p => {
+    const ig = p.instagram + (p.hashtags && p.hashtags.length ? '\n\n' + p.hashtags.join(' ') : '');
+    const card = el('div', { class: 'post' }, [
+      el('div', { class: 'day', text: 'Day ' + p.day }),
+      el('div', { class: 'theme', text: p.theme || '' }),
+      el('div', { class: 'lab' }, [el('span', { text: 'Instagram（本文とハッシュタグ）' }), copyBtn(() => ig)]),
+      el('div', { class: 'textbox', text: p.instagram }),
+      p.hashtags && p.hashtags.length ? el('div', { class: 'tags', text: p.hashtags.join(' ') }) : null,
+    ]);
+    if (p.threads) {
+      card.append(
+        el('div', { class: 'lab' }, [el('span', { text: 'Threads' + (th ? '' : '（使うときに）') }), copyBtn(() => p.threads)]),
+        el('div', { class: 'textbox', text: p.threads }),
+      );
+    }
+    if (p.photo) card.append(el('div', { class: 'lab' }, [el('span', { text: '写真の案' })]), el('div', { class: 'photo', text: p.photo }));
+    box.append(card);
+  });
+}
+
+function chipsOf(list) {
+  const c = el('div', { class: 'chips' });
+  (list || []).forEach(x => c.append(el('span', { text: x })));
+  return c;
+}
+function renderChoices(v) {
+  const c = v.choices || {};
+  const box = $('choices');
+  box.textContent = '';
+  const groups = v.survey === 'food'
+    ? [['次に使ってみたいこと', c.cares], ['どんな集まりでのご利用か', c.scenes], ['お店を選んだ決め手', c.reasons]]
+    : v.survey === 'clinic'
+      ? [['ご相談のきっかけになったお悩み', c.troubles], ['当院を知ったきっかけ', c.sources]]
+      : [['気になっている美容・ケア（来店前に気になっていたことにも使います）', c.cares]];
+  let any = false;
+  groups.forEach(g => {
+    if (!g[1] || !g[1].length) return;
+    any = true;
+    box.append(el('h3', { text: g[0] }), chipsOf(g[1]));
+  });
+  $('choiceSec').hidden = !any;
+  $('choiceNote').textContent = 'お客様のアンケートで選べる言葉です（' + (v.survey === 'food' ? '飲食店' : v.survey === 'clinic' ? '治療院' : 'サロン') + 'の形）。お店をほめる言葉は入れていません。管理画面の「設定」で直せます。';
+}
+function renderKeywords(v) {
+  const box = $('kw');
+  box.textContent = '';
+  (v.keywords || []).forEach(k => box.append(el('li', {}, [
+    el('div', {}, [el('span', { class: 'w', text: k.keyword }), k.kind ? el('span', { class: 'k', text: k.kind }) : null]),
+    k.reason ? el('div', { class: 'r', text: k.reason }) : null,
+  ])));
+  $('kwSec').hidden = !(v.keywords || []).length;
+}
+function renderNotes(v) {
+  const box = $('notes');
+  box.textContent = '';
+  (v.notes || []).forEach(n => box.append(el('li', { text: n })));
+  $('notesSec').hidden = !(v.notes || []).length;
+}
+
+// チェックリストは、中身が変わったときだけ描き直す（開いている間にチェックしたものを消さないように）
+let todoSig = '';
+function render(v) {
+  VIEW = v;
+  $('shop').textContent = v.name + (v.person ? '　' + v.person + ' 様' : '');
+  document.title = 'はじめのガイド｜' + v.name;
+  renderMade(v);
+  const sig = JSON.stringify([v.description, v.steps.gbp, v.mac, v.threads, v.surveyUrl]);
+  if (sig !== todoSig) { todoSig = sig; renderTodo(v); }
+  renderPosts(v);
+  renderKeywords(v);
+  renderChoices(v);
+  renderNotes(v);
+}
+
+const pending = v => !v.stopped && Object.keys(v.steps).some(k => v.steps[k] === 'wait');
+
+async function build() {
+  let errors = 0;
+  for (let i = 0; i < 40 && pending(VIEW); i++) {
+    let v;
+    try { v = await call({ action: 'guide_build', k: KEY }); } catch (e) { v = null; }
+    if (!v || v.error) {
+      errors++;
+      if (errors >= 4) break;
+      await sleep(4000 * errors);
+      continue;
+    }
+    errors = 0;
+    render(v);
+    if (v.busy) await sleep(6000);
+  }
+  if (pending(VIEW)) $('barNote').textContent = '続きは、あとでこのページを開き直すと作られます。';
+}
+
+(async function start() {
+  if (DEMO) $('demoBar').hidden = false;
+  if (!DEMO && !/^[0-9a-f]{32}$/.test(KEY)) {
+    $('loading').hidden = true;
+    $('missing').hidden = false;
+    return;
+  }
+  let v;
+  try { v = await call({ action: 'guide', k: KEY }); } catch (e) { v = null; }
+  $('loading').hidden = true;
+  if (!v || v.error) { $('missing').hidden = false; return; }
+  $('page').hidden = false;
+  render(v);
+  build();
+})();
+</script>
+</body>
+</html>
