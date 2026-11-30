@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 美容会（Beauty Meeting・2026-11-30 赤坂 BAR らびりんす）ご参加の方限定の来場者特典ページ（https://essential-partners.co.jp/beauty-meeting/）。
+     特典は名刺クーポン（site/coupon/）と同じ「お試し2施術 10,000円」・同じ選べるメニュー。期限は 2026-12-31 ご来店分まで（2026-11-30 かけるの指示）。
+     期限を過ぎると、ページが自動で「終了しました」の表示に切り替わる（END）。メニューや料金を変えたら、名刺クーポン・結婚道場・紹介リンクのページと一緒に直す -->
+<title>美容会ご参加の方限定 お試し2施術 10,000円｜美yond 二子玉川</title>
+<meta name="description" content="11/30「美容会」ご参加の方限定。美yondの施術から2つ選んで10,000円でお試しいただけます。2026年12月31日ご来店分まで。">
+<meta property="og:title" content="美容会ご参加の方限定 お試し2施術 10,000円｜美yond 二子玉川">
+<meta property="og:description" content="美yondの人気メニューから、気になる施術を2つ選んで10,000円。2026年12月31日（木）ご来店分まで。">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0ABAB5;
+  --brand-deep:#078F8B;
+  --brand-dark:#0A6F6C;
+  --brand-soft:#E7F8F7;
+  --brand-line:#BFEDEB;
+  --ink:#23211F;
+  --ink-sub:#6B6B6B;
+  --line:#E3ECEB;
+  --bg:#F3F7F7;
+  --card:#FFFFFF;
+  --warn:#B4473C;
+  --gold:#B8955A;
+  --gold-soft:#F6EBD3;
+  --gold-ink:#6E521C;
+  --line-green:#06C755;
+  --shadow:0 8px 28px rgba(16,80,78,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:var(--bg);
+  line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased;padding-bottom:120px}
+body.is-ended{padding-bottom:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.serif{font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;font-weight:600}
+[hidden]{display:none!important}
+body.is-ended .offer{display:none!important}
+body:not(.is-ended) .ended{display:none!important}
+
+header{background:#fff;border-bottom:1px solid var(--line)}
+.head{max-width:620px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.logo{font-family:"Noto Serif JP",serif;font-weight:600;font-size:21px;letter-spacing:.06em;line-height:1}
+.logo small{display:block;font-family:"Noto Sans JP",sans-serif;font-size:8.5px;letter-spacing:.28em;color:var(--brand-deep);margin-top:4px;font-weight:500}
+.head .sep{width:1px;height:22px;background:var(--line)}
+.head .tag{font-size:10.5px;letter-spacing:.16em;color:var(--ink-sub)}
+
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+
+/* ヒーロー */
+.hero{background:linear-gradient(150deg,var(--brand-deep) 0%,var(--brand-dark) 100%);color:#fff;border-radius:22px;
+  padding:28px 24px 26px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.hero:before{width:260px;height:260px;right:-120px;top:-40px}
+.hero:after{width:200px;height:200px;right:-60px;top:10px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;background:var(--gold-soft);color:var(--gold-ink);
+  padding:3px 12px;border-radius:999px;position:relative}
+.hero h1{font-size:23px;line-height:1.5;margin-top:14px;letter-spacing:.04em;position:relative}
+.hero .price{display:flex;align-items:baseline;gap:10px;margin-top:10px;position:relative}
+.hero .price .n{font-family:"Noto Serif JP",serif;font-size:50px;font-weight:600;line-height:1;letter-spacing:.01em}
+.hero .price .u{font-size:18px;font-weight:700}
+.hero .price .k{font-size:12px;opacity:.9}
+.hero p{font-size:13px;opacity:.92;margin-top:12px;position:relative}
+.limit{position:relative;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.28);font-size:12.5px;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.limit b{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold-soft)}
+.limit span{font-weight:700;font-size:14px;letter-spacing:.02em}
+
+/* 手順 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 6px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.step b{display:block;font-family:"Noto Serif JP",serif;color:var(--brand-deep);font-size:12px;letter-spacing:.12em}
+.step span{display:block;font-size:12px;font-weight:700;line-height:1.5;margin-top:4px}
+
+h2{font-family:"Noto Serif JP",serif;font-weight:600;font-size:20px;color:var(--brand-dark);margin:30px 0 4px;letter-spacing:.04em}
+.lead{font-size:12.5px;color:var(--ink-sub);margin-bottom:12px}
+
+/* メニュー */
+.cat{margin-top:18px}
+.cat h3{font-size:13px;font-weight:700;color:var(--brand-deep);letter-spacing:.08em;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cat h3:after{content:"";flex:1;height:1px;background:var(--brand-line)}
+.cat.owner h3{color:#9A7A3E}
+.cat.owner h3:after{background:#E8D9B8}
+.catnote{font-size:12px;color:var(--ink-sub);margin:-4px 0 8px}
+.chip{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--gold);border-radius:4px;
+  padding:0 7px;margin-right:6px;vertical-align:2px;letter-spacing:.04em}
+.menu{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
+  border-radius:14px;padding:13px 14px;margin-bottom:8px;transition:border-color .15s,background .15s}
+.menu .box{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid #C9D6D5;margin-top:2px;display:grid;place-items:center;
+  font-size:13px;font-weight:700;color:#fff}
+.menu .t{font-weight:700;font-size:14.5px;line-height:1.5}
+.menu .meta{font-size:12px;color:var(--ink-sub);margin-top:2px}
+.menu .d{font-size:12.5px;color:#444;margin-top:6px;line-height:1.65}
+.menu .c{font-size:11.5px;color:var(--warn);margin-top:4px}
+.menu.on{border-color:var(--brand);background:var(--brand-soft)}
+.menu.on .box{background:var(--brand);border-color:var(--brand)}
+.menu.dis{opacity:.45}
+
+.ng{background:#fff;border:1px dashed #D5DEDD;border-radius:14px;padding:14px 16px;margin-top:22px}
+.ng b{font-size:13px}
+.ng ul{margin:6px 0 0 1.2em;font-size:13px;color:var(--ink-sub)}
+
+/* サロンのこと */
+.salon figure{margin-top:12px;border-radius:16px;overflow:hidden;background:#E4EEED}
+.salon img{display:block;width:100%;height:auto;aspect-ratio:900/663;object-fit:cover}
+.salon p{font-size:13.5px;margin-top:12px}
+.access{margin-top:14px;border-top:1px solid var(--line);font-size:13px}
+.access div{display:flex;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.access dt{flex:none;width:5.2em;color:var(--ink-sub);font-size:12px;padding-top:1px}
+.access dd a{color:var(--brand-dark);font-weight:700;text-decoration:none;font-size:12.5px;white-space:nowrap}
+
+.notes{font-size:12px;color:var(--ink-sub);margin-top:22px;line-height:1.8}
+.notes li{margin-left:1.2em}
+
+.contact{background:#fff;border-radius:18px;padding:20px;margin-top:26px;box-shadow:var(--shadow)}
+.contact h2{margin-top:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px;padding:14px 16px;
+  font-weight:700;font-size:15px;text-decoration:none;margin-top:10px}
+.btn-line{background:var(--line-green);color:#fff}
+.btn-web{background:#fff;color:var(--brand-dark);border:1.5px solid var(--brand-dark)}
+.btn-tel{background:#fff;color:var(--brand-dark);border:1.5px solid var(--brand-line)}
+.btn-copy{background:#fff;color:var(--line-green);border:1.5px solid var(--line-green);margin-top:12px}
+.btn-copy.done{background:#EAF9F0}
+.rec{margin-top:14px;font-size:12px;font-weight:700;color:var(--line-green);text-align:center}
+.rec span{display:block;font-weight:400;color:var(--ink-sub);font-size:11.5px;margin-top:2px}
+.or{margin:22px 0 4px;font-size:11.5px;color:var(--ink-sub);text-align:center}
+.memo{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:12.5px;white-space:pre-wrap;margin-top:12px;color:#333}
+.hint{font-size:11.5px;color:var(--ink-sub);margin-top:8px}
+
+/* 期限が過ぎたあと */
+.ended{background:#fff;border-radius:18px;padding:24px 20px;box-shadow:var(--shadow)}
+.ended .badge{background:var(--brand-soft);color:var(--brand-dark)}
+.ended h1{font-family:"Noto Serif JP",serif;font-weight:600;font-size:21px;color:var(--brand-dark);margin-top:12px;letter-spacing:.04em}
+.ended p{font-size:13.5px;margin-top:10px}
+
+footer{text-align:center;font-size:11px;color:var(--ink-sub);padding:10px 16px 30px}
+
+/* 下に固定する選択状況 */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  box-shadow:0 -6px 20px rgba(16,80,78,.08);z-index:10}
+.bar .in{max-width:620px;margin:0 auto;padding:10px 16px 12px;display:flex;align-items:center;gap:12px}
+.bar .sel{flex:1;min-width:0;font-size:12px;line-height:1.5}
+.bar .sel b{display:block;font-size:13px;color:var(--brand-dark)}
+.bar .sel span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#444}
+.bar a{flex:none;background:var(--brand);color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px;text-decoration:none}
+.bar a.off{background:#C9D6D5;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;
+  padding:8px 16px;border-radius:999px;z-index:20;max-width:calc(100% - 32px);text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head">
+    <div class="logo">美yond<small>BEYOND</small></div>
+    <div class="sep"></div>
+    <div class="tag">二子玉川</div>
+  </div>
+</header>
+
+<main>
+  <!-- 期限が過ぎたあとに出す -->
+  <section class="ended">
+    <span class="badge">美容会 来場者特典</span>
+    <h1>この特典は終了しました</h1>
+    <p>美容会の来場者特典「お試し2施術 10,000円」は、2026年12月31日（木）のご来店分で終了しました。たくさんのご利用ありがとうございました。</p>
+    <p>通常のご予約・ご相談は、公式LINE・Web予約・お電話で承っています。</p>
+    <a class="btn btn-line" href="https://lin.ee/34Uuw1L">公式LINEを開く</a>
+    <a class="btn btn-web" href="https://1cs.jp/gcs/user/salons/beyondessential/reservation.do#/salons/beyondessential/reservations" target="_blank" rel="noopener">Web予約はこちら</a>
+    <a class="btn btn-tel" href="tel:07023220810">電話で予約する（070-2322-0810）</a>
+  </section>
+
+  <section class="hero offer">
+    <span class="badge">11/30 美容会 ご参加の方限定</span>
+    <h1 class="serif">お好きな施術を2つ選んで</h1>
+    <div class="price"><span class="n">10,000</span><span class="u">円</span><span class="k">お試し2施術</span></div>
+    <p>美容会にご参加いただいた皆さまへの来場者特典です。美yondの人気メニューから、気になる施術を2つお選びいただけます。</p>
+    <div class="limit"><b>ご利用期限</b><span>2026年12月31日（木）ご来店分まで</span></div>
+  </section>
+
+  <div class="steps offer">
+    <div class="step"><b>STEP 1</b><span>施術を<br>2つ選ぶ</span></div>
+    <div class="step"><b>STEP 2</b><span>LINE・Web・<br>電話で予約</span></div>
+    <div class="step"><b>STEP 3</b><span>「美容会」と<br>伝える</span></div>
+  </div>
+
+  <div class="offer">
+    <h2>選べるメニュー</h2>
+    <p class="lead">タップで2つまで選べます。料金は通常価格です。</p>
+    <div id="menus"></div>
+
+    <div class="ng">
+      <b>この特典では選べないメニュー</b>
+      <ul>
+        <li>WiQoピーリング</li>
+        <li>レモンボトル小顔リフト</li>
+        <li>レモンボトルボディ部分痩せ</li>
+        <li>レッドショットボディ部分痩せ</li>
+        <li>幹細胞コラーゲンショット（ミプラス）</li>
+        <li>【本気で痩せたい方限定】パーフェクト痩身</li>
+        <li>【背中上】esV10韓国式毛穴洗浄</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="salon">
+    <h2>美yondについて</h2>
+    <figure><img src="salon.jpg" alt="美yondの施術室" width="900" height="663" loading="lazy"></figure>
+    <p>二子玉川駅 東口から徒歩約3分のサロンです。肌質改善・小顔・痩身の3つを軸に、カウンセリングで肌や体の状態をうかがってから施術を行います。</p>
+    <dl class="access">
+      <div><dt>住所</dt><dd>東京都世田谷区玉川1-8-15<br>アノンテラス二子玉川101　<a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E7%8E%89%E5%B7%9D1-8-15" target="_blank" rel="noopener">地図を開く</a></dd></div>
+      <div><dt>アクセス</dt><dd>二子玉川駅 東口から徒歩約3分</dd></div>
+      <div><dt>営業時間</dt><dd>毎日 10:30〜22:00（最終受付 21:00）</dd></div>
+    </dl>
+  </section>
+
+  <section class="contact offer" id="contact">
+    <h2>ご予約</h2>
+    <p class="lead" id="contactLead">メニューを2つ選ぶと、ご予約用のメッセージができあがります。</p>
+    <div class="memo" id="memo" hidden></div>
+    <p class="rec">LINEでのご予約がおすすめです<span>選んだ施術と特典の内容が、そのまま伝わります</span></p>
+    <button class="btn btn-copy" id="copyBtn" type="button">① 予約用の文章をコピーする</button>
+    <button class="btn btn-line" id="lineBtn" type="button">② LINEを開いて予約する</button>
+    <p class="hint">公式LINEのトーク画面で、コピーした文章を貼り付けて送ってください（②を押したときも自動でコピーされます）。</p>
+    <p class="or">LINEを使わない方は</p>
+    <a class="btn btn-web" href="https://1cs.jp/gcs/user/salons/beyondessential/reservation.do#/salons/beyondessential/reservations" target="_blank" rel="noopener">Web予約はこちら</a>
+    <p class="hint">Web予約では特典のメニューは表示されません。ご要望欄に上の文章を貼り付けていただければ、こちらで特典の内容に合わせます。ご来店時にも「美容会」とお伝えください。</p>
+    <a class="btn btn-tel" href="tel:07023220810">電話で予約する（070-2322-0810）</a>
+  </section>
+
+  <ul class="notes offer">
+    <li>ご利用期限は、2026年12月31日（木）のご来店分までです。</li>
+    <li>ご予約時に「美容会」とお伝えください。</li>
+    <li>お肌や体の状態によって、ご希望の施術をお受けいただけない場合があります。</li>
+    <li>感じ方には個人差があります。</li>
+  </ul>
+</main>
+
+<footer>美yond（BEYOND）｜運営 エッセンシャルパートナーズ合同会社</footer>
+
+<div class="bar offer">
+  <div class="in">
+    <div class="sel" id="sel"><b>0 / 2 選択中</b><span>施術を2つお選びください</span></div>
+    <a href="#contact" id="go" class="off">予約へ進む</a>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+var LINE_URL = "https://lin.ee/34Uuw1L";
+/* 特典の期限: 2026-12-31（木）のご来店分まで。日本時間の 2027-01-01 0時を過ぎたら「終了しました」の表示にする。
+   ?ended=1 を付けると、終了後の表示を先に確かめられる */
+var END = new Date("2027-01-01T00:00:00+09:00");
+var ENDED = Date.now() >= END.getTime() || new URLSearchParams(location.search).get("ended") === "1";
+if (ENDED){
+  document.body.classList.add("is-ended");
+  document.title = "美容会の来場者特典は終了しました｜美yond 二子玉川";
+}
+var TAG = "【美容会 来場者特典】";
+/* 選べるメニューは名刺クーポン（site/coupon/index.html）と同じ（2026-11-30 かけるの指示「2施術1万円」）。
+   料金・時間・説明は site/ai-shindan/index.html の MENUS とホームページにそろえている */
+var MENUS = [
+  {cat:"肌育・肌質改善", name:"esV10韓国式毛穴洗浄", time:"90分", price:15000,
+   d:"吸引に頼らない毛穴ケア。うるおいを保ちながら毛穴に詰まった角質や皮脂汚れにアプローチします。",
+   c:"亜鉛アレルギー・酒さの方は受けられません"},
+  {cat:"肌育・肌質改善", name:"Rubyハーブピーリング", time:"60分", price:18000,
+   d:"拭き取り不要の長時間浸透型ハーブピーリング。剥離なし（Soft）と剥離あり（Hard）から選べます。"},
+  {cat:"肌育・肌質改善", name:"乳酸菌ピーリング【幹細胞白玉ピール】", time:"60分", price:18000,
+   d:"古い角質にアプローチしながら肌環境を整えます。ダウンタイムなしで当日からメイクできます。"},
+  {cat:"肌育・肌質改善", name:"エクソソームハーブピーリング【剥離なしSoft】", time:"60分", price:18000,
+   d:"肌荒れが起きやすい状態にアプローチし、ゆらぎにくく安定した肌を目指す角質ケアです。"},
+  {cat:"肌育・肌質改善", name:"ソラスパ美白毛穴洗浄", time:"60分", price:9800,
+   d:"きめ細かなオゾン泡でお顔全体を包み、ざらつきや毛穴の黒ずみにやさしくアプローチします。"},
+  {cat:"肌育・肌質改善", name:"エレクトロポレーション", time:"45分", price:9800,
+   d:"美容液（トラネキサム酸・EGF＋フラーレン・ビタミンC）を角質層まで届け、乾燥やくすみ、ハリ不足をケアします。"},
+  {cat:"肌育・肌質改善", name:"カーボキシー（高濃度炭酸パック）", time:"60分", price:11000,
+   d:"専用のジェルとシートで、肌をすっきりとした印象へ。ほかの施術との組み合わせにもおすすめです。"},
+  {cat:"肌育・肌質改善", name:"ハイドラ毛穴洗浄", time:"45分", price:9800,
+   d:"水流で毛穴汚れや皮脂詰まりを除去しながら美容成分を導入。固い角栓が気になる方に。"},
+  {cat:"小顔・リフトアップ", name:"レッドショット小顔リフト", time:"60分", price:18000,
+   d:"状態に合わせて段階的にアプローチ。土台づくりから老廃物を流すケアまでセットで整えます。",
+   c:"小麦・パイナップル・ステンレスのアレルギーの方は受けられません"},
+  {cat:"小顔・リフトアップ", name:"超音波小顔リフト", time:"60分", price:18000,
+   d:"超音波を広範囲に分散して照射。フェイスラインのもたつきやハリ感が気になる方に。"},
+  {cat:"小顔・リフトアップ", name:"スタンプ（あご下・フェイスライン）", time:"10分（5Push）", price:7500,
+   d:"超音波であご下やフェイスラインのもたつき・コリにアプローチ。1回10分なので組み合わせやすいメニューです。"},
+  {cat:"痩身", name:"超音波部分痩せリフト", time:"60分", price:18000,
+   d:"超音波で、気になる部位のボディラインにアプローチするケアです。"},
+  {cat:"ボディ肌質改善", name:"ボディRubyハーブピーリング【背中・二の腕・デコルテ・ヒップ】", time:"45分", price:22000, from:true,
+   d:"背中のニキビやざらつき、肌のごわつきが気になる方に。ブライダル前の背中のケアにも。"},
+  {cat:"ボディ肌質改善", name:"ボディソラスパ リンパトリートメント", time:"60分", price:15000,
+   d:"オゾン泡で背中などの肌を包み、リンパの流れに沿ったトリートメントで巡りも整えます。"},
+  /* オーナー限定（オーナーが担当するメニュー。2026-10-30 かけるの指示） */
+  {cat:"オーナー限定メニュー", owner:true, name:"全身オイルマッサージ", time:"施術90分", price:15000,
+   d:"深部までしっかりほぐし、疲労やむくみをケアして軽やかな身体へ導くオイルトリートメントです。"},
+  {cat:"オーナー限定メニュー", owner:true, name:"ハリウッドブロウリフト", time:"75分", price:7500,
+   d:"眉の毛流れを整え、左右差や生え癖を補正。自然で立体感のある眉で、垢抜けた印象に。"}
+];
+
+var picked = [];
+var yen = function(n){ return n.toLocaleString("ja-JP") + "円"; };
+
+function render(){
+  var html = "", last = "";
+  MENUS.forEach(function(m, i){
+    if (m.cat !== last){
+      if (last) html += "</div>";
+      html += '<div class="cat' + (m.owner ? " owner" : "") + '"><h3>' + m.cat + "</h3>" +
+        (m.owner ? '<p class="catnote">オーナーが担当するメニューです。</p>' : "");
+      last = m.cat;
+    }
+    var n = picked.indexOf(i), on = n >= 0, dis = !on && picked.length >= 2;
+    html += '<button type="button" class="menu' + (on ? " on" : "") + (dis ? " dis" : "") + '" data-i="' + i + '">' +
+      '<span class="box">' + (on ? n + 1 : "") + "</span><span>" +
+      '<span class="t">' + (m.owner ? '<span class="chip">オーナー限定</span>' : "") + m.name + "</span>" +
+      '<span class="meta" style="display:block">' + m.time + "｜通常 " + yen(m.price) + (m.from ? "〜" : "") + "</span>" +
+      '<span class="d" style="display:block">' + m.d + "</span>" +
+      (m.c ? '<span class="c" style="display:block">※' + m.c + "</span>" : "") +
+      "</span></button>";
+  });
+  document.getElementById("menus").innerHTML = html + "</div>";
+
+  var sel = document.getElementById("sel"), go = document.getElementById("go");
+  var names = picked.map(function(i){ return MENUS[i].name; });
+  sel.innerHTML = "<b>" + picked.length + " / 2 選択中</b><span></span>";
+  sel.querySelector("span").textContent = names.length ? names.join("　＋　") : "施術を2つお選びください";
+  go.className = picked.length === 2 ? "" : "off";
+
+  var memo = document.getElementById("memo");
+  if (picked.length === 2){
+    memo.hidden = false;
+    memo.textContent = message();
+    document.getElementById("contactLead").textContent = "下のメッセージで公式LINEからご予約いただけます。";
+  } else {
+    memo.hidden = true;
+    document.getElementById("contactLead").textContent = "メニューを2つ選ぶと、ご予約用のメッセージができあがります。";
+  }
+}
+
+function message(){
+  var lines = [TAG + "お試し2施術 10,000円で予約したいです。"];
+  picked.forEach(function(i, k){ lines.push((k ? "②" : "①") + MENUS[i].name + (MENUS[i].owner ? "（オーナー限定）" : "")); });
+  lines.push("ご希望の日時：");
+  return lines.join("\n");
+}
+
+/** LINE に送る文章。2つ選んでいれば予約の文、まだなら相談の文 */
+function lineText(){
+  return picked.length === 2 ? message() : TAG + "お試し2施術 10,000円について相談したいです。";
+}
+
+document.getElementById("menus").addEventListener("click", function(e){
+  var b = e.target.closest(".menu"); if (!b) return;
+  var i = +b.dataset.i, n = picked.indexOf(i);
+  if (n >= 0) picked.splice(n, 1);
+  else if (picked.length < 2) picked.push(i);
+  else { toast("選べるのは2つまでです。選び直すときは、選んだメニューをもう一度タップしてください"); return; }
+  render();
+});
+
+/** コピーできたら true。ブラウザが許さないときは昔のやり方で試す */
+function copyText(text){
+  if (navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  var t = document.createElement("textarea");
+  t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+  document.body.appendChild(t); t.select();
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  t.remove();
+  return ok;
+}
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var b = this;
+  if (picked.length < 2) toast("メニューを2つ選ぶと、選んだ施術入りの文章になります");
+  copyText(lineText()).then(function(ok){
+    if (!ok) return toast("コピーできませんでした。上の文章を長押ししてコピーしてください");
+    if (picked.length === 2) toast("コピーしました。LINEに貼り付けて送ってください");
+    b.textContent = "✓ コピーしました"; b.classList.add("done");
+    setTimeout(function(){ b.textContent = "① 予約用の文章をコピーする"; b.classList.remove("done"); }, 2500);
+  });
+});
+
+document.getElementById("lineBtn").addEventListener("click", function(){
+  var open = function(){ window.location.href = LINE_URL; };
+  copyText(lineText()).then(function(ok){
+    if (ok){ toast("文章をコピーしました。LINEに貼り付けて送ってください"); setTimeout(open, 700); }
+    else open();
+  });
+});
+
+var tId;
+function toast(t){
+  var el = document.getElementById("toast"); el.textContent = t; el.hidden = false;
+  clearTimeout(tId); tId = setTimeout(function(){ el.hidden = true; }, 2200);
+}
+
+if (!ENDED) render();
+</script>
+</body>
+</html>
