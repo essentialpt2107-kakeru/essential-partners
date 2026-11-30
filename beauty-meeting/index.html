@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- 美容会（Beauty Meeting・2026-11-30 赤坂 BAR らびりんす）ご参加の方限定の来場者特典ページ（https://essential-partners.co.jp/beauty-meeting/）。
      特典は名刺クーポン（site/coupon/）と同じ「お試し2施術 10,000円」・同じ選べるメニュー。期限は 2026-12-31 ご来店分まで（2026-11-30 かけるの指示）。
-     期限を過ぎると、ページが自動で「終了しました」の表示に切り替わる（END）。メニューや料金を変えたら、名刺クーポン・結婚道場・紹介リンクのページと一緒に直す -->
+     期限を過ぎると、ページが自動で「終了しました」の表示に切り替わる（END）。メニューや料金を変えたら、名刺クーポン・結婚道場・紹介リンクのページと一緒に直す
+     ページの上と下に、ご参加の事業者さまの特典の一覧（tokuten/）へのリンクがある（2026-11-30 かけるの希望。終了後の表示では出さない） -->
 <title>美容会ご参加の方限定 お試し2施術 10,000円｜美yond 二子玉川</title>
 <meta name="description" content="11/30「美容会」ご参加の方限定。美yondの施術から2つ選んで10,000円でお試しいただけます。2026年12月31日ご来店分まで。">
 <meta property="og:title" content="美容会ご参加の方限定 お試し2施術 10,000円｜美yond 二子玉川">
@@ -15,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&text=Beauty%20Meeting&display=swap" rel="stylesheet">
 <style>
 :root{
   --brand:#0ABAB5;
@@ -139,6 +141,19 @@ h2{font-family:"Noto Serif JP",serif;font-weight:600;font-size:20px;color:var(--
 .ended h1{font-family:"Noto Serif JP",serif;font-weight:600;font-size:21px;color:var(--brand-dark);margin-top:12px;letter-spacing:.04em}
 .ended p{font-size:13.5px;margin-top:10px}
 
+/* 美容会の事業者さまの特典の一覧へのリンク（一覧のページと同じ黒×金） */
+.ev{display:flex;align-items:center;gap:10px;background:#161816;color:#F3E2B2;border-radius:14px;padding:11px 16px;margin-bottom:14px;
+  text-decoration:none;font-size:12.5px;font-weight:700;letter-spacing:.06em;box-shadow:var(--shadow)}
+.ev i{font-family:"Cormorant Garamond","Times New Roman",Georgia,serif;font-weight:400;font-size:15.5px;color:#D9B872;letter-spacing:.02em;white-space:nowrap}
+.ev span{flex:1;min-width:0;text-align:right}
+.ev b{font-size:18px;color:#D9B872;line-height:1;font-weight:400}
+.evcard{display:block;margin-top:26px;background:#161816;border-radius:18px;overflow:hidden;text-decoration:none;color:#EFE8D8;box-shadow:var(--shadow)}
+.evcard img{display:block;width:100%;height:auto}
+.evcard div{padding:2px 20px 22px;text-align:center}
+.evcard p{font-size:13px;line-height:1.85}
+.evcard .go{display:inline-block;margin-top:12px;padding:11px 24px;border-radius:999px;color:#2B2213;font-weight:700;font-size:14px;letter-spacing:.08em;
+  background:linear-gradient(180deg,#F8EBC4 0%,#E4C47F 40%,#B88E46 74%,#E8CD8C 100%)}
+
 footer{text-align:center;font-size:11px;color:var(--ink-sub);padding:10px 16px 30px}
 
 /* 下に固定する選択状況 */
@@ -175,6 +190,8 @@ footer{text-align:center;font-size:11px;color:var(--ink-sub);padding:10px 16px 3
     <a class="btn btn-web" href="https://1cs.jp/gcs/user/salons/beyondessential/reservation.do#/salons/beyondessential/reservations" target="_blank" rel="noopener">Web予約はこちら</a>
     <a class="btn btn-tel" href="tel:07023220810">電話で予約する（070-2322-0810）</a>
   </section>
+
+  <a class="ev offer" href="tokuten/"><i>Beauty Meeting</i><span>ご参加の事業者さまの特典一覧</span><b aria-hidden="true">›</b></a>
 
   <section class="hero offer">
     <span class="badge">11/30 美容会 ご参加の方限定</span>
@@ -240,6 +257,14 @@ footer{text-align:center;font-size:11px;color:var(--ink-sub);padding:10px 16px 3
     <li>お肌や体の状態によって、ご希望の施術をお受けいただけない場合があります。</li>
     <li>感じ方には個人差があります。</li>
   </ul>
+
+  <a class="evcard offer" href="tokuten/">
+    <img src="tokuten/hero.jpg" alt="美容会 Beauty Meeting" width="941" height="385" loading="lazy">
+    <div>
+      <p>美容会にご参加の事業者さまからも、<br>来場者特典をお預かりしています。</p>
+      <span class="go">特典の一覧を見る ›</span>
+    </div>
+  </a>
 </main>
 
 <footer>美yond（BEYOND）｜運営 エッセンシャルパートナーズ合同会社</footer>
