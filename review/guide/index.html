@@ -88,6 +88,8 @@ h2{font-family:"Shippori Mincho",serif;font-weight:500;font-size:21px;letter-spa
 .btn:disabled{opacity:.5;cursor:default}
 .textbox{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14px;margin-top:10px}
 .muted{color:var(--sub);font-size:13px}
+.state{margin-top:10px;padding:9px 12px;border-left:2px solid var(--teal-line);background:#fff;font-size:13.5px}
+.state.on{border-left-color:var(--teal);background:var(--mint)}
 
 /* 投稿の下書き */
 .pillars{list-style:none;margin-top:10px}
@@ -448,14 +450,57 @@ function todoItems(v) {
       el('p', { class: 'muted', text: 'つないだ日に、最初の1件が Google に出るかを一緒に確かめます。' }),
     ]) });
   } else {
-    items.push({ id: 'spindle', ttl: 'SPINDLE の進め方を相談する', who: '担当者', body: el('div', { class: 'body' }, [
-      el('p', { text: 'SPINDLE と GBP連携（Instagram の投稿を Google にも載せる機能）は、Mac で動きます。Mac がない・わからない場合の進め方を、担当者からご相談します。口コミのアンケート（QRコード・管理画面）は、今日から使えます。' }),
-    ]) });
-    items.push({ id: 'posts', ttl: '投稿の下書きを読む', who: 'お店', body: el('div', { class: 'body' }, [
-      el('p', { text: '下の「1週間分の投稿の下書き」は、Instagram のアプリからそのまま投稿するときにも使えます。読んで直してからお使いください。' }),
+    // 4. Google をつなぐ（Mac がなくても動く GBP連携。お店が根本の Google アカウントを管理者に足す）
+    items.push({ id: 'google', ttl: 'Googleをつなぐ', who: 'お店', body: googleBody(v) });
+
+    // 5. 投稿
+    items.push({ id: 'posts', ttl: 'Instagram に投稿する', who: 'お店', body: el('div', { class: 'body' }, [
+      el('p', { text: '下の「1週間分の投稿の下書き」を読んで直し、写真を選んで、Instagram のアプリから投稿してください。Google をつないだあとは、Instagram の投稿（フィード・リール）が、15分ほどで Google の「最新情報」にも自動で載ります。' }),
+      el('p', { class: 'muted', text: '投稿を予約しておける道具（SPINDLE）は、Mac で動きます。Mac をお使いになるときは、担当者にご相談ください。' }),
     ]) });
   }
   return items;
+}
+
+/* Mac がないお店の「Googleをつなぐ」。お店のビジネスプロフィールに、根本の Google アカウントを「管理者」として足してもらう。
+   手順は Google のヘルプ「ビジネス プロフィールのユーザーを追加・削除・変更する」（support.google.com/business/answer/3403100）のとおり */
+function googleBody(v) {
+  const mgr = v.gbpManager || '';
+  const b = el('div', { class: 'body' }, [
+    el('p', { text: 'Instagram に投稿すると、Googleビジネスプロフィール（Googleマップや検索に出るお店のページ）の「最新情報」にも、自動で載るようになります。Mac がなくても使えます。そのために、根本の Google アカウントを、お店のビジネスプロフィールの「管理者」に追加してください。' }),
+  ]);
+  if (mgr) b.append(el('div', { class: 'textbox', text: mgr }), el('div', { class: 'links' }, [copyBtn(() => mgr)]));
+  else b.append(el('p', { class: 'muted', text: '追加するメールアドレスは、担当者からお知らせします。' }));
+  b.append(
+    steps([
+      'ビジネスプロフィールのオーナーの Google アカウントでログインした状態で、Google で店名を検索するか、Googleマップでお店のページを開く',
+      ['「', path('︙'), '」（その他）→「', path('ビジネス プロフィールの設定'), '」→「', path('ユーザーとアクセス権'), '」'],
+      ['「', path('追加'), '」を押して、' + (mgr ? '上の' : 'お知らせした') + 'メールアドレスを入れる →「', path('アクセス'), '」を「', path('管理者'), '」にして「', path('招待'), '」'],
+    ]),
+    el('p', { class: 'muted', text: 'ユーザーを追加できるのは、オーナーだけです。パソコンで見つからないときは、スマホの Googleマップ アプリからも追加できます。パスワードをお伝えいただく必要はありません。管理者は、同じ画面からいつでも外せます。' }),
+  );
+  const ig = String(v.instagram || '').replace(/^[@＠]/, '');
+  if (!ig) {
+    b.append(el('p', { class: 'state', text: 'Instagram のアカウント名が、まだ届いていません。ご案内のメールに返信してお知らせください。' }));
+    return b;
+  }
+  b.append(
+    el('p', { class: 'muted', text: 'お店の Instagram（@' + ig + '）は、プロアカウント（ビジネスかクリエイター）にしておいてください。個人用のアカウントのままだと、投稿を読み取れません。' }),
+    el('p', { class: 'state' + (v.gbp && v.gbp.state === 'オン' ? ' on' : ''), text: gbpStateText(v.gbp) }),
+  );
+  return b;
+}
+
+function gbpStateText(g) {
+  if (!g) return 'いまの状態：準備しています（15分ほどでできます）。先に上の手順を進めていただいて大丈夫です。';
+  if (g.state === 'オン') {
+    const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(g.since || '');
+    return 'いまの状態：つながりました' + (g.title ? '（Google のお店：' + g.title + '）' : '') + '。'
+      + (m ? Number(m[2]) + '月' + Number(m[3]) + '日 ' + m[4] + ' より後の' : 'これからの')
+      + ' Instagram の投稿（フィード・リール）が、15分ほどで Google の「最新情報」にも載ります。';
+  }
+  if (g.state === '止める') return 'いまの状態：止めています。もう一度始めるときは、担当者にお知らせください。';
+  return 'いまの状態：管理者の追加を待っています。追加していただくと、15分ほどでつながります。';
 }
 
 function renderTodo(v) {
