@@ -80,7 +80,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal-lin
 .price{margin:18px 0 6px;padding:18px 16px;background:var(--mint);border-radius:8px}
 .price .big{font-family:"Shippori Mincho",serif;font-size:22px;letter-spacing:.06em}
 .price .big b{font-size:30px;font-weight:600;color:var(--teal)}
-.price .big small{white-space:nowrap}
+.price .big small,.price .big .amt{white-space:nowrap}
 .price p{font-size:13.5px;color:var(--sub);margin-top:4px}
 .agree{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14.5px}
 .agree input{width:22px;height:22px;margin-top:3px;accent-color:var(--teal);flex:none}
@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center
     <div class="eyebrow">Getting started</div>
     <h1>はじめの設定アンケート</h1>
     <p class="lead">3点セット（口コミ強化システム × SPINDLE × GBP連携）のお申し込みと、はじめの設定をこのページで行います。いただいた答えをもとに、お店専用の設定を自動で作ります。</p>
-    <div class="meta"><span>所要 <b>5分ほど</b></span><span id="repLine" hidden>担当 <b id="repName"></b></span><span><b>あとから直せます</b></span></div>
+    <div class="meta"><span>所要 <b>5分ほど</b></span><span id="repLine" hidden><span id="repLabel">担当</span> <b id="repName"></b></span><span><b>あとから直せます</b></span></div>
   </div>
 </header>
 
@@ -265,11 +265,20 @@ footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center
       <section>
         <div class="sec-head"><span class="no">v.</span><h2>お申し込みの確認</h2></div>
         <!-- どの端末のお店も3点セット。SPINDLE の分は、使い始めてから（2026-12-02） -->
-        <div class="price">
+        <div class="price" data-plan="direct">
           <div class="big">3点セット　月額 <b>9,000</b> 円<small>（税抜）</small></div>
           <p>税込 9,900円。1日あたり300円（税抜）。口コミ強化システム・SPINDLE・GBP連携の3つ全部です。</p>
           <p>12月31日までのお申し込みの価格です。1月以降も、ご利用中は、ずっとこの価格です。契約期間の縛りはありません。</p>
           <p>SPINDLE を使い始める日は、お申し込みのあとにご案内します。SPINDLE の分（月額5,000円・税抜）は、使い始めてからいただきます。それまでは、2つ分の月額4,000円（税抜。税込 4,400円）です。</p>
+          <p>一部だけをご希望のときは、下の「ご質問・ご要望」にお書きください。</p>
+        </div>
+        <!-- 営業代行の方のリンク（シート「営業代行」）で開いたとき。月14,000円で、SPINDLE を使い始める前も同じ金額（2026-12-02 かけるの判断） -->
+        <div class="price" data-plan="partner" hidden>
+          <div class="big">3点セット　<span class="amt">月額 <b>14,000</b> 円</span><small>（税抜）</small></div>
+          <p>税込 15,400円。口コミ強化システム・SPINDLE・GBP連携の3つ全部です。</p>
+          <p>ご紹介のお店だけの価格です。ご利用中は、ずっとこの価格です。契約期間の縛りはありません。</p>
+          <p>1月からの通常価格　月額18,000円（税抜）</p>
+          <p>SPINDLE を使い始める日は、お申し込みのあとにご案内します。料金は、SPINDLE を使い始める前も、同じ月額14,000円（税抜）です。</p>
           <p>一部だけをご希望のときは、下の「ご質問・ご要望」にお書きください。</p>
         </div>
         <div class="field">
@@ -282,7 +291,7 @@ footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center
           <textarea id="question" rows="2"></textarea>
         </div>
         <div class="field" data-f="agree">
-          <label class="agree"><input type="checkbox" id="agree"><span>3点セット（月額9,000円・税抜。SPINDLE の分は、使い始めてから）に申し込みます。</span></label>
+          <label class="agree"><input type="checkbox" id="agree"><span data-plan="direct">3点セット（月額9,000円・税抜。SPINDLE の分は、使い始めてから）に申し込みます。</span><span data-plan="partner" hidden>3点セット（月額14,000円・税抜。SPINDLE を使い始める前も同じ金額）に申し込みます。</span></label>
           <div class="err">内容をご確認のうえ、チェックを入れてください。</div>
         </div>
         <div class="hp" aria-hidden="true"><label>ウェブサイト<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
@@ -314,9 +323,12 @@ const DEVICES = ['Mac', 'Windows', 'iPad', 'スマホ', 'その他・わから�
 const FREQS = ['週1〜2回', '週3〜4回', 'ほぼ毎日'];
 const TEXTS = ['name', 'kindDetail', 'area', 'person', 'email', 'tel', 'menus', 'strengths', 'customers', 'staff', 'wanted', 'avoid', 'replies', 'reviewUrl', 'talk', 'instagram', 'billing', 'question'];
 const SAVE_KEY = 'ob_draft_' + (CODE || 'demo');
+// 料金の区分。データ係が担当コードから決めて返す（営業担当＝direct、営業代行の方＝partner）。見本は ?demo=1&plan=partner
+const PLANS = ['direct', 'partner'];
+let PLAN = '';
 
 function call(body) {
-  if (DEMO) return new Promise(r => setTimeout(() => r(body.action === 'onboard_code' ? { ok: true, rep: '見本' } : { ok: true, k: 'demo' }), 600));
+  if (DEMO) return new Promise(r => setTimeout(() => r(body.action === 'onboard_code' ? { ok: true, rep: '見本', plan: params.get('plan') === 'partner' ? 'partner' : 'direct' } : { ok: true, k: 'demo' }), 600));
   return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
 }
 
@@ -407,6 +419,7 @@ function check(d) {
 const ERRORS = {
   bad_code: 'このリンクは使えなくなっています。担当者にお知らせください。',
   busy: 'ただいま混み合っています。少し時間をおいて、もう一度お送りください。',
+  plan: '料金の表示が変わりました。ページを読み込み直して、料金をご確認のうえ、もう一度お送りください（書いた内容は残ります）。',
   server: 'うまく送れませんでした。少し時間をおいて、もう一度お送りください。',
 };
 
@@ -414,7 +427,7 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault();
   document.querySelectorAll('.field.bad').forEach(b => b.classList.remove('bad'));
   $('formErr').classList.remove('on');
-  const d = { action: 'onboard', c: CODE, devices: pickedAll('devices'), threads: $('threads').checked, agree: $('agree').checked, website: $('website').value };
+  const d = { action: 'onboard', c: CODE, plan: PLAN, devices: pickedAll('devices'), threads: $('threads').checked, agree: $('agree').checked, website: $('website').value };
   TEXTS.forEach(k => { d[k] = $(k).value.trim(); });
   ['kind', 'tone', 'emoji', 'freq'].forEach(k => { d[k] = picked(k); });
   const bad = check(d);
@@ -437,7 +450,7 @@ $('form').addEventListener('submit', async e => {
   if (res && res.ok) {
     try { localStorage.removeItem(SAVE_KEY); } catch (e2) {}
     // 見本のガイドは、選んだ端末に合わせて見せる（Mac があれば Mac の進め方）
-    location.href = '../guide/?k=' + encodeURIComponent(res.k || '') + (DEMO ? '&demo=1' + (d.devices.indexOf('Mac') >= 0 ? '&mac=1' : '') : '');
+    location.href = '../guide/?k=' + encodeURIComponent(res.k || '') + (DEMO ? '&demo=1' + (d.devices.indexOf('Mac') >= 0 ? '&mac=1' : '') + (PLAN === 'partner' ? '&plan=partner' : '') : '');
     return;
   }
   $('sending').hidden = true;
@@ -470,7 +483,19 @@ $('form').addEventListener('submit', async e => {
     if (res && res.error === 'busy') $('noCode').querySelector('p').textContent = ERRORS.busy;
     return;
   }
-  if (res.rep) { $('repName').textContent = res.rep; $('repLine').hidden = false; }
+  // 知らない料金の区分が返ってきたら（このページが古いとき）、ちがう料金を見せないように開かない
+  PLAN = res.plan || 'direct';
+  if (PLANS.indexOf(PLAN) < 0) {
+    $('noCode').hidden = false;
+    $('noCode').querySelector('h2').textContent = 'ページを読み込み直してください';
+    return;
+  }
+  document.querySelectorAll('[data-plan]').forEach(x => { x.hidden = x.dataset.plan !== PLAN; });
+  if (res.rep) {
+    $('repLabel').textContent = PLAN === 'partner' ? 'ご紹介' : '担当';
+    $('repName').textContent = res.rep + (PLAN === 'partner' ? ' さま' : '');
+    $('repLine').hidden = false;
+  }
   $('form').hidden = false;
   loadDraft();
 })();
