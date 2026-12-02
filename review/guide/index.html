@@ -211,11 +211,11 @@ const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let VIEW = null;
 
-/* ---------- 見本のデータ（?demo=1） ---------- */
+/* ---------- 見本のデータ（?demo=1。Mac の進め方は ?demo=1&mac=1） ---------- */
 const DEMO_VIEW = {
   name: 'サロン ビヨンド（見本）', person: '山田', category: 'エステサロン', survey: 'salon',
   surveyUrl: 'https://essential-partners.co.jp/review/?demo=1', adminUrl: 'https://essential-partners.co.jp/review/admin/?demo=1',
-  mac: 'はい', instagram: '@salon_beyond', threads: 'はい',
+  mac: params.get('mac') === '1' ? 'はい' : 'いいえ', spindle: true, gbp: null, gbpManager: '', instagram: '@salon_beyond', threads: 'はい',
   steps: { survey: 'wait', keywords: 'wait', gbp: 'wait', posts1: 'wait', posts2: 'wait', posts3: 'wait' },
   keywords: [], choices: { cares: [] }, description: '', pillars: [], posts: [], notes: [],
   checks: {}, stopped: false,
@@ -431,7 +431,7 @@ function todoItems(v) {
     // 5. SPINDLE
     items.push({ id: 'spindle', ttl: 'SPINDLEを入れる', who: 'お店・担当者', body: el('div', { class: 'body' }, [
       el('p', { text: '担当者と画面共有をしながら、お店の Mac に SPINDLE を入れます（15分ほど）。日にちは、ご案内のメールに返信して決めてください。' }),
-      el('p', { class: 'muted', text: '予約した投稿は、Mac の電源が入っている間に出ます。お店の Instagram へのログインは、お店の方がご自分で行います。' }),
+      el('p', { class: 'muted', text: '予約した投稿は、Mac の電源が入っている間に出ます。SPINDLE の分の料金（月額5,000円・税抜）は、使い始めてからいただきます。お店の Instagram へのログインは、お店の方がご自分で行います。' }),
     ]) });
 
     // 6. 投稿の予約
@@ -450,24 +450,31 @@ function todoItems(v) {
       el('p', { class: 'muted', text: 'つないだ日に、最初の1件が Google に出るかを一緒に確かめます。' }),
     ]) });
   } else {
-    // 4. Google をつなぐ（Mac がなくても動く GBP連携。お店が根本の Google アカウントを管理者に足す）
+    // 4. Google をつなぐ（どの端末のお店でも動く GBP連携。お店が根本の Google アカウントを管理者に足す）
     items.push({ id: 'google', ttl: 'Googleをつなぐ', who: 'お店', body: googleBody(v) });
 
     // 5. 投稿
     items.push({ id: 'posts', ttl: 'Instagram に投稿する', who: 'お店', body: el('div', { class: 'body' }, [
       el('p', { text: '下の「1週間分の投稿の下書き」を読んで直し、写真を選んで、Instagram のアプリから投稿してください。Google をつないだあとは、Instagram の投稿（フィード・リール）が、15分ほどで Google の「最新情報」にも自動で載ります。' }),
-      el('p', { class: 'muted', text: '投稿を予約しておける道具（SPINDLE）は、Mac で動きます。Mac をお使いになるときは、担当者にご相談ください。' }),
     ]) });
+
+    // 6. SPINDLE（前の申し込みページから2つだけを申し込んだお店には出さない）
+    if (v.spindle !== false) {
+      items.push({ id: 'spindleStart', ttl: 'SPINDLEを使い始める', who: 'お店・担当者', body: el('div', { class: 'body' }, [
+        el('p', { text: 'SPINDLE は、Instagram と Threads の投稿をまとめて作って、予約しておける道具です。お使いの端末で使えるように用意して、使い始める日と始め方を根本からご案内します。' }),
+        el('p', { class: 'muted', text: 'SPINDLE の分の料金（月額5,000円・税抜）は、使い始めてからいただきます。お店の Instagram へのログインは、お店の方がご自分で行います。' }),
+      ]) });
+    }
   }
   return items;
 }
 
-/* Mac がないお店の「Googleをつなぐ」。お店のビジネスプロフィールに、根本の Google アカウントを「管理者」として足してもらう。
+/* Mac に SPINDLE を入れるお店のほかの「Googleをつなぐ」。お店のビジネスプロフィールに、根本の Google アカウントを「管理者」として足してもらう。
    手順は Google のヘルプ「ビジネス プロフィールのユーザーを追加・削除・変更する」（support.google.com/business/answer/3403100）のとおり */
 function googleBody(v) {
   const mgr = v.gbpManager || '';
   const b = el('div', { class: 'body' }, [
-    el('p', { text: 'Instagram に投稿すると、Googleビジネスプロフィール（Googleマップや検索に出るお店のページ）の「最新情報」にも、自動で載るようになります。Mac がなくても使えます。そのために、根本の Google アカウントを、お店のビジネスプロフィールの「管理者」に追加してください。' }),
+    el('p', { text: 'Instagram に投稿すると、Googleビジネスプロフィール（Googleマップや検索に出るお店のページ）の「最新情報」にも、自動で載るようになります。お店のパソコンやスマホの電源が切れていても動きます。そのために、根本の Google アカウントを、お店のビジネスプロフィールの「管理者」に追加してください。' }),
   ]);
   if (mgr) b.append(el('div', { class: 'textbox', text: mgr }), el('div', { class: 'links' }, [copyBtn(() => mgr)]));
   else b.append(el('p', { class: 'muted', text: '追加するメールアドレスは、担当者からお知らせします。' }));
