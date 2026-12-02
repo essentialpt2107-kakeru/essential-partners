@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- 美yond カウンセリングの管理画面（https://essential-partners.co.jp/counsel/admin/）。
      カウンセリングシートの回答を、先に確かめること・お客様タイプ・聞くことと一緒に見る。
-     開くには口コミ強化システムの「全店舗の管理用の合言葉」が要る。お客様の情報はこのファイルに入れない（データ係から読むだけ）。検索結果には出さない。
+     開くには口コミ強化システムの「全店舗の管理用の合言葉」か、美yond の「お店の合言葉」が要る（ほかのお店の合言葉では開けない）。お客様の情報はこのファイルに入れない（データ係から読むだけ）。検索結果には出さない。
      手元では ?demo=1 で架空のお客様の見本が出る（demo.json。作り直しは node site/review/test/counsel_demo.js。接客の中身が入るので、公開の保管庫には置かない） -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -141,7 +141,7 @@ ul,dl{list-style:none}
 <main>
   <section class="login" id="login" hidden>
     <h1>カウンセリング</h1>
-    <p>全店舗の管理用の合言葉を入れてください。</p>
+    <p>美yond のお店の合言葉、または全店舗の管理用の合言葉</p>
     <form id="loginForm">
       <input id="pass" type="password" autocomplete="current-password" aria-label="合言葉" placeholder="合言葉">
       <label><input type="checkbox" id="keep">この端末で覚えておく</label>
@@ -182,7 +182,7 @@ const S = { pass: '', data: null, at: 0, q: '', f: 'all', done: new Set(), busy:
 const ERR = {
   wrong_pass: '合言葉がちがいます。',
   locked: 'まちがいが続いたため、1時間ほど開けません。',
-  forbidden: 'この画面は、全店舗の管理用の合言葉だけで開けます。',
+  forbidden: 'この画面は、美yond のお店の合言葉か、全店舗の管理用の合言葉で開けます。',
 };
 const wide = matchMedia('(min-width:861px)');
 const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }).replace(/-/g, '/');
@@ -272,7 +272,7 @@ function drawList() {
     day = d;
     return head + '<a class="item" href="#' + r.row + '"' + (cur && cur.row === r.row ? ' aria-current="true"' : '') + '><span class="ic" aria-hidden="true">' + esc(r.type ? r.type.icon : '・') + '</span><span class="tx"><b>' + esc(r.a.name) + '</b><small>' + esc(at.slice(11, 16)) + '　' + esc(String(r.a['*menus'] || '').replace(/, /g, '、')) + '</small></span>' + (r.must.length ? '<span class="badge">確認 ' + r.must.length + '</span>' : '') + '</a>';
   }).join('') || '<p class="empty">' + (S.data.rows.length ? 'あてはまる回答がありません' : 'まだ回答がありません') + '</p>';
-  if (S.data.total > S.data.rows.length && S.data.rows.length >= 300) $('items').insertAdjacentHTML('beforeend', '<p class="empty">新しい300件まで出しています。それより前は表で見られます。</p>');
+  if (S.data.total > S.data.rows.length && S.data.rows.length >= 300) $('items').insertAdjacentHTML('beforeend', '<p class="empty">新しい300件まで出しています。' + (S.data.sheet ? 'それより前は表で見られます。' : '') + '</p>');
 }
 let shown = 0;
 function drawView() {
