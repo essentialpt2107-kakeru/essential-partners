@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 美yond カウンセリングの管理画面（https://essential-partners.co.jp/counsel/admin/）。
+     カウンセリングシートの回答を、先に確かめること・お客様タイプ・聞くことと一緒に見る。
+     開くには口コミ強化システムの「全店舗の管理用の合言葉」が要る。お客様の情報はこのファイルに入れない（データ係から読むだけ）。検索結果には出さない。
+     ?demo=1 で架空のお客様の見本（demo.json。作り直しは node site/review/test/counsel_demo.js） -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src data:; base-uri 'none'; form-action 'none'">
+<title>カウンセリング｜美yond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0ABAB5;--deep:#078F8B;--dark:#0A6F6C;--soft:#EFF9F8;--edge:#CFEDEB;--ink:#23211F;--sub:#66696A;--line:#E3ECEB;--bg:#F6FAFA;--warn:#B4473C;--warn-soft:#FDF4F2;--warn-line:#EFCFCA;--head:57px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--dark)}
+ul,dl{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:5;height:var(--head);background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 18px}
+.logo{font-family:"Noto Serif JP",serif;font-weight:500;font-size:18px;letter-spacing:.06em}
+.tag{font-size:12px;color:var(--sub);border-left:1px solid var(--line);padding-left:12px;white-space:nowrap}
+.top .r{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--sub);white-space:nowrap}
+.top button{color:var(--dark);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+
+.demo{background:#FFF8E9;border-bottom:1px solid #F1E2BF;color:#6F5520;font-size:12.5px;padding:7px 18px}
+.login{max-width:380px;margin:9vh auto 0;padding:0 20px;text-align:center}
+.login h1{font-family:"Noto Serif JP",serif;font-weight:400;font-size:22px;letter-spacing:.08em}
+.login p{font-size:13px;color:var(--sub);margin-top:10px}
+.login input[type=password]{display:block;width:100%;margin-top:22px;padding:13px;border:1px solid var(--edge);border-radius:10px;background:var(--soft);font-size:18px;text-align:center;letter-spacing:.12em}
+.login label{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--sub);margin-top:12px}
+.login input[type=checkbox]{accent-color:var(--deep);width:17px;height:17px}
+.login .err{color:var(--warn);min-height:1.8em}
+.btn{display:inline-block;margin-top:6px;padding:11px 34px;border-radius:999px;background:var(--deep);color:#fff;font-weight:500}
+.btn:disabled{opacity:.5}
+
+.app{display:grid;grid-template-columns:336px minmax(0,1fr)}
+.list{background:var(--bg);border-right:1px solid var(--line);position:sticky;top:var(--head);height:calc(100vh - var(--head));overflow-y:auto}
+.tools{position:sticky;top:0;background:var(--bg);padding:14px 14px 10px;border-bottom:1px solid var(--line);z-index:1}
+.tools input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:16px}
+.filter{display:flex;gap:6px;margin-top:9px}
+.filter button{flex:1;font-size:12.5px;padding:5px 4px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--sub)}
+.filter button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.list h2{font-size:12px;font-weight:500;color:var(--sub);padding:14px 16px 5px}
+.item{display:flex;align-items:center;gap:12px;padding:11px 16px;background:#fff;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.item:hover{background:#FAFDFD}
+.item[aria-current=true]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--edge)}
+.ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:21px;line-height:1}
+.item .tx{min-width:0;flex:1}
+.item b{display:block;font-weight:500;line-height:1.5}
+.item small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.badge{flex:none;font-size:11px;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:999px;padding:0 8px;white-space:nowrap}
+.empty{padding:34px 16px;text-align:center;font-size:13px;color:var(--sub)}
+
+.view{padding:26px 38px 90px;max-width:900px;min-width:0}
+.back{display:none;font-size:14px;text-decoration:none;padding:4px 0 10px}
+.who h1{font-family:"Noto Serif JP",serif;font-weight:500;font-size:27px;letter-spacing:.04em;line-height:1.4}
+.who h1 small{font-size:15px;font-weight:400}
+.meta{font-size:13.5px;color:var(--sub)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pills li{font-size:13px;border:1px solid var(--edge);background:var(--soft);color:var(--dark);border-radius:999px;padding:1px 12px}
+.pills li.plain{background:#fff;border-color:var(--line);color:var(--ink)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
+.jump button{font-size:13px;color:var(--dark);padding:2px 0}
+.view h2{font-family:"Noto Serif JP",serif;font-weight:500;font-size:19px;letter-spacing:.05em;color:var(--dark);margin:36px 0 12px;scroll-margin-top:calc(var(--head) + 12px)}
+.view h2 small{font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:400;color:var(--sub);letter-spacing:0;margin-left:10px}
+.view h3{font-size:14px;font-weight:700;margin:22px 0 2px}
+
+.glance{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:5px 14px;margin-top:16px}
+.glance dt{font-size:12.5px;color:var(--sub);padding-top:2px}
+.prev{margin-top:14px;padding:10px 14px;border:1px solid var(--edge);border-radius:10px;font-size:13.5px}
+
+.must{border:1px solid var(--warn-line);border-radius:12px;background:var(--warn-soft);overflow:hidden}
+.must li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:2px 16px;padding:11px 16px}
+.must li+li{border-top:1px solid var(--warn-line)}
+.must b{color:var(--warn);font-weight:700;font-size:13.5px}
+.ok{font-size:13.5px;color:var(--sub);border:1px solid var(--line);border-radius:12px;padding:11px 16px}
+
+.type{border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.animal{display:flex;align-items:center;gap:16px;background:var(--soft);padding:14px 18px}
+.animal .e{font-size:40px;line-height:1}
+.animal b{display:block;font-family:"Noto Serif JP",serif;font-weight:500;font-size:20px;letter-spacing:.03em;line-height:1.4}
+.animal small{font-size:13px;color:var(--dark)}
+.rows{padding:4px 18px}
+.rows>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 16px;padding:10px 0}
+.rows>div+div{border-top:1px solid var(--line)}
+.rows dt{font-size:13px;color:var(--sub)}
+.rows .hot dt{color:var(--dark);font-weight:700}
+.note{font-size:12px;color:var(--sub);padding:9px 18px 12px;border-top:1px solid var(--line)}
+
+.ask{display:flex;gap:13px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.ask input{appearance:none;-webkit-appearance:none;flex:none;width:21px;height:21px;margin-top:2px;border:1.5px solid #B9DCDA;border-radius:50%;background:#fff center/13px no-repeat;cursor:pointer}
+.ask input:checked{border-color:var(--deep);background-color:var(--deep);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4l2.7 2.7L10 3.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ask small{display:block;font-size:12.5px;color:var(--sub);line-height:1.65}
+.ask input:checked+span{color:#8C9494}
+.ask input:checked+span small{color:#A6ADAD}
+
+.ans{border-top:1px solid var(--line)}
+.ans>div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:2px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ans dt{font-size:13px;color:var(--sub);padding-top:1px}
+.ans dd{white-space:pre-wrap;overflow-wrap:anywhere}
+.ans dd ul{margin:0}
+.ans .red dd{color:var(--warn);font-weight:500}
+.ans .red .pills li{color:var(--warn);border-color:var(--warn-line)}
+.foot{font-size:12px;color:var(--sub);margin-top:28px}
+
+@media (max-width:860px){
+  .app{display:block}
+  .list{position:static;height:auto;overflow:visible;border-right:0;min-height:calc(100vh - var(--head))}
+  .tools{top:var(--head)}
+  .app[data-open=true] .list,.app[data-open=false] .view{display:none}
+  .view{padding:14px 18px 70px}
+  .back{display:inline-block}
+  .must li,.rows>div,.ans>div{grid-template-columns:minmax(0,1fr)}
+  .who h1{font-size:24px}
+  .view h2 small{display:block;margin:3px 0 0}
+  .top{padding:0 16px;gap:10px}
+  .top .at{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo">美yond</div>
+  <div class="tag">カウンセリング</div>
+  <div class="r" id="bar" hidden><span class="at" id="at"></span><button type="button" id="reload">更新</button><button type="button" id="logout">閉じる</button></div>
+</header>
+<div class="demo" id="demoNote" hidden>見本です。出ているお客様はすべて架空です。</div>
+
+<main>
+  <section class="login" id="login" hidden>
+    <h1>カウンセリング</h1>
+    <p>全店舗の管理用の合言葉を入れてください。</p>
+    <form id="loginForm">
+      <input id="pass" type="password" autocomplete="current-password" aria-label="合言葉" placeholder="合言葉">
+      <label><input type="checkbox" id="keep">この端末で覚えておく</label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="open">開く</button>
+    </form>
+  </section>
+  <p class="empty" id="wait" hidden>読み込んでいます…</p>
+
+  <div class="app" id="app" data-open="false" hidden>
+    <nav class="list" aria-label="回答の一覧">
+      <div class="tools">
+        <input type="search" id="q" placeholder="お名前・施術でさがす" aria-label="お名前・施術でさがす">
+        <div class="filter" id="filter">
+          <button type="button" data-f="all" aria-pressed="true">すべて</button>
+          <button type="button" data-f="today" aria-pressed="false">今日</button>
+          <button type="button" data-f="must" aria-pressed="false">確認あり</button>
+        </div>
+      </div>
+      <div id="items"></div>
+    </nav>
+    <article class="view" id="view"></article>
+  </div>
+</main>
+
+<script>
+// データ係（site/review/gas/Code.gs）のウェブアプリの URL。口コミ強化システムと同じもの
+const API = 'https://script.google.com/macros/s/AKfycbwMwZ1ueJFTGyj9Y0z58rmdKbwnxBWoWzyY3ExMVtH5OGrhVM0RI-gdKHT6gebIRuPy7g/exec';
+const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const box = {
+  get() { try { return localStorage.getItem('counsel_admin_pass') || ''; } catch (e) { return ''; } },
+  set(v) { try { localStorage.setItem('counsel_admin_pass', v); } catch (e) {} },
+  del() { try { localStorage.removeItem('counsel_admin_pass'); } catch (e) {} },
+};
+const S = { pass: '', data: null, at: 0, q: '', f: 'all', done: new Set(), busy: false };
+const ERR = {
+  wrong_pass: '合言葉がちがいます。',
+  locked: 'まちがいが続いたため、1時間ほど開けません。',
+  forbidden: 'この画面は、全店舗の管理用の合言葉だけで開けます。',
+};
+const wide = matchMedia('(min-width:861px)');
+const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }).replace(/-/g, '/');
+
+/* ---------- ご回答の並び（ここに無い新しい質問は「そのほかの回答」に出る） ---------- */
+const MULTI = new Set(['allergy', 'skin', 'body', 'face', 'tex', 'cond', 'tired', 'slim', 'browWish', 'browExp', 'browSelf', 'expect', 'talk', 'life', 'care', 'why', 'liked', 'disliked', 'found']);
+const GROUPS = [
+  ['お悩み・ご希望', [['skin', '肌の悩み'], ['face', 'お顔の悩み'], ['tex', '肌質の悩み'], ['body', '痩身の悩み'], ['slim', '痩せたい部位'], ['cond', '体質の悩み'], ['tired', '疲れている箇所'], ['goal', 'いつまでにどうなりたい'], ['ideal', '理想の状態'], ['expect', '施術への期待'], ['past', '過去に受けた施術'], ['browWish', '眉で気になること'], ['browExp', '眉の施術経験'], ['browSelf', '眉の自己処理'], ['browLast', '最後の自己処理']]],
+  ['過ごし方・サロンの経験', [['talk', 'ご希望の対応'], ['stay', '施術中の過ごし方'], ['power', '強さの希望'], ['aroma', '精油の香り'], ['liked', '嬉しかったこと'], ['disliked', '嫌だったこと']]],
+  ['生活・お手入れ', [['life', '生活習慣'], ['care', '使っているスキンケア'], ['careNote', 'スキンケアの内容'], ['home', 'ホームケアのアドバイス']]],
+  ['からだのこと', [['preg', '妊娠中・授乳中'], ['allergy', 'アレルギー'], ['history', '通院・持病・お薬'], ['trouble', '今の肌トラブル'], ['avoid', '施術を避ける箇所'], ['noTouch', '触られたくない箇所'], ['peel1w', '1週間以内のピーリング'], ['patch', 'パッチテストの希望']]],
+  ['ご来店のきっかけ', [['found', '何を見て'], ['keyword', '検索したキーワード'], ['why', '当サロンに決めた理由']]],
+  ['ご協力・ご要望', [['google', '口コミのご協力'], ['photo', '写真の掲載'], ['worry', 'ご不安・ご要望']]],
+  ['基本情報', [['birth', '生年月日'], ['phone', '電話番号'], ['email', 'メールアドレス'], ['address', 'ご住所'], ['job', 'ご職業']]],
+  ['同意と控え', [['*agreed', '同意した同意書'], ['sign', 'ご署名'], ['*day', '同意の日付'], ['*mail', '控えのメール']]],
+];
+const SHOWN = new Set(GROUPS.flatMap(g => g[1].map(x => x[0])).concat(['name', 'kana', '*at', '*menus', '*warn', '*type', '*ask']));
+
+const pills = (v, plain) => '<ul class="pills">' + String(v).split(', ').filter(Boolean).map(x => '<li' + (plain ? ' class="plain"' : '') + '>' + esc(x) + '</li>').join('') + '</ul>';
+function value(k, v) {
+  if (k === 'phone') return '<a href="tel:' + esc(String(v).replace(/[^\d+]/g, '')) + '">' + esc(v) + '</a>';
+  if (k === 'email') return '<a href="mailto:' + esc(encodeURIComponent(v).replace('%40', '@')) + '">' + esc(v) + '</a>';
+  return MULTI.has(k) ? pills(v, true) : esc(v);
+}
+function answers(a) {
+  const red = k => (k === 'preg' && a[k] === 'はい') || (k === 'allergy' && a[k] !== 'なし') || (['history', 'trouble', 'avoid', 'noTouch'].includes(k)) || (['peel1w', 'patch'].includes(k) && a[k] === 'はい');
+  const rest = Object.keys(a).filter(k => !SHOWN.has(k)).map(k => [k, S.data.labels[k] || k]);
+  return GROUPS.concat(rest.length ? [['そのほかの回答', rest]] : []).map(([t, qs]) => {
+    const rows = qs.filter(([k]) => a[k]);
+    return rows.length ? '<h3>' + esc(t) + '</h3><dl class="ans">' + rows.map(([k, l]) => '<div' + (red(k) ? ' class="red"' : '') + '><dt>' + esc(l) + '</dt><dd>' + value(k, a[k]) + '</dd></div>').join('') + '</dl>' : '';
+  }).join('');
+}
+
+/* ---------- 1人分の画面 ---------- */
+function glance(r) {
+  const a = r.a, uniq = v => [...new Set(v)].filter(x => x && !/^(なし|特になし)$/.test(x));
+  const worry = uniq(['skin', 'face', 'tex', 'body', 'slim', 'cond', 'browWish', 'tired'].flatMap(k => String(a[k] || '').split(', ')));
+  const found = [a.found, a.keyword && '「' + a.keyword + '」で検索'].filter(Boolean).join('／');
+  return '<dl class="glance">' + [['お悩み', worry.join('、')], ['目標', [a.goal, a.ideal].filter(Boolean).join('／')], ['期待', a.expect], ['きっかけ', found]]
+    .filter(x => x[1]).map(x => '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>';
+}
+function prev(r) {
+  if (!r.prev) return '';
+  const p = r.prev;
+  const diff = [p.gone.length && 'なくなったもの＝<b>' + esc(p.gone.join('・')) + '</b>', p.added.length && '増えたもの＝<b>' + esc(p.added.join('・')) + '</b>'].filter(Boolean).join('、');
+  return '<p class="prev">前にもご回答があります（' + esc(p.at.slice(0, 10)) + '）。' + (diff ? '前回から、' + diff + '。' : '前回と同じお悩み・生活習慣です。') + (p.gone.length ? '「前回はチェックがありましたが、なくなりましたね」と会話に使えます。' : '') + '</p>';
+}
+function type(t) {
+  if (!t) return '<p class="ok">生年月日を読み取れなかったため、タイプは出せませんでした。</p>';
+  const row = (l, v, hot) => '<div' + (hot ? ' class="hot"' : '') + '><dt>' + esc(l) + '</dt><dd>' + esc(v) + '</dd></div>';
+  return '<div class="type"><div class="animal"><span class="e" aria-hidden="true">' + esc(t.icon) + '</span><div><b>' + esc(t.name) + '</b><small>' + esc(t.group) + '（' + esc(t.groupName) + '）・' + esc(t.sign[0]) + '・' + esc(t.star[0]) + '</small></div></div><dl class="rows">' +
+    row('どんな人', t.who) + row('響く話し方', t.talk, true) + row('気をつけること', t.avoid, true) + row(t.group + '（' + t.groupName + '）', t.groupTalk) + row(t.sign[0], t.sign[1]) + row(t.star[0], t.star[1]) +
+    '</dl><p class="note">生年月日からの占い（動物・星座・九星）です。会話のきっかけ用の参考なので、決めつけず、目の前のお客様の様子を優先してください。お客様への控えには入りません。</p></div>';
+}
+function asks(r) {
+  return r.asks.map(([t, qs], g) => '<h3>' + esc(t) + '</h3>' + qs.map(([q, why], i) => {
+    const id = r.row + ':' + g + ':' + i;
+    return '<label class="ask"><input type="checkbox" data-id="' + id + '"' + (S.done.has(id) ? ' checked' : '') + '><span>' + esc(q) + (why ? '<small>' + esc(why) + '</small>' : '') + '</span></label>';
+  }).join('')).join('');
+}
+function detail(r) {
+  const a = r.a;
+  const meta = [a.kana, r.age !== null && r.age + '歳' + (a.birth ? '（' + a.birth + '）' : ''), a.job].filter(Boolean).map(esc).join(' ・ ');
+  const sheet = S.data.sheet ? ' ・ <a href="' + esc(S.data.sheet + '#gid=0&range=A' + r.row) + '" target="_blank" rel="noopener">表で開く</a>' : '';
+  return '<a class="back" href="#">‹ 一覧へ</a>' +
+    '<header class="who"><h1>' + esc(a.name) + '<small> 様</small></h1><p class="meta">' + meta + '</p><p class="meta">' + esc(String(a['*at'] || '').slice(0, 16)) + ' ご記入' + sheet + '</p>' + pills(a['*menus'] || '') + '</header>' +
+    '<div class="jump"><button type="button" data-to="s1">確かめる' + (r.must.length ? '（' + r.must.length + '）' : '') + '</button><button type="button" data-to="s2">タイプ</button><button type="button" data-to="s3">聞くこと</button><button type="button" data-to="s4">ご回答</button></div>' +
+    glance(r) + prev(r) +
+    '<h2 id="s1">先に確かめること</h2>' + (r.must.length ? '<ul class="must">' + r.must.map(m => '<li><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></li>').join('') + '</ul>' : '<p class="ok">シートの回答に、禁忌・アレルギー・妊娠授乳・持病・肌トラブルの申告はありません。体調は、はじめにひと言たずねてください。</p>') +
+    '<h2 id="s2">お客様タイプ</h2>' + type(r.type) +
+    '<h2 id="s3">カウンセリングで聞くこと<small>チェックは、この画面だけの目印です（保存されません）</small></h2>' + asks(r) +
+    '<h2 id="s4">ご回答</h2>' + answers(a) +
+    '<p class="foot">聞くことは、シートの回答から決まりに沿って出しています（AI には送っていません）。お肌の状態とお客様のお話を優先してください。</p>';
+}
+
+/* ---------- 一覧 ---------- */
+const current = () => { const n = Number(location.hash.slice(1)); return (S.data.rows || []).find(r => r.row === n) || null; };
+function drawList() {
+  const q = S.q.normalize('NFKC').replace(/\s/g, '').toLowerCase();
+  const hit = r => !q || [r.a.name, r.a.kana, r.a['*menus'], r.a.phone].join('|').normalize('NFKC').replace(/\s/g, '').toLowerCase().includes(q);
+  const rows = S.data.rows.filter(r => hit(r) && (S.f === 'all' || (S.f === 'today' ? String(r.a['*at']).startsWith(today()) : r.must.length)));
+  const cur = current();
+  let day = '';
+  $('items').innerHTML = rows.map(r => {
+    const at = String(r.a['*at'] || ''), d = at.slice(0, 10);
+    const head = d !== day ? '<h2>' + esc(d === today() ? '今日' : d) + '</h2>' : '';
+    day = d;
+    return head + '<a class="item" href="#' + r.row + '"' + (cur && cur.row === r.row ? ' aria-current="true"' : '') + '><span class="ic" aria-hidden="true">' + esc(r.type ? r.type.icon : '・') + '</span><span class="tx"><b>' + esc(r.a.name) + '</b><small>' + esc(at.slice(11, 16)) + '　' + esc(String(r.a['*menus'] || '').replace(/, /g, '、')) + '</small></span>' + (r.must.length ? '<span class="badge">確認 ' + r.must.length + '</span>' : '') + '</a>';
+  }).join('') || '<p class="empty">' + (S.data.rows.length ? 'あてはまる回答がありません' : 'まだ回答がありません') + '</p>';
+  if (S.data.total > S.data.rows.length && S.data.rows.length >= 300) $('items').insertAdjacentHTML('beforeend', '<p class="empty">新しい300件まで出しています。それより前は表で見られます。</p>');
+}
+let shown = 0;
+function drawView() {
+  const r = current() || (wide.matches ? S.data.rows[0] : null);
+  $('app').dataset.open = String(!!current());
+  $('view').innerHTML = r ? detail(r) : '<p class="empty">一覧からお客様を選んでください</p>';
+  if ((r ? r.row : 0) !== shown) { shown = r ? r.row : 0; scrollTo(0, 0); }
+}
+function draw() { drawList(); drawView(); $('at').textContent = new Date(S.at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }) + ' 時点'; }
+
+/* ---------- 読み込み ---------- */
+async function load() {
+  const d = DEMO ? await fetch('demo.json').then(r => r.json())
+    : await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'a_counsel_list', pass: S.pass }) }).then(r => r.json());
+  if (d.error) throw d;
+  S.data = d; S.at = Date.now();
+}
+function show(id) { ['login', 'wait', 'app'].forEach(x => { $(x).hidden = x !== id; }); $('bar').hidden = id !== 'app'; }
+function close(msg) {
+  S.pass = ''; S.data = null; S.done.clear(); shown = 0;
+  $('items').innerHTML = ''; $('view').innerHTML = ''; $('pass').value = '';
+  $('err').textContent = msg || '';
+  show('login');
+}
+async function start() {
+  show('wait');
+  try { await load(); show('app'); draw(); return true; } catch (e) {
+    const bad = e && ERR[e.error];
+    if (bad) box.del();
+    close(bad || '読み込めませんでした。電波のよいところで、もう一度お試しください。');
+    return false;
+  }
+}
+async function reload() {
+  if (S.busy || !S.data) return;
+  S.busy = true; $('reload').textContent = '更新中…';
+  try { await load(); draw(); } catch (e) { if (e && ERR[e.error]) { box.del(); close(ERR[e.error]); } else $('at').textContent = '更新できませんでした'; }
+  S.busy = false; $('reload').textContent = '更新';
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pass = $('pass').value.trim();
+  if (!pass) return;
+  S.pass = pass;
+  const keep = $('keep').checked;
+  if (await start() && keep) box.set(pass);
+});
+$('reload').addEventListener('click', reload);
+$('logout').addEventListener('click', () => { box.del(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); close(''); });
+$('q').addEventListener('input', e => { S.q = e.target.value; drawList(); });
+$('filter').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  S.f = b.dataset.f;
+  $('filter').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  drawList();
+});
+$('view').addEventListener('change', e => { const id = e.target.dataset.id; if (id) S.done[e.target.checked ? 'add' : 'delete'](id); });
+$('view').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) $(b.dataset.to).scrollIntoView({ behavior: 'smooth' }); });
+addEventListener('hashchange', () => { if (S.data) draw(); });
+wide.addEventListener('change', () => { if (S.data) draw(); });
+// 席を外して戻ったとき、1分より前の画面なら読み直す（シートを書き終えたお客様がすぐ出るように）
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.data && !DEMO && Date.now() - S.at > 60000) reload(); });
+
+$('demoNote').hidden = !DEMO;
+S.pass = DEMO ? 'demo' : box.get();
+if (S.pass) start(); else show('login');
+</script>
+</body>
+</html>
