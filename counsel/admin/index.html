@@ -6,7 +6,7 @@
 <!-- 美yond カウンセリングの管理画面（https://essential-partners.co.jp/counsel/admin/）。
      カウンセリングシートの回答を、先に確かめること・お客様タイプ・聞くことと一緒に見る。
      開くには口コミ強化システムの「全店舗の管理用の合言葉」が要る。お客様の情報はこのファイルに入れない（データ係から読むだけ）。検索結果には出さない。
-     ?demo=1 で架空のお客様の見本（demo.json。作り直しは node site/review/test/counsel_demo.js） -->
+     手元では ?demo=1 で架空のお客様の見本が出る（demo.json。作り直しは node site/review/test/counsel_demo.js。接客の中身が入るので、公開の保管庫には置かない） -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
@@ -170,7 +170,7 @@ ul,dl{list-style:none}
 <script>
 // データ係（site/review/gas/Code.gs）のウェブアプリの URL。口コミ強化システムと同じもの
 const API = 'https://script.google.com/macros/s/AKfycbwMwZ1ueJFTGyj9Y0z58rmdKbwnxBWoWzyY3ExMVtH5OGrhVM0RI-gdKHT6gebIRuPy7g/exec';
-const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+const DEMO = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('demo') === '1'; // 見本は手元の確認用（接客の中身が入るので公開しない）
 const $ = id => document.getElementById(id);
 const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const box = {
