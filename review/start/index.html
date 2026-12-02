@@ -250,11 +250,11 @@ footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center
         <div class="field">
           <label class="agree" style="margin-top:0"><input type="checkbox" id="threads"><span>Threads も使う</span></label>
         </div>
-        <div class="field" data-f="mac">
-          <div class="q">Mac をお持ちですか<span class="req">必須</span></div>
-          <p class="help">SPINDLE（予約投稿の道具）は Mac で動きます（予約した投稿は、Mac の電源が入っている間に出ます）。Mac がなくても、口コミ強化システムと GBP連携は使えます。</p>
-          <div class="chips" id="mac"></div>
-          <div class="err">どれか1つ選んでください。</div>
+        <div class="field" data-f="devices">
+          <div class="q">お使いの端末<span class="req">必須</span></div>
+          <p class="help">SPINDLE（予約投稿の道具）を使うものを、あてはまるだけ選んでください。Mac・Windows・iPad・スマホ、いまお使いのもので使えます。</p>
+          <div class="chips" id="devices"></div>
+          <div class="err">1つ以上選んでください。</div>
         </div>
         <div class="field">
           <div class="q">投稿の頻度の目安<span class="opt">任意</span></div>
@@ -264,10 +264,12 @@ footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center
 
       <section>
         <div class="sec-head"><span class="no">v.</span><h2>お申し込みの確認</h2></div>
-        <!-- Mac の答えで切りかわる（下の script の PLANS。Mac がないお店は、口コミ強化システムと GBP連携の2つ。2026-12-01） -->
+        <!-- どの端末のお店も3点セット。SPINDLE の分は、使い始めてから（2026-12-02） -->
         <div class="price">
-          <div class="big" id="priceBig">3点セット　月額 <b>9,000</b> 円<small>（税抜）</small></div>
-          <p id="priceNote">税込 9,900円（1日あたり300円）。口コミ強化システム・SPINDLE・GBP連携の3つ全部です。契約期間の縛りはありません。12月31日までのお申し込みの価格です。</p>
+          <div class="big">3点セット　月額 <b>9,000</b> 円<small>（税抜）</small></div>
+          <p>税込 9,900円。1日あたり300円（税抜）。口コミ強化システム・SPINDLE・GBP連携の3つ全部です。</p>
+          <p>SPINDLE を使い始める日は、お申し込みのあとにご案内します。SPINDLE の分（月額5,000円・税抜）は、使い始めてからいただきます。それまでは、2つ分の月額4,000円（税抜。税込 4,400円）です。</p>
+          <p>契約期間の縛りはありません。12月31日までのお申し込みの価格です。一部だけをご希望のときは、下の「ご質問・ご要望」にお書きください。</p>
         </div>
         <div class="field">
           <label class="q" for="billing">請求書の宛名<span class="opt">任意</span></label>
@@ -279,7 +281,7 @@ footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center
           <textarea id="question" rows="2"></textarea>
         </div>
         <div class="field" data-f="agree">
-          <label class="agree"><input type="checkbox" id="agree"><span id="agreeText">3点セット（月額9,000円・税抜）に申し込みます。</span></label>
+          <label class="agree"><input type="checkbox" id="agree"><span>3点セット（月額9,000円・税抜。SPINDLE の分は、使い始めてから）に申し込みます。</span></label>
           <div class="err">内容をご確認のうえ、チェックを入れてください。</div>
         </div>
         <div class="hp" aria-hidden="true"><label>ウェブサイト<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
@@ -302,12 +304,12 @@ const params = new URLSearchParams(location.search);
 const DEMO = !API || params.get('demo') === '1';
 const CODE = (params.get('c') || '').trim().toLowerCase();
 const $ = id => document.getElementById(id);
-// データ係の OB_KINDS・OB_TONES・OB_EMOJI・OB_MAC・OB_FREQ と同じ並び
+// データ係の OB_KINDS・OB_TONES・OB_EMOJI・OB_DEVICES・OB_FREQ と同じ並び
 const KINDS = ['エステ・美容サロン', 'ネイル・まつげ・眉', '美容室', '整骨院・接骨院', '鍼灸院', '整体院', '飲食店', 'その他'];
 const CLINIC = ['整骨院・接骨院', '鍼灸院', '整体院'];
 const TONES = ['ていねい・落ち着いた', '親しみやすい・明るい', '上品・高級感', '元気・カジュアル'];
 const EMOJI = ['よく使う', '少しだけ', '使わない'];
-const MACS = ['はい', 'いいえ', 'わからない'];
+const DEVICES = ['Mac', 'Windows', 'iPad', 'スマホ', 'その他・わからない'];
 const FREQS = ['週1〜2回', '週3〜4回', 'ほぼ毎日'];
 const TEXTS = ['name', 'kindDetail', 'area', 'person', 'email', 'tel', 'menus', 'strengths', 'customers', 'staff', 'wanted', 'avoid', 'replies', 'reviewUrl', 'talk', 'instagram', 'billing', 'question'];
 const SAVE_KEY = 'ob_draft_' + (CODE || 'demo');
@@ -332,11 +334,12 @@ function chips(id, list, type) {
   });
 }
 const picked = id => { const i = document.querySelector('input[name="' + id + '"]:checked'); return i ? i.value : ''; };
+const pickedAll = id => Array.from(document.querySelectorAll('input[name="' + id + '"]:checked')).map(i => i.value);
 
 chips('kind', KINDS);
 chips('tone', TONES);
 chips('emoji', EMOJI);
-chips('mac', MACS);
+chips('devices', DEVICES, 'checkbox');
 chips('freq', FREQS);
 
 function onKind() {
@@ -347,43 +350,11 @@ function onKind() {
 }
 document.querySelectorAll('input[name="kind"]').forEach(i => i.addEventListener('change', onKind));
 
-// Mac の答えで、申し込む組み合わせと価格を切りかえる。Mac がないお店は、口コミ強化システムと GBP連携の2つ
-// （12月のパンフレット・3点セットの営業資料と同じ。2026-12-01）。データ係のメールも同じ分け方
-const SET_BIG = '3点セット　月額 <b>9,000</b> 円<small>（税抜）</small>';
-const SET_NOTE = '税込 9,900円（1日あたり300円）。口コミ強化システム・SPINDLE・GBP連携の3つ全部です。';
-const PLAN_TAIL = '契約期間の縛りはありません。12月31日までのお申し込みの価格です。';
-const PLANS = {
-  set: { big: SET_BIG, note: SET_NOTE + PLAN_TAIL, agree: '3点セット（月額9,000円・税抜）に申し込みます。' },
-  nomac: {
-    big: '2つで　月額 <b>4,000</b> 円<small>（税抜）</small>',
-    note: '口コミ強化システムと GBP連携の2つです（SPINDLE は Mac で動くので入りません）。税込 4,400円。口コミ強化システムだけ（月額2,500円・税抜）をご希望のときは、下の「ご質問・ご要望」にお書きください。' + PLAN_TAIL,
-    agree: '口コミ強化システムと GBP連携の2つ（月額4,000円・税抜）に申し込みます。',
-  },
-  unsure: {
-    big: SET_BIG,
-    note: SET_NOTE + 'Mac がないとわかったときは、口コミ強化システムと GBP連携の2つ（月額4,000円・税抜）になります。' + PLAN_TAIL,
-    agree: '3点セット（月額9,000円・税抜）に申し込みます。Mac がないときは、口コミ強化システムと GBP連携の2つ（月額4,000円・税抜）にします。',
-  },
-};
-let curPlan = 'set';
-function onMac() {
-  const m = picked('mac');
-  const next = m === 'いいえ' ? 'nomac' : m === 'わからない' ? 'unsure' : 'set';
-  const p = PLANS[next];
-  $('priceBig').innerHTML = p.big;
-  $('priceNote').textContent = p.note;
-  $('agreeText').textContent = p.agree;
-  // 申し込む中身が変わったら、確認のチェックは付け直してもらう
-  if (next !== curPlan) $('agree').checked = false;
-  curPlan = next;
-}
-document.querySelectorAll('input[name="mac"]').forEach(i => i.addEventListener('change', onMac));
-
 // 書きかけをこの端末にだけ残す（読み込み直しても消えないように）。送ったら消す
 function saveDraft() {
-  const d = { threads: $('threads').checked };
+  const d = { threads: $('threads').checked, devices: pickedAll('devices') };
   TEXTS.forEach(k => { d[k] = $(k).value; });
-  ['kind', 'tone', 'emoji', 'mac', 'freq'].forEach(k => { d[k] = picked(k); });
+  ['kind', 'tone', 'emoji', 'freq'].forEach(k => { d[k] = picked(k); });
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch (e) {}
 }
 function loadDraft() {
@@ -391,13 +362,14 @@ function loadDraft() {
   try { d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {}
   if (!d) return;
   TEXTS.forEach(k => { if (typeof d[k] === 'string') $(k).value = d[k]; });
-  ['kind', 'tone', 'emoji', 'mac', 'freq'].forEach(k => {
+  ['kind', 'tone', 'emoji', 'freq'].forEach(k => {
     const i = d[k] && Array.from(document.querySelectorAll('input[name="' + k + '"]')).find(x => x.value === d[k]);
     if (i) i.checked = true;
   });
+  const devices = Array.isArray(d.devices) ? d.devices : [];
+  document.querySelectorAll('input[name="devices"]').forEach(i => { i.checked = devices.indexOf(i.value) >= 0; });
   $('threads').checked = !!d.threads;
   onKind();
-  onMac();
 }
 $('form').addEventListener('input', saveDraft);
 $('form').addEventListener('change', saveDraft);
@@ -426,7 +398,7 @@ function check(d) {
   if (d.talk && !/^https:\/\/\S+$/.test(d.talk) && !/^\+?\d{9,15}$/.test(d.talk.normalize('NFKC').replace(/[\s\-‐ー()]/g, ''))) bad.push('talk');
   const ig = d.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^[@＠]/, '');
   if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) bad.push('instagram');
-  if (!d.mac) bad.push('mac');
+  if (!d.devices.length) bad.push('devices');
   if (!d.agree) bad.push('agree');
   return bad;
 }
@@ -441,9 +413,9 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault();
   document.querySelectorAll('.field.bad').forEach(b => b.classList.remove('bad'));
   $('formErr').classList.remove('on');
-  const d = { action: 'onboard', c: CODE, threads: $('threads').checked, agree: $('agree').checked, website: $('website').value };
+  const d = { action: 'onboard', c: CODE, devices: pickedAll('devices'), threads: $('threads').checked, agree: $('agree').checked, website: $('website').value };
   TEXTS.forEach(k => { d[k] = $(k).value.trim(); });
-  ['kind', 'tone', 'emoji', 'mac', 'freq'].forEach(k => { d[k] = picked(k); });
+  ['kind', 'tone', 'emoji', 'freq'].forEach(k => { d[k] = picked(k); });
   const bad = check(d);
   if (bad.length) {
     bad.forEach(mark);
@@ -463,7 +435,8 @@ $('form').addEventListener('submit', async e => {
   }
   if (res && res.ok) {
     try { localStorage.removeItem(SAVE_KEY); } catch (e2) {}
-    location.href = '../guide/?k=' + encodeURIComponent(res.k || '') + (DEMO ? '&demo=1' : '');
+    // 見本のガイドは、選んだ端末に合わせて見せる（Mac があれば Mac の進め方）
+    location.href = '../guide/?k=' + encodeURIComponent(res.k || '') + (DEMO ? '&demo=1' + (d.devices.indexOf('Mac') >= 0 ? '&mac=1' : '') : '');
     return;
   }
   $('sending').hidden = true;
