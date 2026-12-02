@@ -80,6 +80,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal-lin
 .price{margin:18px 0 6px;padding:18px 16px;background:var(--mint);border-radius:8px}
 .price .big{font-family:"Shippori Mincho",serif;font-size:22px;letter-spacing:.06em}
 .price .big b{font-size:30px;font-weight:600;color:var(--teal)}
+.price .big small{white-space:nowrap}
 .price p{font-size:13.5px;color:var(--sub);margin-top:4px}
 .agree{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14.5px}
 .agree input{width:22px;height:22px;margin-top:3px;accent-color:var(--teal);flex:none}
@@ -242,7 +243,7 @@ footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center
         </div>
         <div class="field" data-f="instagram">
           <label class="q" for="instagram">Instagram のアカウント名<span class="opt">任意</span></label>
-          <p class="help">@ のあとの名前。SPINDLE につなぐときに使います。</p>
+          <p class="help">@ のあとの名前。SPINDLE と GBP連携（Instagram の投稿を Google にも出すしくみ）で使います。</p>
           <input type="text" id="instagram" maxlength="80" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例）salon_beyond">
           <div class="err">英数字・ピリオド・アンダーバーの名前を入れてください。</div>
         </div>
@@ -251,7 +252,7 @@ footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center
         </div>
         <div class="field" data-f="mac">
           <div class="q">Mac をお持ちですか<span class="req">必須</span></div>
-          <p class="help">SPINDLE と GBP連携は Mac で動きます（予約投稿は Mac の電源が入っている間に出ます）。</p>
+          <p class="help">SPINDLE（予約投稿の道具）は Mac で動きます（予約した投稿は、Mac の電源が入っている間に出ます）。Mac がなくても、口コミ強化システムと GBP連携は使えます。</p>
           <div class="chips" id="mac"></div>
           <div class="err">どれか1つ選んでください。</div>
         </div>
@@ -263,9 +264,10 @@ footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center
 
       <section>
         <div class="sec-head"><span class="no">v.</span><h2>お申し込みの確認</h2></div>
+        <!-- Mac の答えで切りかわる（下の script の PLANS。Mac がないお店は、口コミ強化システムと GBP連携の2つ。2026-12-01） -->
         <div class="price">
-          <div class="big">3点セット　月額 <b>9,000</b> 円<small>（税抜）</small></div>
-          <p>税込 9,900円（1日あたり300円）。口コミ強化システム・SPINDLE・GBP連携の3つ全部です。契約期間の縛りはありません。12月31日までのお申し込みの価格です。</p>
+          <div class="big" id="priceBig">3点セット　月額 <b>9,000</b> 円<small>（税抜）</small></div>
+          <p id="priceNote">税込 9,900円（1日あたり300円）。口コミ強化システム・SPINDLE・GBP連携の3つ全部です。契約期間の縛りはありません。12月31日までのお申し込みの価格です。</p>
         </div>
         <div class="field">
           <label class="q" for="billing">請求書の宛名<span class="opt">任意</span></label>
@@ -277,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:22px 18px 36px;text-align:center
           <textarea id="question" rows="2"></textarea>
         </div>
         <div class="field" data-f="agree">
-          <label class="agree"><input type="checkbox" id="agree"><span>3点セット（月額9,000円・税抜）に申し込みます。</span></label>
+          <label class="agree"><input type="checkbox" id="agree"><span id="agreeText">3点セット（月額9,000円・税抜）に申し込みます。</span></label>
           <div class="err">内容をご確認のうえ、チェックを入れてください。</div>
         </div>
         <div class="hp" aria-hidden="true"><label>ウェブサイト<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
@@ -345,6 +347,38 @@ function onKind() {
 }
 document.querySelectorAll('input[name="kind"]').forEach(i => i.addEventListener('change', onKind));
 
+// Mac の答えで、申し込む組み合わせと価格を切りかえる。Mac がないお店は、口コミ強化システムと GBP連携の2つ
+// （12月のパンフレット・3点セットの営業資料と同じ。2026-12-01）。データ係のメールも同じ分け方
+const SET_BIG = '3点セット　月額 <b>9,000</b> 円<small>（税抜）</small>';
+const SET_NOTE = '税込 9,900円（1日あたり300円）。口コミ強化システム・SPINDLE・GBP連携の3つ全部です。';
+const PLAN_TAIL = '契約期間の縛りはありません。12月31日までのお申し込みの価格です。';
+const PLANS = {
+  set: { big: SET_BIG, note: SET_NOTE + PLAN_TAIL, agree: '3点セット（月額9,000円・税抜）に申し込みます。' },
+  nomac: {
+    big: '2つで　月額 <b>4,000</b> 円<small>（税抜）</small>',
+    note: '口コミ強化システムと GBP連携の2つです（SPINDLE は Mac で動くので入りません）。税込 4,400円。口コミ強化システムだけ（月額2,500円・税抜）をご希望のときは、下の「ご質問・ご要望」にお書きください。' + PLAN_TAIL,
+    agree: '口コミ強化システムと GBP連携の2つ（月額4,000円・税抜）に申し込みます。',
+  },
+  unsure: {
+    big: SET_BIG,
+    note: SET_NOTE + 'Mac がないとわかったときは、口コミ強化システムと GBP連携の2つ（月額4,000円・税抜）になります。' + PLAN_TAIL,
+    agree: '3点セット（月額9,000円・税抜）に申し込みます。Mac がないときは、口コミ強化システムと GBP連携の2つ（月額4,000円・税抜）にします。',
+  },
+};
+let curPlan = 'set';
+function onMac() {
+  const m = picked('mac');
+  const next = m === 'いいえ' ? 'nomac' : m === 'わからない' ? 'unsure' : 'set';
+  const p = PLANS[next];
+  $('priceBig').innerHTML = p.big;
+  $('priceNote').textContent = p.note;
+  $('agreeText').textContent = p.agree;
+  // 申し込む中身が変わったら、確認のチェックは付け直してもらう
+  if (next !== curPlan) $('agree').checked = false;
+  curPlan = next;
+}
+document.querySelectorAll('input[name="mac"]').forEach(i => i.addEventListener('change', onMac));
+
 // 書きかけをこの端末にだけ残す（読み込み直しても消えないように）。送ったら消す
 function saveDraft() {
   const d = { threads: $('threads').checked };
@@ -363,6 +397,7 @@ function loadDraft() {
   });
   $('threads').checked = !!d.threads;
   onKind();
+  onMac();
 }
 $('form').addEventListener('input', saveDraft);
 $('form').addEventListener('change', saveDraft);
