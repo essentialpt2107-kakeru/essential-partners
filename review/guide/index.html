@@ -211,11 +211,11 @@ const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let VIEW = null;
 
-/* ---------- 見本のデータ（?demo=1。Mac の進め方は ?demo=1&mac=1） ---------- */
+/* ---------- 見本のデータ（?demo=1。Mac の進め方は ?demo=1&mac=1、営業代行の方経由は &plan=partner） ---------- */
 const DEMO_VIEW = {
   name: 'サロン ビヨンド（見本）', person: '山田', category: 'エステサロン', survey: 'salon',
   surveyUrl: 'https://essential-partners.co.jp/review/?demo=1', adminUrl: 'https://essential-partners.co.jp/review/admin/?demo=1',
-  mac: params.get('mac') === '1' ? 'はい' : 'いいえ', spindle: true, gbp: null, gbpManager: '', instagram: '@salon_beyond', threads: 'はい',
+  mac: params.get('mac') === '1' ? 'はい' : 'いいえ', spindle: true, plan: params.get('plan') === 'partner' ? 'partner' : 'direct', gbp: null, gbpManager: '', instagram: '@salon_beyond', threads: 'はい',
   steps: { survey: 'wait', keywords: 'wait', gbp: 'wait', posts1: 'wait', posts2: 'wait', posts3: 'wait' },
   keywords: [], choices: { cares: [] }, description: '', pillars: [], posts: [], notes: [],
   checks: {}, stopped: false,
@@ -431,7 +431,7 @@ function todoItems(v) {
     // 5. SPINDLE
     items.push({ id: 'spindle', ttl: 'SPINDLEを入れる', who: 'お店・担当者', body: el('div', { class: 'body' }, [
       el('p', { text: '担当者と画面共有をしながら、お店の Mac に SPINDLE を入れます（15分ほど）。日にちは、ご案内のメールに返信して決めてください。' }),
-      el('p', { class: 'muted', text: '予約した投稿は、Mac の電源が入っている間に出ます。SPINDLE の分の料金（月額5,000円・税抜）は、使い始めてからいただきます。お店の Instagram へのログインは、お店の方がご自分で行います。' }),
+      el('p', { class: 'muted', text: '予約した投稿は、Mac の電源が入っている間に出ます。' + spindleFee(v) + 'お店の Instagram へのログインは、お店の方がご自分で行います。' }),
     ]) });
 
     // 6. 投稿の予約
@@ -462,11 +462,16 @@ function todoItems(v) {
     if (v.spindle !== false) {
       items.push({ id: 'spindleStart', ttl: 'SPINDLEを使い始める', who: 'お店・担当者', body: el('div', { class: 'body' }, [
         el('p', { text: 'SPINDLE は、Instagram と Threads の投稿をまとめて作って、予約しておける道具です。お使いの端末で使えるように用意して、使い始める日と始め方を根本からご案内します。' }),
-        el('p', { class: 'muted', text: 'SPINDLE の分の料金（月額5,000円・税抜）は、使い始めてからいただきます。お店の Instagram へのログインは、お店の方がご自分で行います。' }),
+        el('p', { class: 'muted', text: spindleFee(v) + 'お店の Instagram へのログインは、お店の方がご自分で行います。' }),
       ]) });
     }
   }
   return items;
+}
+
+// SPINDLE の料金のひと言。営業代行の方経由のお店は、使い始める前も同じ金額なので何も書かない
+function spindleFee(v) {
+  return v.plan === 'partner' ? '' : 'SPINDLE の分の料金（月額5,000円・税抜）は、使い始めてからいただきます。';
 }
 
 /* Mac に SPINDLE を入れるお店のほかの「Googleをつなぐ」。お店のビジネスプロフィールに、根本の Google アカウントを「管理者」として足してもらう。
