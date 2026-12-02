@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- 美yond カウンセリングの管理画面（https://essential-partners.co.jp/counsel/admin/）。
-     カウンセリングシートの回答を、先に確かめること・お客様タイプ・聞くことと一緒に見る。
+     カウンセリングシートの回答を、先に確かめること・お客様タイプ・聞くことと一緒に見る。カウンセリングのメモも書ける（回答の表のいちばん右の列に残る）。
      開くには口コミ強化システムの「全店舗の管理用の合言葉」か、美yond の「お店の合言葉」が要る（ほかのお店の合言葉では開けない）。お客様の情報はこのファイルに入れない（データ係から読むだけ）。検索結果には出さない。
      手元では ?demo=1 で架空のお客様の見本が出る（demo.json。作り直しは node site/review/test/counsel_demo.js。接客の中身が入るので、公開の保管庫には置かない） -->
 <meta name="robots" content="noindex, nofollow">
@@ -20,7 +20,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 a{color:var(--dark)}
 ul,dl{list-style:none}
@@ -59,7 +59,9 @@ ul,dl{list-style:none}
 .item .tx{min-width:0;flex:1}
 .item b{display:block;font-weight:500;line-height:1.5}
 .item small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
-.badge{flex:none;font-size:11px;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:999px;padding:0 8px;white-space:nowrap}
+.badges{flex:none;display:grid;gap:3px;justify-items:end}
+.badge{font-size:11px;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:999px;padding:0 8px;white-space:nowrap}
+.badge.memo{color:var(--dark);background:var(--soft);border-color:var(--edge)}
 .empty{padding:34px 16px;text-align:center;font-size:13px;color:var(--sub)}
 
 .view{padding:26px 38px 90px;max-width:900px;min-width:0}
@@ -72,6 +74,7 @@ ul,dl{list-style:none}
 .pills li.plain{background:#fff;border-color:var(--line);color:var(--ink)}
 .jump{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
 .jump button{font-size:13px;color:var(--dark);padding:2px 0}
+.jump .has::after{content:"";display:inline-block;width:6px;height:6px;margin-left:4px;border-radius:50%;background:var(--brand);vertical-align:2px}
 .view h2{font-family:"Noto Serif JP",serif;font-weight:500;font-size:19px;letter-spacing:.05em;color:var(--dark);margin:36px 0 12px;scroll-margin-top:calc(var(--head) + 12px)}
 .view h2 small{font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:400;color:var(--sub);letter-spacing:0;margin-left:10px}
 .view h3{font-size:14px;font-weight:700;margin:22px 0 2px}
@@ -79,6 +82,8 @@ ul,dl{list-style:none}
 .glance{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:5px 14px;margin-top:16px}
 .glance dt{font-size:12.5px;color:var(--sub);padding-top:2px}
 .prev{margin-top:14px;padding:10px 14px;border:1px solid var(--edge);border-radius:10px;font-size:13.5px}
+.prev.memo{white-space:pre-wrap;overflow-wrap:anywhere}
+.prev.memo small{display:block;font-size:12px;color:var(--sub)}
 
 .must{border:1px solid var(--warn-line);border-radius:12px;background:var(--warn-soft);overflow:hidden}
 .must li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:2px 16px;padding:11px 16px}
@@ -104,6 +109,14 @@ ul,dl{list-style:none}
 .ask small{display:block;font-size:12.5px;color:var(--sub);line-height:1.65}
 .ask input:checked+span{color:#8C9494}
 .ask input:checked+span small{color:#A6ADAD}
+
+.note-box textarea{display:block;width:100%;min-height:9.5em;max-height:70vh;padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:#fff;font-size:16px;line-height:1.75;resize:vertical;field-sizing:content}
+.note-box textarea::placeholder{color:#9AA3A3}
+.note-box .r{display:flex;align-items:center;gap:14px;margin-top:8px;min-height:44px}
+.note-box .btn{flex:none;margin:0;padding:8px 26px}
+.note-box .btn:disabled{opacity:.4;cursor:default}
+.note-box .st{font-size:12.5px;line-height:1.6;color:var(--sub)}
+.note-box .st.bad{color:var(--warn)}
 
 .ans{border-top:1px solid var(--line)}
 .ans>div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:2px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -178,7 +191,7 @@ const box = {
   set(v) { try { localStorage.setItem('counsel_admin_pass', v); } catch (e) {} },
   del() { try { localStorage.removeItem('counsel_admin_pass'); } catch (e) {} },
 };
-const S = { pass: '', data: null, at: 0, q: '', f: 'all', done: new Set(), busy: false };
+const S = { pass: '', data: null, at: 0, q: '', f: 'all', done: new Set(), memo: new Map(), stop: false, busy: false };
 const ERR = {
   wrong_pass: '合言葉がちがいます。',
   locked: 'まちがいが続いたため、1時間ほど開けません。',
@@ -199,7 +212,7 @@ const GROUPS = [
   ['基本情報', [['birth', '生年月日'], ['phone', '電話番号'], ['email', 'メールアドレス'], ['address', 'ご住所'], ['job', 'ご職業']]],
   ['同意と控え', [['*agreed', '同意した同意書'], ['sign', 'ご署名'], ['*day', '同意の日付'], ['*mail', '控えのメール']]],
 ];
-const SHOWN = new Set(GROUPS.flatMap(g => g[1].map(x => x[0])).concat(['name', 'kana', '*at', '*menus', '*warn', '*type', '*ask']));
+const SHOWN = new Set(GROUPS.flatMap(g => g[1].map(x => x[0])).concat(['name', 'kana', '*at', '*menus', '*warn', '*type', '*ask', '*memo']));
 
 const pills = (v, plain) => '<ul class="pills">' + String(v).split(', ').filter(Boolean).map(x => '<li' + (plain ? ' class="plain"' : '') + '>' + esc(x) + '</li>').join('') + '</ul>';
 function value(k, v) {
@@ -228,7 +241,8 @@ function prev(r) {
   if (!r.prev) return '';
   const p = r.prev;
   const diff = [p.gone.length && 'なくなったもの＝<b>' + esc(p.gone.join('・')) + '</b>', p.added.length && '増えたもの＝<b>' + esc(p.added.join('・')) + '</b>'].filter(Boolean).join('、');
-  return '<p class="prev">前にもご回答があります（' + esc(p.at.slice(0, 10)) + '）。' + (diff ? '前回から、' + diff + '。' : '前回と同じお悩み・生活習慣です。') + (p.gone.length ? '「前回はチェックがありましたが、なくなりましたね」と会話に使えます。' : '') + '</p>';
+  return '<p class="prev">前にもご回答があります（' + esc(p.at.slice(0, 10)) + '）。' + (diff ? '前回から、' + diff + '。' : '前回と同じお悩み・生活習慣です。') + (p.gone.length ? '「前回はチェックがありましたが、なくなりましたね」と会話に使えます。' : '') + '</p>' +
+    (p.memo ? '<p class="prev memo"><small>前回のメモ（' + esc(p.at.slice(0, 10)) + '）</small>' + esc(p.memo) + '</p>' : '');
 }
 function type(t) {
   if (!t) return '<p class="ok">生年月日を読み取れなかったため、タイプは出せませんでした。</p>';
@@ -249,14 +263,90 @@ function detail(r) {
   const sheet = S.data.sheet ? ' ・ <a href="' + esc(S.data.sheet + '#gid=0&range=A' + r.row) + '" target="_blank" rel="noopener">表で開く</a>' : '';
   return '<a class="back" href="#">‹ 一覧へ</a>' +
     '<header class="who"><h1>' + esc(a.name) + '<small> 様</small></h1><p class="meta">' + meta + '</p><p class="meta">' + esc(String(a['*at'] || '').slice(0, 16)) + ' ご記入' + sheet + '</p>' + pills(a['*menus'] || '') + '</header>' +
-    '<div class="jump"><button type="button" data-to="s1">確かめる' + (r.must.length ? '（' + r.must.length + '）' : '') + '</button><button type="button" data-to="s2">タイプ</button><button type="button" data-to="s3">聞くこと</button><button type="button" data-to="s4">ご回答</button></div>' +
+    '<div class="jump"><button type="button" data-to="s1">確かめる' + (r.must.length ? '（' + r.must.length + '）' : '') + '</button><button type="button" data-to="s2">タイプ</button><button type="button" data-to="s3">聞くこと</button><button type="button" data-to="s5" id="memoJump">メモ</button><button type="button" data-to="s4">ご回答</button></div>' +
     glance(r) + prev(r) +
     '<h2 id="s1">先に確かめること</h2>' + (r.must.length ? '<ul class="must">' + r.must.map(m => '<li><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></li>').join('') + '</ul>' : '<p class="ok">シートの回答に、禁忌・アレルギー・妊娠授乳・持病・肌トラブルの申告はありません。体調は、はじめにひと言たずねてください。</p>') +
     '<h2 id="s2">お客様タイプ</h2>' + type(r.type) +
     '<h2 id="s3">カウンセリングで聞くこと<small>チェックは、この画面だけの目印です（保存されません）</small></h2>' + asks(r) +
+    '<h2 id="s5">メモ<small>回答の表のいちばん右に残ります。お客様への控えとカミングスーンには入りません</small></h2>' + memoBox(r) +
     '<h2 id="s4">ご回答</h2>' + answers(a) +
     '<p class="foot">聞くことは、シートの回答から決まりに沿って出しています（AI には送っていません）。お肌の状態とお客様のお話を優先してください。</p>';
 }
+
+/* ---------- メモ（回答の表のいちばん右の列に残る） ----------
+   書きかけは画面を移っても消えない（S.memo に持つ。端末には残さない）。欄を離れたとき・ほかの画面に移ったときにも自動で保存する */
+const MEMO_MAX = 2000; // データ係の COUNSEL_MEMO_MAX と同じにする
+const tidy = s => String(s || '').replace(/\r\n?/g, '\n').trim();
+const keyOf = r => (r.a['*at'] || '') + '|' + r.a.name;
+const dirty = m => tidy(m.text) !== m.base;
+const typing = () => document.activeElement && document.activeElement.id === 'memo';
+let memoKey = ''; // いま画面に出ているメモ
+function memoOf(r) {
+  const k = keyOf(r);
+  if (!S.memo.has(k)) { const t = tidy(r.a['*memo']); S.memo.set(k, { r: r, text: t, base: t, sent: [], job: null, saved: 0, msg: '', bad: false }); }
+  return S.memo.get(k);
+}
+function memoBox(r) {
+  return '<div class="note-box"><textarea id="memo" maxlength="' + MEMO_MAX + '" aria-label="カウンセリングのメモ" placeholder="お話から分かったこと、提案したこと、次回のことなど">' + esc(memoOf(r).text) + '</textarea>' +
+    '<div class="r"><button type="button" class="btn" id="memoSave">保存</button><span class="st" id="memoState" role="status"></span></div></div>';
+}
+function drawMemo() {
+  const m = S.memo.get(memoKey);
+  if (!m || !$('memoState')) return;
+  $('memoState').textContent = m.job ? '保存しています…' : m.msg || (dirty(m) ? 'まだ保存していません' : '');
+  $('memoState').classList.toggle('bad', !m.job && m.bad);
+  $('memoSave').disabled = !!m.job || !dirty(m);
+  $('memoJump').classList.toggle('has', !!tidy(m.text));
+}
+// 読み直したとき: 書きかけが無ければ新しいメモにする。入力中の欄はそのまま（ちがいは保存のときに分かる）
+function syncMemo(rows, since) {
+  rows.forEach(r => {
+    const k = keyOf(r), m = S.memo.get(k);
+    if (!m) return;
+    m.r = r;
+    if (m.job || m.saved >= since) { r.a['*memo'] = m.base; return; } // 読み直しの間に保存したメモは、古い内容に戻さない
+    if (typing() && k === memoKey) return;
+    const now = tidy(r.a['*memo']);
+    if (!dirty(m)) { m.text = m.base = now; } else if (tidy(m.text) === now || m.sent.includes(now)) m.base = now;
+    if (!dirty(m)) { m.msg = ''; m.bad = false; }
+  });
+}
+function saveMemo(m, leaving) {
+  if (!m) return Promise.resolve();
+  if (!m.job && !S.stop && dirty(m)) {
+    m.job = sendMemo(m, leaving).finally(() => { m.job = null; drawMemo(); if (S.data) drawList(); });
+    drawMemo();
+  }
+  return m.job || Promise.resolve();
+}
+async function sendMemo(m, leaving) {
+  for (let n = 0; n < 3 && dirty(m); n++) {
+    const text = tidy(m.text);
+    let d;
+    m.sent.push(text); m.msg = ''; m.bad = false;
+    try { d = DEMO ? { ok: true, memo: text } : await post({ action: 'a_counsel_memo', row: m.r.row, at: m.r.a['*at'], name: m.r.a.name, base: m.base, memo: text }, leaving); } catch (e) { d = { error: 'net' }; }
+    if (d.ok) {
+      m.base = m.r.a['*memo'] = d.memo; m.saved = Date.now();
+      m.msg = dirty(m) ? '' : '保存しました（' + new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }) + '）';
+    } else if (d.error === 'conflict' && (!d.memo || m.sent.includes(d.memo))) {
+      m.base = d.memo; // 返事だけ届かなかった、この端末の前の保存（または消されたメモ）。続けて保存する
+    } else {
+      m.bad = true;
+      if (d.error === 'conflict') {
+        m.base = d.memo;
+        m.text = d.memo + '\n\n――― ここから、この端末で書いた分 ―――\n' + m.text;
+        if (memoKey === keyOf(m.r) && $('memo')) $('memo').value = m.text;
+        m.msg = 'ほかの端末で書かれたメモと重なったため、両方を並べました。直してから「保存」を押してください。';
+      } else if (d.error === 'too_long') m.msg = MEMO_MAX.toLocaleString() + '文字までです。短くしてから「保存」を押してください。';
+      else if (d.error === 'not_found') m.msg = '回答の表に、この方の行が見つかりませんでした。文をコピーしてから「更新」を押してください。';
+      else if (ERR[d.error]) { S.stop = true; m.msg = ERR[d.error] + '「更新」を押すと、合言葉を入れ直せます（書いた文は残ります）。'; } // 自動の保存を止める（まちがいの回数が増えて、ほかのお店の管理画面まで止まらないように）
+      else m.msg = '保存できませんでした。電波のよいところで、もう一度「保存」を押してください。';
+      return;
+    }
+  }
+}
+const saveAll = leaving => Promise.all([...S.memo.values()].map(m => saveMemo(m, leaving)));
+const unsaved = () => [...S.memo.values()].some(dirty);
 
 /* ---------- 一覧 ---------- */
 const current = () => { const n = Number(location.hash.slice(1)); return (S.data.rows || []).find(r => r.row === n) || null; };
@@ -270,7 +360,7 @@ function drawList() {
     const at = String(r.a['*at'] || ''), d = at.slice(0, 10);
     const head = d !== day ? '<h2>' + esc(d === today() ? '今日' : d) + '</h2>' : '';
     day = d;
-    return head + '<a class="item" href="#' + r.row + '"' + (cur && cur.row === r.row ? ' aria-current="true"' : '') + '><span class="ic" aria-hidden="true">' + esc(r.type ? r.type.icon : '・') + '</span><span class="tx"><b>' + esc(r.a.name) + '</b><small>' + esc(at.slice(11, 16)) + '　' + esc(String(r.a['*menus'] || '').replace(/, /g, '、')) + '</small></span>' + (r.must.length ? '<span class="badge">確認 ' + r.must.length + '</span>' : '') + '</a>';
+    return head + '<a class="item" href="#' + r.row + '"' + (cur && cur.row === r.row ? ' aria-current="true"' : '') + '><span class="ic" aria-hidden="true">' + esc(r.type ? r.type.icon : '・') + '</span><span class="tx"><b>' + esc(r.a.name) + '</b><small>' + esc(at.slice(11, 16)) + '　' + esc(String(r.a['*menus'] || '').replace(/, /g, '、')) + '</small></span>' + '<span class="badges">' + (r.must.length ? '<span class="badge">確認 ' + r.must.length + '</span>' : '') + (tidy(r.a['*memo']) ? '<span class="badge memo">メモ</span>' : '') + '</span></a>';
   }).join('') || '<p class="empty">' + (S.data.rows.length ? 'あてはまる回答がありません' : 'まだ回答がありません') + '</p>';
   if (S.data.total > S.data.rows.length && S.data.rows.length >= 300) $('items').insertAdjacentHTML('beforeend', '<p class="empty">新しい300件まで出しています。' + (S.data.sheet ? 'それより前は表で見られます。' : '') + '</p>');
 }
@@ -278,21 +368,29 @@ let shown = 0;
 function drawView() {
   const r = current() || (wide.matches ? S.data.rows[0] : null);
   $('app').dataset.open = String(!!current());
+  memoKey = r ? keyOf(r) : '';
   $('view').innerHTML = r ? detail(r) : '<p class="empty">一覧からお客様を選んでください</p>';
+  drawMemo();
   if ((r ? r.row : 0) !== shown) { shown = r ? r.row : 0; scrollTo(0, 0); }
 }
-function draw() { drawList(); drawView(); $('at').textContent = new Date(S.at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }) + ' 時点'; }
+function draw(keep) { drawList(); if (!(keep && typing())) drawView(); $('at').textContent = new Date(S.at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }) + ' 時点'; }
 
 /* ---------- 読み込み ---------- */
+const post = (body, leaving) => fetch(API, {
+  method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ pass: S.pass }, body)), keepalive: !!leaving,
+  signal: body.action === 'a_counsel_memo' && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined, // 返事が来ないときに「保存しています…」のまま止まらないように
+}).then(r => r.json());
 async function load() {
-  const d = DEMO ? await fetch('demo.json').then(r => r.json())
-    : await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'a_counsel_list', pass: S.pass }) }).then(r => r.json());
+  const since = Date.now();
+  const d = DEMO ? await fetch('demo.json').then(r => r.json()) : await post({ action: 'a_counsel_list' });
   if (d.error) throw d;
   S.data = d; S.at = Date.now();
+  if (S.stop) { S.stop = false; S.memo.forEach(m => { m.msg = ''; m.bad = false; }); }
+  syncMemo(d.rows, since);
 }
 function show(id) { ['login', 'wait', 'app'].forEach(x => { $(x).hidden = x !== id; }); $('bar').hidden = id !== 'app'; }
 function close(msg) {
-  S.pass = ''; S.data = null; S.done.clear(); shown = 0;
+  S.pass = ''; S.data = null; S.done.clear(); shown = 0; memoKey = '';
   $('items').innerHTML = ''; $('view').innerHTML = ''; $('pass').value = '';
   $('err').textContent = msg || '';
   show('login');
@@ -309,7 +407,7 @@ async function start() {
 async function reload() {
   if (S.busy || !S.data) return;
   S.busy = true; $('reload').textContent = '更新中…';
-  try { await load(); draw(); } catch (e) { if (e && ERR[e.error]) { box.del(); close(ERR[e.error]); } else $('at').textContent = '更新できませんでした'; }
+  try { await saveAll(); await load(); draw(true); } catch (e) { if (e && ERR[e.error]) { box.del(); close(ERR[e.error]); } else $('at').textContent = '更新できませんでした'; }
   S.busy = false; $('reload').textContent = '更新';
 }
 
@@ -322,7 +420,13 @@ $('loginForm').addEventListener('submit', async e => {
   if (await start() && keep) box.set(pass);
 });
 $('reload').addEventListener('click', reload);
-$('logout').addEventListener('click', () => { box.del(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); close(''); });
+$('logout').addEventListener('click', async () => {
+  await saveAll();
+  if (unsaved() && !confirm('まだ保存できていないメモがあります。閉じると消えます。閉じますか？')) return;
+  S.memo.clear();
+  box.del(); if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  close('');
+});
 $('q').addEventListener('input', e => { S.q = e.target.value; drawList(); });
 $('filter').addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -331,9 +435,26 @@ $('filter').addEventListener('click', e => {
   $('filter').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   drawList();
 });
-$('view').addEventListener('change', e => { const id = e.target.dataset.id; if (id) S.done[e.target.checked ? 'add' : 'delete'](id); });
-$('view').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) $(b.dataset.to).scrollIntoView({ behavior: 'smooth' }); });
-addEventListener('hashchange', () => { if (S.data) draw(); });
+$('view').addEventListener('change', e => {
+  const id = e.target.dataset.id;
+  if (id) S.done[e.target.checked ? 'add' : 'delete'](id);
+  if (e.target.id === 'memo') saveMemo(S.memo.get(memoKey));
+});
+$('view').addEventListener('input', e => {
+  const m = e.target.id === 'memo' && S.memo.get(memoKey);
+  if (!m) return;
+  m.text = e.target.value; m.msg = ''; m.bad = false;
+  if (!current()) history.replaceState(null, '', '#' + m.r.row); // 書いている間に新しい回答が届いても、別の方の画面に替わらないように
+  drawMemo();
+});
+$('view').addEventListener('click', e => {
+  const b = e.target.closest('[data-to]');
+  if (b) $(b.dataset.to).scrollIntoView({ behavior: 'smooth' });
+  if (e.target.id === 'memoSave') saveMemo(S.memo.get(memoKey));
+});
+addEventListener('hashchange', () => { if (S.data) { saveAll(); draw(); } });
+addEventListener('beforeunload', e => { if (unsaved()) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && S.data) saveAll(true); }); // 画面を離れるときに保存する
 wide.addEventListener('change', () => { if (S.data) draw(); });
 // 席を外して戻ったとき、1分より前の画面なら読み直す（シートを書き終えたお客様がすぐ出るように）
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.data && !DEMO && Date.now() - S.at > 60000) reload(); });
