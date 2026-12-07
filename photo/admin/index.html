@@ -1359,7 +1359,7 @@ function demoAnswer(b) {
     const marks = {}, rots = {};
     c.photos.forEach(p => { if (p.marks) marks[p.id] = p.marks; if (p.rot != null) rots[p.id] = p.rot; });
     return { name: c.name, pin: c.pin, url, visits: demoVisits(c), marks, rots,
-      line: c.name + '様\n\nいつも美yondをご利用いただきありがとうございます。\n（見本の文です）\n\n▼' + c.name + '様の専用ページ\n' + url + '\n\n暗証番号：' + c.pin };
+      line: c.name + 'さま\n\nいつも美yondをご利用いただきありがとうございます。\n（見本の文です）\n\n▼' + c.name + 'さまの専用ページ\n' + url + '\n\n暗証番号：' + c.pin };
   }
   if (b.action === 'a_img') return p ? { url: p.url } : { error: 'not_found' };
   if (b.action === 'a_upload') {
