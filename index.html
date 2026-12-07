@@ -158,6 +158,29 @@
   }
   .side-btn::after { content: "▸"; writing-mode: horizontal-tb; font-size: 10px; }
   .side-btn:hover { background: var(--accent-deep); color: #fff; }
+  /* 代表インタビュー（Z図鑑）への入口。トップと代表メッセージと関連ページの3か所（2026-12-07） */
+  .hero-iv {
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 26px;
+    font-family: var(--serif); text-transform: none; font-size: 13px; letter-spacing: .14em; line-height: 1.6;
+    color: var(--accent-deep); text-decoration: none; background: rgba(255,255,255,.82);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 10px 20px;
+    transition: background .25s, color .25s;
+  }
+  .hero-iv b { font-family: var(--modern); font-weight: 600; font-size: 10px; letter-spacing: .22em; }
+  .hero-iv::after { content: "→"; font-family: var(--modern); }
+  .hero-iv:hover { background: var(--accent-deep); color: #fff; }
+  .iv-card {
+    display: block; margin-top: 52px; text-decoration: none; color: var(--ink);
+    background: #fff; border: 1px solid var(--line-strong); padding: clamp(22px, 3vw, 34px);
+    position: relative; transition: border-color .25s, box-shadow .25s;
+  }
+  .iv-card:hover { border-color: var(--accent); box-shadow: 0 10px 30px rgba(125,100,64,.12); }
+  .iv-card .k { font-family: var(--modern); font-size: 10px; letter-spacing: .26em; color: var(--accent-deep); }
+  .iv-card .t { font-family: var(--serif); font-size: clamp(17px, 2vw, 21px); line-height: 1.8; letter-spacing: .08em; margin: 10px 0 12px; }
+  .iv-card .d { font-size: 13px; line-height: 1.95; color: var(--ink-soft); }
+  .iv-card .go { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 13px; letter-spacing: .12em; color: var(--accent-deep); border-bottom: 1px solid rgba(168,135,90,.45); }
+  .iv-card .go::after { content: "→"; font-family: var(--modern); transition: transform .25s; }
+  .iv-card:hover .go::after { transform: translateX(4px); }
 
   /* ───────── 2. 会社の紹介（名前と肩書き） ───────── */
   .intro .name-ja { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3.6vw, 40px); letter-spacing: .14em; line-height: 1.5; }
@@ -336,6 +359,9 @@
     .hero-word { bottom: 56px; font-size: 38px; letter-spacing: .1em; }
     .hero-word small { font-size: 13px; margin-top: 14px; }
     .side-btn { top: auto; bottom: 64px; transform: none; padding: 16px 10px 12px; }
+    .hero-iv { margin-top: 18px; padding: 9px 16px; gap: 8px; font-size: 12px; letter-spacing: .1em; }
+    .hero-iv b { font-size: 9px; }
+    .iv-card .t br { display: none; }
     .catch-ja { font-size: 10px; }
     .intro .name-ja { font-size: 22px; letter-spacing: .08em; }
     .intro .name-kana { display: block; margin: 4px 0 0; }
@@ -473,7 +499,7 @@
   <!-- 1. 全面のトップ: 写真＋大きな英語のひとこと＋右端の縦ボタン -->
   <section class="hero" aria-label="トップ">
     <div class="hero-photo"><img src="images/daihyo.jpg" alt="エッセンシャルパートナーズ合同会社 代表社員 根本 翔"></div>
-    <p class="hero-word">Essential<br>Partners<small>あなたの、エッセンシャルパートナー。</small></p>
+    <div class="hero-word"><p>Essential<br>Partners</p><small>あなたの、エッセンシャルパートナー。</small><a class="hero-iv" href="https://www.zeroworks.biz/zukan/essentialpartners-nemoto/" target="_blank" rel="noopener"><b>INTERVIEW</b>代表インタビューを読む</a></div>
     <span class="hero-line" aria-hidden="true"></span>
     <a class="side-btn" href="https://beyond-essential.jp/" target="_blank" rel="noopener">OUR SALON</a>
   </section>
@@ -559,6 +585,12 @@
             <p class="name">根本 翔<small>Kakeru Nemoto</small></p>
             <a class="ig-link" href="https://www.instagram.com/kakeru_beauty_essential/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg>@kakeru_beauty_essential</a>
           </div>
+          <a class="iv-card reveal" href="https://www.zeroworks.biz/zukan/essentialpartners-nemoto/" target="_blank" rel="noopener">
+            <p class="k">INTERVIEW ｜ Z図鑑 経営者インタビュー</p>
+            <p class="t">「最終的に僕の肌を変えてくれたのは、<br>エステでした」</p>
+            <p class="d">肌に悩んだ学生時代、母の言葉で育った子ども時代、23歳での起業、美容から結婚相談所へ広げた理由、重ねてきた失敗まで。代表・根本 翔がどんな人間なのかを、詳しくお話ししています。</p>
+            <span class="go">インタビュー記事を読む</span>
+          </a>
         </div>
         <img class="photo reveal" src="images/daihyo.jpg" alt="代表社員 根本 翔" loading="lazy">
       </div>
@@ -894,6 +926,7 @@
         <p class="ttl-ja">関連ページ</p>
       </div>
       <ul class="explore reveal">
+        <li><a href="https://www.zeroworks.biz/zukan/essentialpartners-nemoto/" target="_blank" rel="noopener"><span class="e">INTERVIEW</span><span class="j">代表 根本 翔のインタビュー（Z図鑑）を読む &gt;&gt;</span></a></li>
         <li><a href="https://beyond-essential.jp/" target="_blank" rel="noopener"><span class="e">BEYOND</span><span class="j">肌質改善エステサロン 美yond について &gt;&gt;</span></a></li>
         <li><a href="/homme/"><span class="e">BEYOND Homme</span><span class="j">男性向けの肌管理 美yond Homme について &gt;&gt;</span></a></li>
         <li><a href="/jeune/"><span class="e">BEYOND Jeune</span><span class="j">29歳までの方へ 美yond Jeune について &gt;&gt;</span></a></li>
