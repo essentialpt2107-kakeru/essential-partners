@@ -341,7 +341,7 @@ function shortDate(s) { const [y, m, d] = ymd(s); return y + '.' + m + '.' + d; 
 /* ---------- 本体 ---------- */
 function renderMain() {
   const vs = state.visits;
-  $('#hero-name').textContent = state.name + ' 様の施術の記録';
+  $('#hero-name').textContent = state.name + ' さまの施術の記録';
   $('#st-count').textContent = vs.length + '回';
   $('#st-first').textContent = vs.length ? shortDate(vs[0].date) : '—';
   $('#st-last').textContent = vs.length ? shortDate(vs[vs.length - 1].date) : '—';
