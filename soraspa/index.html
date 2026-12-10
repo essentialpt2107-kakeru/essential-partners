@@ -89,6 +89,17 @@ a{color:var(--accent)}
 .sheet .sub{color:var(--ink-sub);font-size:.92rem;display:block}
 
 /* ---------- three issues ---------- */
+.pain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin:0;padding:0;list-style:none}
+.pain li{padding:16px 0 16px 34px;border-bottom:1px solid var(--line);position:relative;font-size:1.05rem}
+.pain li::before{content:"";position:absolute;left:4px;top:23px;width:14px;height:14px;border:2px solid var(--accent);border-radius:3px}
+.pain-answer{margin-top:36px;font-size:1.35rem;line-height:1.7;font-weight:500}
+.pain-answer em{font-style:normal;color:var(--accent)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.cta-big{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;background:#06C755;color:#fff;font-weight:700;font-size:1.02rem;text-decoration:none;letter-spacing:.04em}
+.cta-big:hover{filter:brightness(1.05)}
+.cta-row small{color:var(--ink-sub);font-size:.85rem}
+.band .cta-row small{color:var(--on-deep-sub)}
+@media (max-width:720px){.pain{grid-template-columns:1fr}.pain-answer{font-size:1.15rem}}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 .three > div{padding:4px 28px;border-left:1px solid var(--line);display:grid;gap:10px;align-content:start}
 .three > div:first-child{border-left:none;padding-left:0}
@@ -288,15 +299,16 @@ table.cand td .k{display:none}
   <div class="wrap">
     <div class="hero-text">
       <div class="eyebrow">For salon owners</div>
-      <h1 id="hero-title"><span class="nb">いまのメニューに</span><span class="nb"><em>足すだけ</em>で、</span><br><span class="nb">新規・リピート・</span><span class="nb">客単価に。</span></h1>
-      <p class="lead">ソラスパは、特許技術で気体のオゾンを泡にする美容機器です。分類は「洗顔」なので、いまあるメニューを外さずに組み合わせられます。導入して終わりではなく、ソラスパでサロンの売上が上がるところまでコミットします。導入するかどうかを、このページで判断できるようにまとめました。</p>
+      <h1 id="hero-title"><span class="nb"><em>値下げせずに</em>、</span><br><span class="nb">選ばれるサロンへ。</span></h1>
+      <p class="lead">撮りたくなる泡で新しいお客様を呼び、1回で感じる違いで次の予約へ。いまのメニューに足すだけで、客単価が上がります。ソラスパは、特許技術で気体のオゾンを泡にする美容機器。24年の歴史がある製造元と一緒に、ソラスパでサロンの売上が上がるところまでコミットします。</p>
       <div class="hero-facts">
-        <span>初期費用0円（リース）</span>
-        <span>1回の原価 約60円</span>
-        <span>研修1回＋練習3回ほど</span>
         <span>無料で体験できます</span>
+        <span>製造元24年・トラブル0</span>
+        <span>研修1回＋練習3回ほど</span>
+        <span>1回の原価 約60円</span>
         <span>売上が上がるまでコミット</span>
       </div>
+      <div class="cta-row"><a class="cta-big" href="https://line.me/ti/p/E30fE-GkL4" target="_blank" rel="noopener">まずは無料で体験する</a><small>オーナーご自身に、一度受けていただくのが近道です</small></div>
     </div>
     <figure>
       <img src="img/face.jpg" alt="顔全体をオゾンの泡で包み、スティックで洗っている施術のようす" width="828" height="620">
@@ -305,59 +317,19 @@ table.cand td .k{display:none}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="sheet-title">
+<section class="sec" aria-labelledby="pain-title">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Decision sheet</div>
-      <h2 id="sheet-title">導入を決める前に知っておきたい10のこと</h2>
-      <p>費用・手間・リスク・効果を、1枚にまとめました。</p>
+      <div class="eyebrow">Sound familiar?</div>
+      <h2 id="pain-title">こんなこと、ありませんか</h2>
     </div>
-    <div class="sheet">
-      <table>
-        <tbody>
-          <tr>
-            <th scope="row">何に効く？<small>サロンにとっての効果</small></th>
-            <td><span class="ans">新規集客・リピート・客単価の3つにひとつで</span><span class="sub">泡は動画映えしてSNSで目を止め、1回で違いを感じやすいので次の予約につながり、いまのメニューに足せば単価が上がります。</span></td>
-          </tr>
-          <tr>
-            <th scope="row">費用は？<small>税別・2026年11月時点</small></th>
-            <td><span class="ans num">リース：初期費用0円・<b>月16,800円</b>（5年契約）</span><span class="ans num">一括：<b>86万円</b></span><span class="sub">どちらも、機器・必要な商材・研修のセットです。</span></td>
-          </tr>
-          <tr>
-            <th scope="row">1回の原価は？<small>消耗品</small></th>
-            <td><span class="ans num">約<b>60円</b>（おすすめの専用洗顔料を使う場合）</span><span class="sub">専用の洗顔料1本（9,000円）で、少なめに見て約150回分です。お使いの洗顔料で施術する場合、原価はその洗顔料しだいです。美容院は、いつものシャンプーで施術するので、そのシャンプーしだいです。</span></td>
-          </tr>
-          <tr>
-            <th scope="row">元は取れる？<small>月額分をまかなう回数</small></th>
-            <td><span class="ans num">追加料金3,000円なら、<b>月6回</b>でまかなえます</span><span class="sub">ご自分のサロンの数字で、<a href="#calc">下の試算</a>から確かめられます。</span></td>
-          </tr>
-          <tr>
-            <th scope="row">覚えられる？<small>スタッフの習得</small></th>
-            <td><span class="ans">研修1回と、練習3回ほど</span><span class="sub">研修は出張もします。</span></td>
-          </tr>
-          <tr>
-            <th scope="row">施術時間は？<small>1回あたり</small></th>
-            <td><span class="ans num">オプションで足すなら<b>20〜30分</b></span><span class="ans num">単発のメニューでしっかりなら<b>45〜60分</b></span><span class="sub">泡を乗せた状態でオゾンを使って肌を磨く時間があり、そこにどれだけ時間をかけるかで変わります。いまのメニューの時間に合わせて組めます。</span></td>
-          </tr>
-          <tr>
-            <th scope="row">設備は？<small>置き場所・水まわり</small></th>
-            <td><span class="ans num">機械は幅23.2×高さ31×奥行17.6cm、重さ5.5kg</span><span class="sub">家庭用のコンセント（AC100V）で動きます。ベッドか椅子、泡のボウルを置く台、お湯を沸かすものがあれば始められます。水場がなくても、ホットタオルがあれば施術できます。</span></td>
-          </tr>
-          <tr>
-            <th scope="row">いつから？<small>メニューに出せるまで</small></th>
-            <td><span class="ans">契約から<b>最短2週間</b></span><span class="sub">研修からメニュー作りまで、一緒に進めます。</span></td>
-          </tr>
-          <tr>
-            <th scope="row">導入したあとは？<small>サポート</small></th>
-            <td><span class="ans">売上が上がるところまで<b>コミット</b>します</span><span class="sub">導入がゴールではありません。メニューの料金や組み合わせ方、お客様への出し方、集客まで、できる範囲で一緒に考えます。</span></td>
-          </tr>
-          <tr>
-            <th scope="row">試せる？<small>体験</small></th>
-            <td><span class="ans">無料で体験できます</span><span class="sub">体験せずに導入することは、おすすめしていません。首都圏なら出張して体験していただくこともできます。</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <ul class="pain">
+      <li>近くに安いお店ができて、値下げを考えている</li>
+      <li>広告にお金をかけても、新規が続かない</li>
+      <li>初回だけで、次の予約につながらない</li>
+      <li>メニューの数は増えたのに、客単価が上がらない</li>
+    </ul>
+    <p class="pain-answer">値下げで戦うと、サロンはどこも苦しくなります。<br>必要なのは、<em>値段ではなく体験で選ばれる</em>理由です。<br>ソラスパは、その理由を、いまのメニューに足すだけでつくります。</p>
   </div>
 </section>
 
@@ -410,12 +382,69 @@ table.cand td .k{display:none}
         <p>しぶといニキビ、毛穴の詰まり・ざらつき、化粧ノリ・化粧崩れに悩む方に喜ばれています。ブライダルの前にも好評です。</p>
       </div>
       <div class="result">
-        <div class="who">機械の歴史</div>
+        <div class="who">新しい機械ではありません</div>
         <div class="big num">24年<small>の歴史</small><span class="arrow">／</span>トラブル・クレーム 0</div>
-        <p>ソラスパの機械は、製造元が24年にわたってつくり続けてきたものです。これまでトラブルやクレームは一度もありません。</p>
+        <p>ソラスパは、製造元が24年にわたってつくり続け、全国の美容院やサロンで使われてきた機械です。これまでトラブルやクレームは一度もありません。長く使い続けられます。</p>
       </div>
     </div>
-    <p class="note">導入先の例は、サロンの名前を伏せて載せています。</p>
+    <p class="note">導入先の例は、サロンの名前を伏せて載せています。実際の導入店のページは、ご相談のときに画面でお見せします。</p>
+    <div class="cta-row"><a class="cta-big" href="https://line.me/ti/p/E30fE-GkL4" target="_blank" rel="noopener">泡の違いを、体験で確かめる</a><small>首都圏は出張して体験していただけます</small></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sheet-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Decision sheet</div>
+      <h2 id="sheet-title">導入を決める前に知っておきたい10のこと</h2>
+      <p>効果・手間・サポート・費用を、1枚にまとめました。費用はいちばん下にあります。</p>
+    </div>
+    <div class="sheet">
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">何に効く？<small>サロンにとっての効果</small></th>
+            <td><span class="ans">新規集客・リピート・客単価の3つにひとつで</span><span class="sub">泡は動画映えしてSNSで目を止め、1回で違いを感じやすいので次の予約につながり、いまのメニューに足せば単価が上がります。</span></td>
+          </tr>
+          <tr>
+            <th scope="row">試せる？<small>体験</small></th>
+            <td><span class="ans">無料で体験できます</span><span class="sub">体験せずに導入することは、おすすめしていません。首都圏なら出張して体験していただくこともできます。</span></td>
+          </tr>
+          <tr>
+            <th scope="row">導入したあとは？<small>サポート</small></th>
+            <td><span class="ans">売上が上がるところまで<b>コミット</b>します</span><span class="sub">導入がゴールではありません。メニューの料金や組み合わせ方、お客様への出し方、集客まで、できる範囲で一緒に考えます。</span></td>
+          </tr>
+          <tr>
+            <th scope="row">覚えられる？<small>スタッフの習得</small></th>
+            <td><span class="ans">研修1回と、練習3回ほど</span><span class="sub">研修は出張もします。</span></td>
+          </tr>
+          <tr>
+            <th scope="row">施術時間は？<small>1回あたり</small></th>
+            <td><span class="ans num">オプションで足すなら<b>20〜30分</b></span><span class="ans num">単発のメニューでしっかりなら<b>45〜60分</b></span><span class="sub">泡を乗せた状態でオゾンを使って肌を磨く時間があり、そこにどれだけ時間をかけるかで変わります。いまのメニューの時間に合わせて組めます。</span></td>
+          </tr>
+          <tr>
+            <th scope="row">設備は？<small>置き場所・水まわり</small></th>
+            <td><span class="ans num">機械は幅23.2×高さ31×奥行17.6cm、重さ5.5kg</span><span class="sub">家庭用のコンセント（AC100V）で動きます。ベッドか椅子、泡のボウルを置く台、お湯を沸かすものがあれば始められます。水場がなくても、ホットタオルがあれば施術できます。</span></td>
+          </tr>
+          <tr>
+            <th scope="row">いつから？<small>メニューに出せるまで</small></th>
+            <td><span class="ans">契約から<b>最短2週間</b></span><span class="sub">研修からメニュー作りまで、一緒に進めます。</span></td>
+          </tr>
+          <tr>
+            <th scope="row">1回の原価は？<small>消耗品</small></th>
+            <td><span class="ans num">約<b>60円</b>（おすすめの専用洗顔料を使う場合）</span><span class="sub">専用の洗顔料1本（9,000円）で、少なめに見て約150回分です。お使いの洗顔料で施術する場合、原価はその洗顔料しだいです。美容院は、いつものシャンプーで施術するので、そのシャンプーしだいです。</span></td>
+          </tr>
+          <tr>
+            <th scope="row">元は取れる？<small>月額分をまかなう回数</small></th>
+            <td><span class="ans num">追加料金3,000円なら、<b>月6回</b>でまかなえます</span><span class="sub">ご自分のサロンの数字で、<a href="#calc">下の試算</a>から確かめられます。</span></td>
+          </tr>
+          <tr>
+            <th scope="row">費用は？<small>税別・2026年11月時点</small></th>
+            <td><span class="ans num">リース：初期費用0円・<b>月16,800円</b>（5年契約）</span><span class="ans num">一括：<b>86万円</b></span><span class="sub">どちらも、機器・必要な商材・研修のセットです。一括なら86万円の機器を、初期費用0円で始められます。「5年は長い」と感じたら、お店をあと何年続けたいかで考えてみてください。24年トラブル0の機械なので、長く使い続けられます。</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -535,6 +564,7 @@ table.cand td .k{display:none}
       <div><dt>いま使っている洗顔料やメニューはどうなりますか</dt><dd>メニューは替える必要がなく、いまのメニューに組み合わせて出せます。洗顔料は、お使いのものでも施術できます。ただ、原価や、泡が口に入っても大丈夫かどうかはその洗顔料しだいになるため、基本は当社のおすすめの専用洗顔料をおすすめしています。美容院では、いつものシャンプーで施術します（頭に専用の洗顔料は使いません）。</dd></div>
       <div><dt>見た目の似た泡の施術と、何が違いますか</dt><dd>見た目が同じでも、オゾンを使っているかどうかで中身が違います。ソラスパはオゾンの泡なので、上の5つの力を持っています。</dd></div>
       <div><dt>導入したあとは、どこまで手伝ってもらえますか</dt><dd>導入がゴールではなく、導入したサロンの売上が上がるまでがお手伝いの範囲です。メニュー作りや集客も、できる範囲で一緒に考えます。</dd></div>
+      <div><dt>5年の契約は、長くないですか</dt><dd>お店をあと何年続けたいかで考えてみてください。ソラスパの機械は、製造元が24年つくり続けて、これまでトラブルやクレームが一度もないものです。追加料金3,000円のメニューなら月6回で月額分をまかなえ、それを超えた分はサロンの利益になります。5年は、売上を積み上げていく期間です。</dd></div>
       <div><dt>遠方でも導入できますか</dt><dd>全国どこでも伺います。遠方の方は、まずオンラインでお話しして、合いそうなら体験の日を決めます（遠方は出張費がかかります）。</dd></div>
       <div><dt>水場がない店舗でもできますか</dt><dd>できます。ホットタオルを作るウォーマーがあれば施術できます。当社のサロンも、家と同じような水場しかありません。</dd></div>
     </dl>
@@ -597,9 +627,9 @@ table.cand td .k{display:none}
   </div>
 </footer>
 
-<a class="line-cta" href="https://line.me/ti/p/E30fE-GkL4" target="_blank" rel="noopener" aria-label="LINEで根本に相談する（無料体験のお申し込みもこちら）">
+<a class="line-cta" href="https://line.me/ti/p/E30fE-GkL4" target="_blank" rel="noopener" aria-label="LINEで無料体験を申し込む（ご相談もこちら）">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.48 3 2 6.64 2 11.13c0 4.02 3.56 7.39 8.37 8.03.33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2.99.87.54 1.07-.45 5.76-3.39 7.86-5.81C21.33 14.56 22 12.93 22 11.13 22 6.64 17.52 3 12 3z"/><path fill="#06C755" d="M7.2 13.4H5.6a.4.4 0 0 1-.4-.4V9.6a.4.4 0 0 1 .8 0v3h1.2a.4.4 0 0 1 0 .8zm1.6-.4a.4.4 0 0 1-.8 0V9.6a.4.4 0 0 1 .8 0V13zm3.9 0a.4.4 0 0 1-.72.24L10.4 11v2a.4.4 0 0 1-.8 0V9.6a.4.4 0 0 1 .72-.24L11.9 11.6V9.6a.4.4 0 0 1 .8 0V13zm2.6-2.1a.4.4 0 0 1 0 .8h-1.2v.9h1.2a.4.4 0 0 1 0 .8h-1.6a.4.4 0 0 1-.4-.4V9.6c0-.22.18-.4.4-.4h1.6a.4.4 0 0 1 0 .8h-1.2v.9h1.2z"/></svg>
-  <span>LINEで相談する<small>無料体験のお申し込みもこちらから</small></span>
+  <span>無料で体験してみる<small>LINEで根本に相談・お申し込み</small></span>
 </a>
 
 <script>
