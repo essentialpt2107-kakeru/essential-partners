@@ -107,6 +107,19 @@ a{color:var(--accent)}
 .three .k{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.12em}
 .three p{color:var(--ink-sub);font-size:.95rem}
 
+/* ---------- お客様の体感（2026-12-10 追加。サロンの得だけでなく、お客様が何を感じるかを時間の流れで見せる） ---------- */
+.feel{background:var(--bg-mint)}
+.feel-time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.feel-time > div{padding:4px 28px;border-left:1px solid var(--line);display:grid;gap:24px;align-content:start}
+.feel-time > div:first-child{border-left:none;padding-left:0}
+.feel .when{display:grid;gap:2px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.feel .when .en{font-family:var(--f-latin);font-style:italic;font-weight:500;font-size:1.6rem;line-height:1.1;color:var(--brand)}
+.feel .when b{font-size:.85rem;font-weight:700;color:var(--accent);letter-spacing:.12em}
+.feel-item{display:grid;gap:6px}
+.feel-item h3{font-size:1.18rem}
+.feel-item p{color:var(--ink-sub);font-size:.95rem}
+.feel-note{margin-top:28px;font-size:.8rem;color:var(--ink-sub)}
+
 /* ---------- results band ---------- */
 .band{background:var(--deep);color:var(--on-deep)}
 .band .wrap{padding-block:72px}
@@ -248,6 +261,8 @@ table.cand td .k{display:none}
   .three{grid-template-columns:minmax(0,1fr);gap:24px}
   .three > div{border-left:none;padding:0;border-top:1px solid var(--line);padding-top:18px}
   .three > div:first-child{border-top:none;padding-top:0}
+  .feel-time{grid-template-columns:minmax(0,1fr);gap:32px}
+  .feel-time > div{border-left:none;padding:0}
   .results{grid-template-columns:minmax(0,1fr);gap:28px}
   .calc{grid-template-columns:minmax(0,1fr)}
   .fit,.faq,.howto{grid-template-columns:minmax(0,1fr)}
@@ -284,7 +299,7 @@ table.cand td .k{display:none}
 }
 </style>
 <style>body{margin:0;padding:0}img{max-width:100%}</style>
-<link rel="stylesheet" href="mobile.css?v=3">
+<link rel="stylesheet" href="mobile.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -330,6 +345,58 @@ table.cand td .k{display:none}
       <li>メニューの数は増えたのに、客単価が上がらない</li>
     </ul>
     <p class="pain-answer">値下げで戦うと、サロンはどこも苦しくなります。<br>必要なのは、<em>値段ではなく体験で選ばれる</em>理由です。<br>ソラスパは、その理由を、いまのメニューに足すだけでつくります。</p>
+  </div>
+</section>
+
+<section class="sec feel" id="feel" aria-labelledby="feel-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How it feels</div>
+      <h2 id="feel-title">お客様が感じるのは、<span class="nb">「気持ちいい」と</span><span class="nb">「その場の違い」</span></h2>
+      <p>ソラスパは、サロンによく行かれるお客様にとっても新しい感覚の施術です。受けている間、終わってすぐ、続けていくうちに。お客様の体感を、時間の流れに沿ってまとめました。</p>
+    </div>
+    <div class="feel-time">
+      <div>
+        <div class="when"><span class="en">During</span><b>受けている間</b></div>
+        <div class="feel-item">
+          <h3>とにかく、気持ちいい</h3>
+          <p>ふわふわの泡で、顔ごとすっぽり包みます。泡は手のひらの温かさで水に戻り、その水で顔から首、頭皮までなでるようにマッサージします。肌をこすらないので、心地よさに身をまかせていられます。</p>
+        </div>
+        <div class="feel-item">
+          <h3><span class="nb">通い慣れた方でも、</span><span class="nb">新しい感覚</span></h3>
+          <p>泡が肌の上で水に変わっていく感覚や、オゾンの水で流す仕上げは、ほかのフェイシャルにはない体験です。サロンによく行かれる方でも初めての、面白い施術です。</p>
+        </div>
+      </div>
+      <div>
+        <div class="when"><span class="en">Right after</span><b>終わってすぐ</b></div>
+        <div class="feel-item">
+          <h3>その場で、トーンアップ</h3>
+          <p>毛穴の汚れや古い角質を落とすので、終わってすぐ、肌がワントーン明るい印象に。鏡を見たその場で、違いを感じていただけます。</p>
+        </div>
+        <div class="feel-item">
+          <h3><span class="nb">ざらつきのない、</span><span class="nb">つるんとした肌に</span></h3>
+          <p>毛穴に詰まった汚れまで浮かせて落とすので、手でふれたときのざらつきがなくなり、なめらかな手ざわりになります。</p>
+        </div>
+        <div class="feel-item">
+          <h3><span class="nb">きゅっと引き締まった</span><span class="nb">洗い上がり</span></h3>
+          <p>洗い上がりの肌は、きゅっと引き締まった感触に。化粧ノリが気になる方にも喜ばれています。</p>
+        </div>
+      </div>
+      <div>
+        <div class="when"><span class="en">Over time</span><b>続けていくうちに</b></div>
+        <div class="feel-item">
+          <h3><span class="nb">肌荒れしにくい、</span><span class="nb">すこやかな肌へ</span></h3>
+          <p>オゾンの泡で清潔に洗い上げ、肌荒れやニキビを防ぎます。仕上げにうるおいを補って肌を守るので、すこやかな状態を保てます。</p>
+        </div>
+        <div class="feel-item">
+          <h3><span class="nb">ハリとツヤ。</span><span class="nb">年齢に応じたお手入れにも</span></h3>
+          <p>月1回ほどのペースで続けると、肌にハリとツヤ。年齢に応じたお手入れ（エイジングケア）としても、長く続けていただけます。</p>
+        </div>
+      </div>
+    </div>
+    <p class="pain-answer"><span class="nb">「気持ちよかった」と</span><span class="nb">「その場で違う」。</span><br><span class="nb">この2つがそろうから、</span><span class="nb"><em>次の予約と口コミ</em>に</span>つながります。</p>
+    <div class="cta-row"><a class="cta-big" href="https://line.me/ti/p/E30fE-GkL4" target="_blank" rel="noopener">この体感を、まずはご自身で</a><small>感じ方は、言葉より体験のほうがずっと伝わります</small></div>
+    <p class="feel-note">感じ方には個人差があります。オゾンのはたらきは、下の<a href="#ozone">「オゾンの5つの力」</a>で紹介しています。</p>
   </div>
 </section>
 
@@ -535,7 +602,7 @@ table.cand td .k{display:none}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="ozone-title">
+<section class="sec" id="ozone" aria-labelledby="ozone-title">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Why ozone</div>
