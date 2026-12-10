@@ -106,6 +106,13 @@ a{color:var(--accent)}
 .three h3{font-size:1.25rem}
 .three .k{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.12em}
 .three p{color:var(--ink-sub);font-size:.95rem}
+/* 頭まで泡で包む写真（2026-12-10 かけるの希望で追加） */
+.pic-row{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:44px;align-items:center;margin:48px 0 0;padding-top:44px;border-top:1px solid var(--line)}
+.pic-row img{display:block;width:100%;height:auto;border-radius:2px}
+.pic-row figcaption{display:grid;gap:12px;align-content:start}
+.pic-row .k{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.12em}
+.pic-row h3{font-size:1.25rem}
+.pic-row p{color:var(--ink-sub);font-size:.95rem;max-width:30em}
 
 /* ---------- お客様の体感（2026-12-10 追加。サロンの得だけでなく、お客様が何を感じるかを時間の流れで見せる） ---------- */
 .feel{background:var(--bg-mint)}
@@ -260,6 +267,7 @@ table.cand td .k{display:none}
   .band .wrap{padding-block:52px}
   .three{grid-template-columns:minmax(0,1fr);gap:24px}
   .three > div{border-left:none;padding:0;border-top:1px solid var(--line);padding-top:18px}
+  .pic-row{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:32px;padding-top:28px}
   .three > div:first-child{border-top:none;padding-top:0}
   .feel-time{grid-template-columns:minmax(0,1fr);gap:32px}
   .feel-time > div{border-left:none;padding:0}
@@ -423,6 +431,14 @@ table.cand td .k{display:none}
         <p>分類は洗顔なので、どのメニューにも組み合わせられます。何かを外して入れ替える必要はありません。</p>
       </div>
     </div>
+    <figure class="pic-row">
+      <img src="img/head.jpg" alt="シャンプー台で、頭全体を大きなオゾンの泡で包まれて笑っている施術のようす" width="480" height="474" loading="lazy">
+      <figcaption>
+        <div class="k">顔だけでなく、頭皮にも</div>
+        <h3>髪と頭皮も、泡ですっぽり</h3>
+        <p>オゾンの泡は、頭皮のケアやヘッドスパにも使えます。美容室なら、いつものシャンプー台とシャンプーでそのまま。思わず笑ってしまう見た目は、それだけで撮りたくなる一枚になります。</p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
