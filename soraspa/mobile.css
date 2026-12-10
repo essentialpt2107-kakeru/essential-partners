@@ -64,6 +64,15 @@
   .three .k{ justify-self:start; font-size:.74rem; color:#fff; background:var(--chip-strong-bg); padding:2px 12px; border-radius:999px; letter-spacing:.1em }
   .three h3{ font-size:1.18rem }
 
+  /* ---- お客様の体感（2026-12-10） ---- */
+  .feel-time{ gap:12px }
+  .feel-time > div{ background:var(--card); border-radius:var(--r); box-shadow:var(--soft); padding:20px 18px !important; gap:18px }
+  .feel .when{ grid-auto-flow:column; justify-content:start; align-items:center; gap:10px; padding-bottom:12px }
+  .feel .when .en{ font-size:1.35rem }
+  .feel .when b{ font-size:.74rem; color:#fff; background:var(--chip-strong-bg); padding:2px 12px; border-radius:999px; letter-spacing:.1em }
+  .feel-item h3{ font-size:1.12rem }
+  .feel-item p{ font-size:.92rem }
+
   /* ---- 実績 ---- */
   .band{ background:radial-gradient(140% 50% at 0% 0%, color-mix(in srgb, var(--brand) 35%, transparent), transparent 60%), linear-gradient(180deg, var(--deep), color-mix(in srgb, var(--deep) 80%, #000)) }
   .results{ gap:12px }
