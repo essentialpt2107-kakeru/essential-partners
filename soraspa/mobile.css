@@ -63,6 +63,11 @@
   .three > div{ background:var(--card); border:none !important; border-radius:var(--r); box-shadow:var(--soft); padding:20px 18px !important }
   .three .k{ justify-self:start; font-size:.74rem; color:#fff; background:var(--chip-strong-bg); padding:2px 12px; border-radius:999px; letter-spacing:.1em }
   .three h3{ font-size:1.18rem }
+  .pic-row{ margin-top:12px; padding:0 0 22px; border-top:none; background:var(--card); border-radius:var(--r); box-shadow:var(--soft); overflow:hidden; gap:16px }
+  .pic-row img{ border-radius:0 }
+  .pic-row figcaption{ padding:0 18px; gap:10px }
+  .pic-row .k{ justify-self:start; font-size:.74rem; color:#fff; background:var(--chip-strong-bg); padding:2px 12px; border-radius:999px; letter-spacing:.1em }
+  .pic-row h3{ font-size:1.18rem }
 
   /* ---- お客様の体感（2026-12-10） ---- */
   .feel-time{ gap:12px }
