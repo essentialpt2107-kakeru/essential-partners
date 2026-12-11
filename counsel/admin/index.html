@@ -46,6 +46,15 @@ ul,dl{list-style:none}
 
 .app{display:grid;grid-template-columns:336px minmax(0,1fr)}
 .list{background:var(--bg);border-right:1px solid var(--line);position:sticky;top:var(--head);height:calc(100vh - var(--head));overflow-y:auto}
+.birth{padding:14px 14px 12px;border-bottom:1px solid var(--line);background:#fff}
+.list .birth h2{padding:0 0 6px}
+.birth form{display:flex;gap:8px}
+.birth input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:16px}
+.birth button{flex:none;padding:0 18px;border-radius:999px;background:var(--deep);color:#fff;font-size:14px}
+.birth button:disabled{opacity:.5}
+.birth #birthOut{margin-top:10px;font-size:13.5px}
+.birth #birthOut .ok{margin:0}
+.birth .rows>div{grid-template-columns:minmax(0,1fr)} /* 狭い列なので、いつも見出しを上に */
 .tools{position:sticky;top:0;background:var(--bg);padding:14px 14px 10px;border-bottom:1px solid var(--line);z-index:1}
 .tools input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:16px}
 .filter{display:flex;gap:6px;margin-top:9px}
@@ -166,6 +175,14 @@ ul,dl{list-style:none}
 
   <div class="app" id="app" data-open="false" hidden>
     <nav class="list" aria-label="回答の一覧">
+      <div class="birth">
+        <h2>生年月日だけで見る（ご予約のときに）</h2>
+        <form id="birthForm">
+          <input id="birth" inputmode="numeric" autocomplete="off" placeholder="1992/04/15" aria-label="生年月日">
+          <button type="submit" id="birthGo">見る</button>
+        </form>
+        <div id="birthOut" role="status"></div>
+      </div>
       <div class="tools">
         <input type="search" id="q" placeholder="お名前・施術でさがす" aria-label="お名前・施術でさがす">
         <div class="filter" id="filter">
@@ -391,7 +408,7 @@ async function load() {
 function show(id) { ['login', 'wait', 'app'].forEach(x => { $(x).hidden = x !== id; }); $('bar').hidden = id !== 'app'; }
 function close(msg) {
   S.pass = ''; S.data = null; S.done.clear(); shown = 0; memoKey = '';
-  $('items').innerHTML = ''; $('view').innerHTML = ''; $('pass').value = '';
+  $('items').innerHTML = ''; $('view').innerHTML = ''; $('pass').value = ''; $('birth').value = ''; $('birthOut').innerHTML = '';
   $('err').textContent = msg || '';
   show('login');
 }
@@ -426,6 +443,22 @@ $('logout').addEventListener('click', async () => {
   S.memo.clear();
   box.del(); if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   close('');
+});
+// 生年月日だけで見る（保存も記録もしない。見るたびに問い合わせる）
+$('birthForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const out = $('birthOut'), v = $('birth').value.trim();
+  if (!v) return;
+  if (DEMO) { out.innerHTML = '<p class="ok">見本では使えません</p>'; return; }
+  $('birthGo').disabled = true; out.textContent = '調べています…';
+  const pass = S.pass;
+  let d; try { d = await post({ action: 'a_counsel_type', birth: v }); } catch (x) { d = { error: 'net' }; }
+  $('birthGo').disabled = false;
+  if (!S.pass || S.pass !== pass) return; // 待っている間に閉じた・入れ直したときは、返事を捨てる
+  if (ERR[d.error]) { box.del(); close(ERR[d.error]); return; } // 合言葉切れなどは、一覧と同じ扱い
+  if (d.ok) out.innerHTML = '<p class="meta">' + esc(d.birth) + ' 生まれ・' + esc(d.age) + '歳</p>' + type(d.type);
+  else if (d.error === 'bad_date') out.innerHTML = '<p class="ok">生年月日を読めませんでした。西暦4けたで入れてください（例 1992/04/15）</p>';
+  else out.innerHTML = '<p class="ok">読み込めませんでした。電波のよいところで、もう一度お試しください。</p>';
 });
 $('q').addEventListener('input', e => { S.q = e.target.value; drawList(); });
 $('filter').addEventListener('click', e => {
