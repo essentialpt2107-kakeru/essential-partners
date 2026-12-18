@@ -66,7 +66,7 @@ textarea{min-height:84px;resize:vertical}
 <header><div>美yond カウンセリングシート</div></header>
 <main>
 <form id="f" novalidate>
-<p class="lead">受ける施術をいくつ選んでも、ご記入は1回で終わります。お名前・ご住所・ご署名などは一度だけで、選んだ施術に必要な質問だけが出ます。</p>
+<p class="lead">はじめに受ける施術を選んでください。いくつ選んでも、ご記入は1回で終わります。お名前・ご住所・ご署名などは一度だけで、選んだ施術に必要な質問だけが出ます。</p>
 <div id="form"></div>
 <p class="err" id="err" hidden role="alert"></p>
 <label class="hp" aria-hidden="true">ホームページ<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -88,18 +88,24 @@ const COUNSEL_MENUS = [
   { id: 'electro', group: 'body', name: 'エレクトロポレーション', ng: ['ステンレス'], text: '【禁忌】ステンレスアレルギー\n【同意】微弱電流による赤みが出る場合があること\n安全のため金属を身に付けない状態で施術すること' },
   { id: 'plasma', group: 'body', name: 'プラズマ', ng: [], text: '【同意】乾燥や刺激を感じる場合があること\n角質が薄い方は赤みが強く出ることがあること\n安全のため金属を身に付けない状態で施術すること' },
   { id: 'oil', group: 'oil', name: 'オイルトリートメント', ng: [], text: '美yond 痩身マッサージ施術同意書\n\n【店舗情報】\n店舗名: 美yond\n住所: 東京都世田谷区玉川1-8-15 アノンテラス二子玉川101\n電話番号: 070-2322-0810\n\n本同意書は、美yond（以下、「当サロン」という）で提供される痩身マッサージサービス（以下、「本サービス」という）を受けるにあたり、施術内容、可能性のあるリスク、およびその他の条件について説明し、お客様の同意を得るためのものです。\n\n1. 施術内容\n本サービスは、手技によるマッサージにて脂肪の分解を促進し、体形を整えることを目的としたものです。施術は、お客様の体質や体形に応じてカスタマイズされます。\n\n2. 期待される効果\n・体形の見た目の改善\n・血行促進と代謝の向上\n・リラクゼーション効果\n\n3. 潜在的リスクおよび副作用\n・施術部位の一時的な赤み、腫れ、痛み、内出血、筋肉痛のような症状\n・まれに、皮膚の炎症やアレルギー反応、リンパが急激に流れたことによる倦怠感や微熱\n※施術効果には個人差があり、予想される結果を保証するものではありません※\n\n4. 施術後の注意事項\n・施術後24時間は激しい運動や飲酒、サウナの利用を避けてください。\n・十分な水分を摂取し、軽いストレッチやウォーキングを推奨します。\n\n5. キャンセルポリシー\n・施術日前日の18時までにキャンセルまたは変更のご連絡をいただけない場合、キャンセル料として施術料金の50%を請求させていただきます。\n\n6. 同意の確認\n下記に署名することにより、上記の施術内容、期待される効果、潜在的リスク、副作用、およびその他の条件を理解し、本サービスを受けることに同意したものとします。' },
-  { id: 'brow', group: 'brow', name: 'ハリウッドブロウリフト(眉)', ng: [], text: '・お客様のアイブロウ周辺に関して、カウンセリングを行います。安全な施術の為にカウンセリングの項目には正しい内容でお答えください。\n・施術中、皮膚及び身体に違和感・異常を感じた場合はすぐにお申し付けください。状況により、直ちに施術を中止させて頂きます。\n・施術後、アイブロウ周辺に刺激・痒み等の異常を感じた場合は、速やかに当店にご連絡ください。\n\n下記の行為は脱毛後の肌に負担がかかり、肌を傷める可能性がありますので、ご注意ください。\n・施術後2～3日はクレンジング・洗顔料は刺激のないものをご使用ください。\nワックス処理後のお肌には、フルーツ酸配合の化粧品、ピーリング効果がある化粧品、ニキビケア用の化粧品の刺激が強く感じられることがございます。\n・上記以外にも気になる点・不安な点等がございましたら、いつでも必ず施術前にお尋ねください。施術後のトラブルに関しましては責任を負いかねますのでご了承ください。' }
+  { id: 'brow', group: 'brow', name: 'ハリウッドブロウリフト(眉)', ng: [], text: '・お客様のアイブロウ周辺に関して、カウンセリングを行います。安全な施術の為にカウンセリングの項目には正しい内容でお答えください。\n・施術中、皮膚及び身体に違和感・異常を感じた場合はすぐにお申し付けください。状況により、直ちに施術を中止させて頂きます。\n・施術後、アイブロウ周辺に刺激・痒み等の異常を感じた場合は、速やかに当店にご連絡ください。\n\n下記の行為は脱毛後の肌に負担がかかり、肌を傷める可能性がありますので、ご注意ください。\n・施術後2～3日はクレンジング・洗顔料は刺激のないものをご使用ください。\nワックス処理後のお肌には、フルーツ酸配合の化粧品、ピーリング効果がある化粧品、ニキビケア用の化粧品の刺激が強く感じられることがございます。\n・上記以外にも気になる点・不安な点等がございましたら、いつでも必ず施術前にお尋ねください。施術後のトラブルに関しましては責任を負いかねますのでご了承ください。' },
+  { id: 'spa', group: 'spa', name: 'ヘッドスパ', ng: [], text: '' }, // 施術ごとの同意書はなく、一般同意書だけ
 ];
 const COUNSEL_GENERAL = 'エステ施術に関する共通のご確認事項\n以下の内容をご確認いただき、同意のうえで施術を受けていただきます。\n■ 1. 施術の効果について\n・施術の効果や体感には個人差があります。\n・お肌や体調の状態によっては、効果実感が異なる場合があります。\n・結果を100%保証するものではございません。\n■ 2. 施術による反応について\n・施術後に 赤み・ひりつき・乾燥・軽度の腫れ・内出血 などが出る場合があります。\n・これは一時的な反応であり、通常は数日以内に落ち着きます。\n・強い違和感や痛みがある場合は、すぐにサロンへご連絡ください。\n■ 3. 体調・皮膚状態について\n・当日の体調やお肌の状態によっては、施術を中止・変更させていただく場合があります。\n・既往歴、アレルギー、妊娠・授乳中、皮膚疾患、服薬中の薬などがある場合は、必ず事前にお知らせください。\n・問診内容に虚偽があった場合の肌トラブルについては責任を負いかねます。\n■ 4. 禁忌・安全管理について\n・ペースメーカー、金属類の埋め込み、重度の皮膚疾患をお持ちの場合、一部施術ができない場合があります。\n・医療機器を使用した施術ではないため、治療や診断を目的とした行為は行いません。\n・過度な日焼け直後など、肌への負担が大きい状態では施術をお断りする場合があります。\n■ 5. ホームケアについて\n・施術後は十分な保湿・UVケアをお願いします。\n・施術直後は、強い日焼け・サウナ・激しい運動・飲酒などは避けてください。\n・ホームケアの内容によってお肌の反応が大きく変わる場合があります。\n■ 6. 予約・キャンセルについて\n・無断キャンセルや直前キャンセルが続く場合、次回以降の施術をお断りする場合がございます。\n・遅刻された場合、施術内容を短縮させていただくことがあります。\n※キャンセルポリシーを別途設定している場合はその内容が優先されます。\n■ 7. 個人情報の取り扱いについて\n・ご記入いただいた個人情報は、施術管理と安全確認の目的以外では使用いたしません。\n・外部に情報を提供することはありません。\n■ 8. トラブル時の対応について\n・万が一強い炎症や異常が生じた場合は、速やかにご連絡ください。\n・必要に応じて医療機関の受診をご案内する場合がございます。\n・施術後の反応については、事前説明の範囲を超えた責任は負いかねる場合がございます。\n■ 9. 写真・画像の取り扱い（任意の方のみ）\n・ビフォーアフター写真は、施術記録・技術向上のために使用します。\n・SNS・HP掲載は、お客様の許可をいただいた場合のみ 使用いたします。';
 const COUNSEL_NG = [['herb', 'wiqo'], ['hydra', 'esv10'], ['herb', 'brow'], ['wiqo', 'brow'], ['hydra', 'brow']];
-const GROUPS = { face: 'ピーリング・毛穴洗浄', body: 'ハイアップ・レモンボトル・エレクトロポレーション・プラズマ', oil: 'オイルトリートメント', brow: 'まゆ' };
+const GROUPS = { face: 'ピーリング・毛穴洗浄', body: 'ハイアップ・レモンボトル・エレクトロポレーション・プラズマ', oil: 'オイルトリートメント', brow: 'まゆ', spa: 'ヘッドスパ' };
 
 const $ = s => document.querySelector(s);
 const has = g => picked().some(m => m.group === g);
 const any = (...gs) => gs.some(has);
+// ヘッドスパだけの方には、ここにある質問と一般同意書だけを出す。メールアドレスは任意（データ係の counsel_ も同じ決まり）
+const SPA_KEYS = ['menus', 'name', 'kana', 'birth', 'phone', 'email', 'address', 'preg', 'allergy', 'history'];
+const spaOnly = () => picked().length > 0 && picked().every(m => m.group === 'spa');
+const need = q => q.req && !(q.k === 'email' && spaOnly());
 const YES = ['はい', 'いいえ'], OKNG = ['OK', 'NG'];
 // t: text/tel/email/area/one/many/birth。show がある質問は、選んだ施術に必要なときだけ出す。req も関数にできる
 const SECTIONS = [
+  ['本日受ける施術', [{ k: 'menus', l: '受ける施術を、すべて選んでください', t: 'menus', req: 1 }]],
   ['お客様について', [
     { k: 'name', l: 'お名前', t: 'text', req: 1, ac: 'name' }, { k: 'kana', l: 'ふりがな', t: 'text', req: 1 },
     { k: 'birth', l: '生年月日', t: 'birth', req: 1 }, { k: 'phone', l: '電話番号', t: 'tel', req: 1, ac: 'tel' },
@@ -107,7 +113,6 @@ const SECTIONS = [
     { k: 'address', l: 'ご住所', t: 'text', req: 1, ac: 'street-address' },
     { k: 'job', l: 'ご職業', t: 'one', req: 1, o: ['会社員', '公務員', '経営者・会社役員', '自営業・フリーランス', '主婦', '学生', 'パート・アルバイト'], other: 1 },
   ]],
-  ['本日受ける施術', [{ k: 'menus', l: '受ける施術を、すべて選んでください', t: 'menus', req: 1 }]],
   ['既往歴・アレルギー', [
     { k: 'preg', l: '現在、妊娠中または授乳中ですか？', t: 'one', req: 1, o: YES },
     { k: 'allergy', l: 'アレルギーはありますか？', t: 'many', req: 1, o: ['パイナップル', '小麦', 'ステンレス', '亜鉛', 'ハーブ類', 'なし'], other: 1, none: 'なし' },
@@ -181,11 +186,11 @@ function body(q) {
 const card = (q) => '<div class="q" id="q_' + q.k + '"><span class="t" id="l_' + q.k + '">' + esc(q.l) + (q.req ? '<span class="req">必須</span>' : '') + '</span>' + (q.s ? '<span class="s">' + esc(q.s) + '</span>' : '') + body(q) + '</div>';
 $('#form').innerHTML = SECTIONS.map(([t, qs], i) => '<section id="sec' + i + '"><h2>' + t + '</h2>' + (i === 2 ? '<p class="lead">安全な施術を行うために、設問以外でもお悩みごとや申告事項がありましたら必ずお申し出をお願いいたします。</p>' : '') + qs.map(card).join('') + '</section>' + (i === 2 ? '<div id="warn" class="warn" hidden role="status"></div>' : '')).join('') +
   '<section id="consents"><h2>施術同意書</h2><p class="lead" id="consentNote"></p>' +
-  COUNSEL_MENUS.map(m => '<div class="q" id="q_agree_' + m.id + '"><span class="t">' + esc(m.name) + '</span><div class="doc' + (m.text.length > 400 ? ' long" tabindex="0' : '') + '">' + esc(m.text) + '</div><label class="agree"><input type="checkbox" id="a_' + m.id + '"><span>' + esc(m.name) + 'の同意事項に同意する</span></label></div>').join('') +
+  COUNSEL_MENUS.filter(m => m.text).map(m => '<div class="q" id="q_agree_' + m.id + '"><span class="t">' + esc(m.name) + '</span><div class="doc' + (m.text.length > 400 ? ' long" tabindex="0' : '') + '">' + esc(m.text) + '</div><label class="agree"><input type="checkbox" id="a_' + m.id + '"><span>' + esc(m.name) + 'の同意事項に同意する</span></label></div>').join('') +
   '<div class="q" id="q_agree_general"><span class="t">エステ施術一般同意書</span><div class="doc long" tabindex="0">' + esc(COUNSEL_GENERAL) + '</div><label class="agree"><input type="checkbox" id="a_general"><span>上記内容にすべて同意します</span></label></div>' +
   '<div class="q" id="q_sign"><span class="t" id="l_sign">ご署名（漢字フルネーム）<span class="req">必須</span></span><span class="s">本日の日付は自動で入ります</span><input type="text" id="i_sign" aria-labelledby="l_sign" maxlength="60"></div></section>';
 
-const visible = q => !q.show || q.show();
+const visible = q => (!spaOnly() || SPA_KEYS.includes(q.k)) && (!q.show || q.show());
 function value(q) {
   if (q.t === 'birth') {
     const y = $('#by').value, m = $('#bm').value, d = $('#bd').value;
@@ -204,9 +209,10 @@ function refresh() {
   ALL.forEach(q => { $('#q_' + q.k).hidden = !visible(q); });
   SECTIONS.forEach((s, i) => { $('#sec' + i).hidden = !s[1].some(visible); });
   document.querySelectorAll('[data-other]').forEach(i => { $('#o_' + i.name).hidden = !i.checked; });
-  const on = picked();
-  $('#consentNote').textContent = on.length ? '選んだ施術（' + on.length + 'つ）の同意書と、すべての方にご確認いただく一般同意書です。' : 'すべての方にご確認いただく一般同意書です。施術を選ぶと、その施術の同意書も出ます。';
-  COUNSEL_MENUS.forEach(m => { $('#q_agree_' + m.id).hidden = !on.includes(m); });
+  $('#q_email .req').hidden = spaOnly();
+  const on = picked().filter(m => m.text);
+  $('#consentNote').textContent = on.length ? '選んだ施術（' + on.length + 'つ）の同意書と、すべての方にご確認いただく一般同意書です。' : 'すべての方にご確認いただく一般同意書です。' + (picked().length ? '' : '施術を選ぶと、その施術の同意書も出ます。');
+  COUNSEL_MENUS.filter(m => m.text).forEach(m => { $('#q_agree_' + m.id).hidden = !on.includes(m); });
   const w = warnings();
   $('#warn').hidden = !w.length;
   $('#warn').innerHTML = w.length ? '<b>スタッフにお声がけください</b>' + w.map(esc).join('<br>') + '<br>このまま送れますが、安全のため、当日の施術内容はスタッフが確認のうえ変更となる場合があります。' : '';
@@ -222,11 +228,11 @@ $('#f').addEventListener('input', e => { const c = e.target.closest('.q'); if (c
 function missing() {
   const out = [];
   SECTIONS.forEach(s => s[1].forEach(q => {
-    if (!visible(q) || !q.req) return;
+    if (!visible(q)) return;
     const v = q.t === 'menus' ? picked().length : value(q);
-    if (!v || (q.k === 'email' && !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(v))) out.push('q_' + q.k);
+    if ((!v && need(q)) || (v && q.k === 'email' && !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(v))) out.push('q_' + q.k);
   }));
-  picked().forEach(m => { if (!$('#a_' + m.id).checked) out.push('q_agree_' + m.id); });
+  picked().filter(m => m.text).forEach(m => { if (!$('#a_' + m.id).checked) out.push('q_agree_' + m.id); });
   if (!$('#a_general').checked) out.push('q_agree_general');
   if (!$('#i_sign').value.trim()) out.push('q_sign');
   return out;
@@ -248,13 +254,13 @@ $('#f').addEventListener('submit', async e => {
   const answers = {};
   ALL.forEach(q => { if (q.t !== 'menus' && visible(q)) answers[q.k] = value(q); });
   answers.sign = $('#i_sign').value.trim();
-  const agreed = picked().map(m => m.id).concat('general');
+  const agreed = picked().filter(m => m.text).map(m => m.id).concat('general');
   $('#send').disabled = true; $('#send').textContent = '送っています…';
   try {
     const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'counsel', id: ID, website: $('[name=website]').value, menus: picked().map(m => m.id), agreed, answers }) }).then(x => x.json());
     if (!r.ok) throw r;
     $('#f').hidden = true;
-    $('#doneText').textContent = r.mailed ? answers.email + ' に、ご回答の控えをお送りしました。' : 'ご回答は受け付けました。控えのメールが送れなかったため、スタッフにお声がけください。';
+    $('#doneText').textContent = r.mailed ? answers.email + ' に、ご回答の控えをお送りしました。' : !answers.email ? 'ご回答を受け付けました。' : 'ご回答は受け付けました。控えのメールが送れなかったため、スタッフにお声がけください。';
     $('#done').hidden = false; $('#done').focus(); scrollTo(0, 0);
   } catch (err) {
     if (err && err.error === 'bad_input' && $('#q_' + err.field)) { $('#q_' + err.field).classList.add('bad'); $('#q_' + err.field).scrollIntoView({ block: 'center' }); showErr('赤い枠のところを、もう一度ご確認ください。'); }
