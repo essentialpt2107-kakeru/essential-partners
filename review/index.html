@@ -253,7 +253,7 @@ footer{text-align:center;font-size:11px;color:var(--ink-sub);padding:0 16px 32px
       <!-- 2026-12-20: ボタンを上に。手間が小さいこと（星だけでもよい）を先に伝える。文言は星に関係なく全員同じ -->
       <div id="googleLead">
         <p class="glead">よろしければ、Google にも<br>ご感想をお寄せください。</p>
-        <p class="geasy">星をつけるだけでも、1分ほどで終わります。<br>これからお店を選ぶ方の、いちばんの参考になります。</p>
+        <p class="geasy">星をつけるだけなら、30秒ほどで終わります。<br>これからお店を選ぶ方の、いちばんの参考になります。</p>
         <p class="gfrom" id="gFrom" hidden></p>
       </div>
       <a class="btn primary" id="review" target="_blank" rel="noopener">Googleでも応援口コミを書く</a>
@@ -483,7 +483,7 @@ function clinic(res) {
   $('privacy').textContent = 'いただいた回答は、当院のサービス向上のためだけに使います。';
   $('talkText').innerHTML = 'ご期待に添えず、申し訳ありませんでした。<br>よろしければ、院から直接<br>お話を伺わせてください。';
   $('talkLink').textContent = '院に直接相談する';
-  $('googleLead').querySelector('.geasy').innerHTML = '星をつけるだけでも、1分ほどで終わります。<br>これから院を選ぶ方の、いちばんの参考になります。';
+  $('googleLead').querySelector('.geasy').innerHTML = '星をつけるだけなら、30秒ほどで終わります。<br>これから院を選ぶ方の、いちばんの参考になります。';
   if ((res.troubles || []).length) {
     title('worryTitle', 'ご相談のきっかけになったお悩みは？');
     buildMulti('worries', res.troubles, 'worries');
