@@ -93,6 +93,9 @@ textarea:focus,input[type=text]:focus{border-color:var(--brand);background:#fff}
 .thanks .check svg{width:28px;height:28px}
 .google{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
 .google p{font-size:13.5px;color:var(--ink);margin-top:0}
+.google .glead{font-size:16px;font-weight:700;line-height:1.7}
+.google .geasy{font-size:13.5px;color:var(--ink-sub);line-height:1.8;margin-top:6px}
+.google .gfrom{font-size:12.5px;color:var(--brand-dark);margin-top:6px}
 .btn{display:flex;width:100%;max-width:320px;margin:12px auto 0;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;
   font-weight:700;letter-spacing:.06em;text-decoration:none}
 .btn.primary{background:var(--brand-deep);color:#fff;box-shadow:0 6px 16px rgba(7,143,139,.25)}
@@ -247,18 +250,23 @@ footer{text-align:center;font-size:11px;color:var(--ink-sub);padding:0 16px 32px
       <a class="btn primary" id="talkLink" target="_blank" rel="noopener">お店に直接相談する</a>
     </div>
     <div class="google" id="google" hidden>
-      <p id="googleLead">よろしければ、Google にも<br>ご感想をお寄せください。<br>これからお店を選ぶ方の参考になります。</p>
+      <!-- 2026-12-20: ボタンを上に。手間が小さいこと（星だけでもよい）を先に伝える。文言は星に関係なく全員同じ -->
+      <div id="googleLead">
+        <p class="glead">よろしければ、Google にも<br>ご感想をお寄せください。</p>
+        <p class="geasy">星をつけるだけでも、1分ほどで終わります。<br>これからお店を選ぶ方の、いちばんの参考になります。</p>
+        <p class="gfrom" id="gFrom" hidden></p>
+      </div>
+      <a class="btn primary" id="review" target="_blank" rel="noopener">Googleでも応援口コミを書く</a>
+      <a class="sub" id="reviewSub" target="_blank" rel="noopener" hidden>Google の口コミはこちら</a>
+      <div class="copied" id="copied" aria-live="polite"></div>
       <!-- お客様がアンケートに書いた言葉だけを並べた下書き（お店や AI は文章を足さない） -->
       <div class="draft" id="draftBox" hidden>
-        <label for="draft">口コミの下書き</label>
-        <p class="draftNote">アンケートの答えをもとにした文章です。<br>自由に直して、Google に貼り付けてください。<br>口コミは公開されるので、載せたくないことは消してからお使いください。</p>
+        <label for="draft">文章に迷ったときの下書き</label>
+        <p class="draftNote">アンケートの答えをもとにした文章です。上のボタンを押すと、この文章がコピーされます。Google の画面で貼り付けて、自由に直してください。<br>口コミは公開されるので、載せたくないことは消してからお使いください。</p>
         <textarea id="draft" maxlength="4000"></textarea>
         <button type="button" class="btn ghost" id="copy">この文章をコピーする</button>
       </div>
-      <div class="copied" id="copied" aria-live="polite"></div>
-      <a class="btn primary" id="review" target="_blank" rel="noopener">Googleでも応援口コミを書く</a>
-      <a class="sub" id="reviewSub" target="_blank" rel="noopener" hidden>Google の口コミはこちら</a>
-      <p class="free">Google への投稿は任意です。星の数や内容は、ご自由にお選びください。</p>
+      <p class="free">Google への投稿は任意です。星の数や内容は、ご自由にお選びください。<br>すでに書いてくださった方、ありがとうございます。</p>
     </div>
   </div>
 </main>
@@ -475,7 +483,7 @@ function clinic(res) {
   $('privacy').textContent = 'いただいた回答は、当院のサービス向上のためだけに使います。';
   $('talkText').innerHTML = 'ご期待に添えず、申し訳ありませんでした。<br>よろしければ、院から直接<br>お話を伺わせてください。';
   $('talkLink').textContent = '院に直接相談する';
-  $('googleLead').innerHTML = 'よろしければ、Google にも<br>ご感想をお寄せください。<br>これから院を選ぶ方の参考になります。';
+  $('googleLead').querySelector('.geasy').innerHTML = '星をつけるだけでも、1分ほどで終わります。<br>これから院を選ぶ方の、いちばんの参考になります。';
   if ((res.troubles || []).length) {
     title('worryTitle', 'ご相談のきっかけになったお悩みは？');
     buildMulti('worries', res.troubles, 'worries');
@@ -580,6 +588,7 @@ $('form').addEventListener('submit', e => {
       // 「特になし」などだけの欄は使わない
       const mine = [words(change), words(anxiety), words(comment)];
       const own = [state.menus.length ? state.menus.join('・') + (state.food ? 'を利用しました。' : 'を受けました。') : ''].concat(mine).filter(Boolean).join('\n');
+      state.answerId = res.id || '';
       thanks(res.reviewUrl, mine.some(Boolean) ? own : '', res.talkUrl, res.polish);
     })
     .catch(err => {
@@ -607,17 +616,30 @@ function thanks(reviewUrl, comment, talkUrl, polish) {
   } else if (reviewUrl) {
     $('review').href = reviewUrl;
     $('google').hidden = false;
+    // 選んでもらった担当者の名前を、お願いの下に小さく添える
+    if (state.staff) {
+      $('gFrom').textContent = '担当 ' + state.staff + ' より';
+      $('gFrom').hidden = false;
+    }
     // アンケートの答えを下書きの欄に出す。直したあとの文章をコピーボタンか Google のボタンでコピーする
     if (comment) {
       $('draftBox').hidden = false;
-      $('copy').addEventListener('click', () => copyDraft('コピーしました。下の「Googleでも応援口コミを書く」から貼り付けてください。'));
+      $('copy').addEventListener('click', () => copyDraft('コピーしました。上の「Googleでも応援口コミを書く」から貼り付けてください。'));
       $('review').addEventListener('click', () => copyDraft('下書きをコピーしました。Google の画面で貼り付けて、自由に直してください。'));
       if (polish) polishDraft(polish, comment);
       else $('draft').value = comment;
     }
   }
+  // Google のボタンを押したことだけをデータ係に知らせる（押した割合を見るため。書いたかどうかは分からない）
+  ['review', 'reviewSub'].forEach(id => $(id).addEventListener('click', markClick, { once: true }));
   show('thanks');
   window.scrollTo(0, 0);
+}
+
+function markClick() {
+  if (DEMO || !state.answerId) return;
+  fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'gclick', s: STORE, id: state.answerId }) }).catch(() => {});
 }
 
 // 答えをつないで読みやすくした文章を待つ。整えられなかったり時間がかかったりしたら、並べただけの文章を出す
