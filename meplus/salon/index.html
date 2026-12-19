@@ -7,10 +7,10 @@
      お客様向けLP（../）の上部と下部からリンク。問い合わせフォームは口コミ強化システムのデータ係（Apps Script）に送り、
      スクリプトのプロパティ MEPLUS_NOTIFY_TO のメール宛に届く。説明会の予約は TimeRex「ミプラス説明会（30分）」
      収入・効果の断定はしない。費用や条件は説明会で個別に説明する -->
-<title>ミプラス導入をご検討の方へ｜サロン・治療院向け説明会</title>
-<meta name="description" content="3型コラーゲンと幹細胞培養上清液の美容液を、針を使わず空気圧で届けるミプラス（MePlus+）。サロン・治療院などでの導入をご検討の方へ、30分のオンライン説明会とお問い合わせフォームをご用意しています。">
+<title>ミプラス（MePlus+）導入をご検討のサロン・治療院さまへ｜施術例・説明会</title>
+<meta name="description" content="ミプラス（MePlus+）の導入・取り扱いをご検討のサロン・治療院さまへ。実際にミプラスを使っている二子玉川の肌管理サロン「美yond」が、施術例と使い方をご紹介します。30分のオンライン説明会、サロンでの見学・体験のご相談、お問い合わせフォームをご用意しています。">
 <link rel="canonical" href="https://essential-partners.co.jp/meplus/salon/">
-<meta property="og:title" content="ミプラス導入をご検討の方へ｜サロン・治療院向け説明会">
+<meta property="og:title" content="ミプラス（MePlus+）導入をご検討のサロン・治療院さまへ｜施術例・説明会">
 <meta property="og:description" content="針を使わない3型コラーゲンケア「ミプラス」。30分のオンライン説明会で、使い方・導入の費用や条件をご説明します。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://essential-partners.co.jp/meplus/salon/">
@@ -95,6 +95,19 @@ b.hl{font-weight:500;color:var(--accent-d)}
 .list li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:15px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
 .list li::before{content:"";flex:0 0 16px;height:16px;margin-top:6px;border:1px solid var(--accent);border-radius:50%;
   background:radial-gradient(circle,var(--accent) 0 3px,transparent 3.5px)}
+
+/* 施術例 */
+.cases{margin-top:30px;display:grid;gap:22px}
+@media (min-width:520px){.cases{grid-template-columns:1fr 1fr;gap:18px}}
+.case{background:#fff;border:1px solid var(--line)}
+.case img{display:block;width:100%;height:auto;background:var(--bg)}
+.case p{padding:10px 14px 12px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.case p b{display:block;font-size:13.5px;font-weight:500;color:var(--ink);letter-spacing:.04em}
+.cases-note{margin-top:18px}
+.visit{margin-top:26px;padding:18px 20px;border:1px solid var(--line);background:#fff}
+.visit b{display:block;font-size:15px;font-weight:500;letter-spacing:.06em}
+.visit p{margin-top:4px;font-size:13.5px;color:#33414d}
+.visit a{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--accent-d)}
 
 /* 説明会 */
 .seminar{margin-top:30px;border:1px solid var(--line);background:#fff;box-shadow:0 20px 50px rgba(29,42,54,.07)}
@@ -187,9 +200,9 @@ footer .back{display:inline-block;margin-top:18px;font-size:12.5px;color:var(--a
     <p class="ttl-en">MePlus<sup>+</sup></p>
     <p class="ttl-ja">FOR PROFESSIONALS</p>
     <h1>針を使わない<br>3型コラーゲンケアを、<br>あなたのお店のメニューに。</h1>
-    <p class="lead">ミプラスは、3型コラーゲンと幹細胞培養上清液の美容液を、空気圧で肌に届けるエイジングケアです。二子玉川の肌管理サロン「美yond」でも、実際にメニューとしてご提供しています。導入をご検討の方に、30分のオンライン説明会をご用意しました。</p>
+    <p class="lead">ミプラスは、3型コラーゲンと幹細胞培養上清液の美容液を、空気圧で肌に届けるエイジングケアです。二子玉川の肌管理サロン「美yond」でも、実際にメニューとしてご提供しています。導入をご検討の方に、施術例と、30分のオンライン説明会をご用意しました。</p>
     <a class="btn" href="https://timerex.net/s/essential.pt2107_9f5a/25b52756" target="_blank" rel="noopener">説明会（30分）を予約する</a>
-    <a class="btn ghost" href="#contact">まずはフォームで問い合わせる</a>
+    <a class="btn ghost" href="#cases">施術例を見る</a>
     <p class="note">説明会はZoomで行います。毎日9:00〜24:00の空いている時間からお選びいただけます</p>
   </div>
 </header>
@@ -216,10 +229,34 @@ footer .back{display:inline-block;margin-top:18px;font-size:12.5px;color:var(--a
   </div>
 </section>
 
+<!-- ===== 施術例 ===== 2026-12-20 追加。写真はかけるの Drive「ミプラス掲載OK」（ご本人の掲載許可あり）から。
+     回数・時期の書かれている写真だけを使う。効果をうたう言葉は書かない。腕の肌荒れ・白髪・そばかす・他の人のSNS画面・メーカーの図は使わない -->
+<section id="cases">
+  <div class="wrap rv">
+    <p class="label"><span class="no">02</span>CASES</p>
+    <h2>ミプラスの施術例</h2>
+    <p class="lead">ミプラスを扱うサロンでの施術例です（美yond以外のサロンでの例を含みます）。回数を重ねたときの経過を、写真で記録しています。</p>
+    <div class="cases">
+      <figure class="case"><img src="img/case1.jpg" alt="ミプラスの施術例 1回目・5回目・13回目・20回目の写真" width="787" height="1400" loading="lazy"><p><b>1回目 → 20回目</b>4月7日（1回目）、5月5日（5回目）、7月2日（13回目）、8月17日（20回目）</p></figure>
+      <figure class="case"><img src="img/case2.jpg" alt="ミプラスの施術例 施術前・3回目・5回目・8回目の写真" width="782" height="1400" loading="lazy"><p><b>施術前 → 8回目</b>3回目（1月28日）、5回目（2月11日）、8回目（3月3日）</p></figure>
+      <figure class="case"><img src="img/case3.jpg" alt="ミプラスの施術例 施術前・4回目・6回目・10回目の写真" width="900" height="1391" loading="lazy"><p><b>施術前 → 10回目</b>施術前、4回目、6回目、10回目</p></figure>
+      <figure class="case"><img src="img/case4.jpg" alt="ミプラスの施術例 施術前と6回目の写真" width="900" height="914" loading="lazy"><p><b>施術前 → 6回目</b></p></figure>
+      <figure class="case"><img src="img/case5.jpg" alt="ミプラスの施術例 施術前と11回目の写真" width="886" height="1179" loading="lazy"><p><b>施術前 → 11回目</b></p></figure>
+      <figure class="case"><img src="img/case6.jpg" alt="ミプラスの施術例 施術前と5回目の写真" width="656" height="925" loading="lazy"><p><b>施術前 → 5回目</b></p></figure>
+    </div>
+    <p class="note cases-note">※写真は、ご本人に掲載の許可をいただいたものです。加工はしていません。<br>※撮影した日の光や角度は写真ごとに異なります。ミプラス以外のケアを併用している場合があります。<br>※効果・感じ方には個人差があります。</p>
+    <div class="visit">
+      <b>実際の施術を、見て・受けてみたい方へ</b>
+      <p>二子玉川の美yondで、サロンでの使い方を見ていただくことや、オーナーさまご自身に受けていただくこともご相談いただけます。</p>
+      <a href="#contact">フォームで相談する →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== こんな方に ===== -->
 <section>
   <div class="wrap rv">
-    <p class="label"><span class="no">02</span>FOR</p>
+    <p class="label"><span class="no">03</span>FOR</p>
     <h2>こんなお店・こんな方に</h2>
     <div class="for">
       <ul>
@@ -241,7 +278,7 @@ footer .back{display:inline-block;margin-top:18px;font-size:12.5px;color:var(--a
 <!-- ===== 説明会 ===== -->
 <section class="alt" id="seminar">
   <div class="wrap rv">
-    <p class="label"><span class="no">03</span>SEMINAR</p>
+    <p class="label"><span class="no">04</span>SEMINAR</p>
     <h2>まずは30分、<br>話を聞いてみませんか。</h2>
     <p class="lead">ミプラスの特長、施術の流れ、サロンでの使い方、導入の費用や条件などをご説明し、ご質問にお答えします。説明会に参加したからといって、導入を無理におすすめすることはありません。</p>
     <div class="seminar">
@@ -267,9 +304,9 @@ footer .back{display:inline-block;margin-top:18px;font-size:12.5px;color:var(--a
 <!-- ===== 問い合わせ ===== -->
 <section id="contact">
   <div class="wrap rv">
-    <p class="label"><span class="no">04</span>CONTACT</p>
+    <p class="label"><span class="no">05</span>CONTACT</p>
     <h2>お問い合わせフォーム</h2>
-    <p class="lead">説明会の前に聞いておきたいこと、資料のご希望などはこちらからどうぞ。内容を確認のうえ、担当者からメールでご連絡します。</p>
+    <p class="lead">説明会の前に聞いておきたいこと、資料のご希望、美yondでの見学・体験のご相談などはこちらからどうぞ。内容を確認のうえ、担当者からメールでご連絡します。</p>
 
     <form id="form" novalidate>
       <div class="f"><label for="company">会社名・屋号<span class="opt">任意</span></label><input type="text" id="company" name="company" maxlength="100" autocomplete="organization"></div>
@@ -291,6 +328,7 @@ footer .back{display:inline-block;margin-top:18px;font-size:12.5px;color:var(--a
         <div class="radios">
           <label><input type="radio" name="interest" value="説明会に参加したい">説明会に参加したい</label>
           <label><input type="radio" name="interest" value="資料がほしい">資料がほしい</label>
+          <label><input type="radio" name="interest" value="美yondで見学・体験したい">美yond（二子玉川）で見学・体験したい</label>
           <label><input type="radio" name="interest" value="まずは質問したい">まずは質問したい</label>
         </div>
       </div>
@@ -313,7 +351,7 @@ footer .back{display:inline-block;margin-top:18px;font-size:12.5px;color:var(--a
 <!-- ===== 最後 ===== -->
 <section class="cta">
   <div class="wrap">
-    <p class="label"><span class="no">05</span>NEXT</p>
+    <p class="label"><span class="no">06</span>NEXT</p>
     <h2>実際に使っているサロンから、<br>直接ご説明します。</h2>
     <p class="sum">30分・オンライン・参加無料</p>
     <a class="btn" href="https://timerex.net/s/essential.pt2107_9f5a/25b52756" target="_blank" rel="noopener">説明会を予約する</a>
