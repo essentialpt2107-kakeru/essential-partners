@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>根本翔のご紹介ページ｜紹介の会のメンバーの皆さまへ</title>
+<meta name="description" content="エッセンシャルパートナーズ合同会社 根本翔のプロフィール、ご紹介いただきたい方、紹介料、コピーして使えるお繋ぎ文をまとめたページです。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="根本翔のご紹介ページ｜紹介の会のメンバーの皆さまへ">
+<meta property="og:description" content="ご紹介いただきたい方・紹介料・お繋ぎ文を1ページにまとめました。">
+<meta property="og:image" content="https://essential-partners.co.jp/partner/img/nemoto.jpg">
+<meta property="og:url" content="https://essential-partners.co.jp/partner/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600&display=swap">
+<style>
+/* 白と淡いミントの地を細い線で区切る一枚もの。色はティール1色だけ（美yond・ソラスパのページとそろえる） */
+:root{
+  --bg:#FBFDFD; --bg-mint:#EDF7F6; --card:#FFFFFF;
+  --ink:#1D2928; --ink-sub:#536463; --line:#D3E5E3;
+  --brand:#0ABAB5; --accent:#07807C; --deep:#0B4E4C; --on-deep:#EEFAF9; --on-deep-sub:#A9DCD8;
+  --f-display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --f-latin:"Cormorant Garamond","Times New Roman",serif;
+  --wrap:960px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.45;margin:0;letter-spacing:.04em;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent)}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--f-latin);font-style:italic;font-weight:500;font-size:1.1rem;color:var(--accent);letter-spacing:.06em;line-height:1.2}
+.sec{padding-block:64px;border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:10px;margin-bottom:32px;max-width:40em}
+.sec-head h2{font-size:clamp(1.4rem,1.1rem + 1.3vw,1.9rem)}
+.sec-head p{color:var(--ink-sub)}
+.nb{display:inline-block}
+
+/* top */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:14px;font-size:.8rem;color:var(--ink-sub);letter-spacing:.08em}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:center;padding-block:56px 64px}
+.hero img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
+.hero-text{display:grid;gap:18px;min-width:0}
+.hero .copy{font-family:var(--f-display);font-size:clamp(1.25rem,1rem + 1vw,1.6rem);line-height:1.6;color:var(--accent)}
+.hero h1{font-size:clamp(1.8rem,1.4rem + 1.6vw,2.4rem);letter-spacing:.12em}
+.hero h1 small{display:block;font-family:var(--f-body);font-weight:400;font-size:.8rem;letter-spacing:.1em;color:var(--ink-sub);margin-top:4px}
+.roles{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.92rem;color:var(--ink-sub)}
+.roles li{padding-left:1.1em;position:relative}
+.roles li::before{content:"";position:absolute;left:0;top:.85em;width:.45em;height:1px;background:var(--accent)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.toc a{font-size:.85rem;text-decoration:none;color:var(--ink);padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.toc a:hover{border-color:var(--brand)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.about .body{display:grid;gap:14px}
+.zukan{display:grid;gap:12px;padding:24px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--brand);text-decoration:none;color:var(--ink)}
+.zukan .k{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.zukan b{font-family:var(--f-display);font-weight:600;font-size:1.15rem;line-height:1.6}
+.zukan span{font-size:.88rem;color:var(--ink-sub)}
+.zukan .go{font-size:.9rem;font-weight:500;color:var(--accent)}
+.zukan:hover{border-color:var(--brand)}
+.sub-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;margin-top:4px}
+
+/* who to introduce */
+.who{display:grid;gap:0;border-top:1px solid var(--line)}
+.who article{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px 28px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.who h3{font-size:1.1rem}
+.who .tag{display:inline-block;font-family:var(--f-body);font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.who .what{font-size:.92rem;color:var(--ink-sub);margin-top:6px}
+.who .voice{font-size:.9rem;color:var(--ink)}
+.who .voice b{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--ink-sub)}
+.lp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:.88rem;font-weight:500;text-decoration:none;color:var(--accent);padding:8px 16px;border:1px solid var(--accent);border-radius:999px;background:var(--card)}
+.lp:hover{background:var(--bg-mint)}
+.lp-col{display:grid;gap:8px;justify-items:start}
+
+/* fee */
+.fee-band{background:var(--deep);color:var(--on-deep)}
+.fee-band .sec{border-top:none}
+.fee-band .eyebrow{color:var(--on-deep-sub)}
+.fee-band .sec-head p{color:var(--on-deep-sub)}
+.fees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
+.fee{display:grid;gap:6px;align-content:start;padding-top:16px;border-top:1px solid rgba(238,250,249,.28)}
+.fee .what{font-size:.85rem;letter-spacing:.06em;color:var(--on-deep-sub)}
+.fee .big{font-family:var(--f-display);font-weight:600;font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);line-height:1.35;font-variant-numeric:tabular-nums}
+.fee .big small{font-size:.55em;font-weight:500;margin-left:.15em}
+.fee p{font-size:.88rem;color:var(--on-deep-sub)}
+.fee-note{margin-top:36px;font-size:.82rem;color:var(--on-deep-sub);display:grid;gap:4px}
+.fee-note p::before{content:"※ "}
+
+/* copy texts */
+.steps{margin:0 0 32px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:6px;padding-right:20px;font-size:.92rem}
+.steps li::before{content:counter(s);font-family:var(--f-latin);font-style:italic;font-size:1.7rem;line-height:1.1;color:var(--brand)}
+.steps b{font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;font-size:.88rem;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.copybox{background:var(--card);border:1px solid var(--line);display:grid}
+.copybox[hidden]{display:none}
+.copybox .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--bg-mint)}
+.copybox .bar span{font-size:.85rem;color:var(--ink-sub)}
+.copybox pre{margin:0;padding:20px;white-space:pre-wrap;word-break:break-word;font-family:var(--f-body);font-size:.95rem;line-height:1.85;color:var(--ink)}
+.copybox .red{color:#C0392B;font-weight:700}
+.btn{font:inherit;font-size:.9rem;font-weight:500;padding:9px 20px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;min-width:9em}
+.btn.done{background:#fff;color:var(--accent)}
+.hint{font-size:.85rem;color:var(--ink-sub);margin-top:14px}
+
+/* links */
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.links a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.links a b{font-family:var(--f-display);font-weight:600;font-size:1.02rem}
+.links a span{font-size:.82rem;color:var(--ink-sub);text-align:right}
+.links a:hover b{color:var(--accent)}
+
+.foot{padding-block:40px 120px;font-size:.8rem;color:var(--ink-sub);border-top:1px solid var(--line)}
+
+/* 画面の下に固定する LINE ボタン */
+.dock{position:fixed;z-index:30;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.line-cta{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:#06C755;font-weight:700;letter-spacing:.06em;padding:13px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.line-cta svg{width:22px;height:22px;flex:none}
+
+
+/* 目的から選ぶ */
+.go-sec{background:var(--bg-mint)}
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.go h3{font-size:1rem;color:var(--accent);margin-bottom:8px}
+.go ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.go a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.go a b{font-weight:500;font-size:.98rem}
+.go a span{font-size:.82rem;color:var(--accent);white-space:nowrap}
+.go a:hover b{color:var(--accent)}
+.back{display:inline-block;margin-top:28px;font-size:.85rem}
+.fee-band .back{color:var(--on-deep-sub)}
+@media (max-width:760px){.go{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:32px 44px}
+  .hero img{max-width:180px}
+  .sec{padding-block:48px}
+  .about{grid-template-columns:minmax(0,1fr);gap:28px}
+  .who article{grid-template-columns:minmax(0,1fr);gap:10px}
+  .fees{grid-template-columns:minmax(0,1fr);gap:24px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:12px}
+  .links{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- スワイプ（セクションごとに1枚） ---------- */
+html,body{height:100%}
+body{overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+.bar{flex:none;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);z-index:20}
+.bar-co{font-size:.72rem;letter-spacing:.1em;color:var(--ink-sub);padding:8px 20px 0}
+.tabsnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 14px 8px}
+.tabsnav::-webkit-scrollbar{display:none}
+.tabsnav a{flex:none;font-size:.88rem;text-decoration:none;color:var(--ink-sub);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.tabsnav a[aria-selected="true"]{background:var(--accent);color:#fff;font-weight:500}
+.prog{height:2px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;padding-bottom:110px;-webkit-overflow-scrolling:touch}
+.s .sec{border-top:none;padding-block:40px}
+.s .go-sec{border-top:1px solid var(--line)}
+.s.dark{background:var(--deep)}
+.s .foot{padding-block:24px 0;border-top:1px solid var(--line)}
+.dock{left:16px;right:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.line-cta{flex:0 1 260px;justify-content:center}
+.arrow{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.arrow:disabled{opacity:.35;cursor:default}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-co">根本翔のご紹介ページ</div>
+  <nav class="tabsnav" role="tablist" aria-label="セクション"><a href="#top" data-i="0" role="tab">表紙</a><a href="#about" data-i="1" role="tab">根本のこと</a><a href="#who" data-i="2" role="tab">紹介先</a><a href="#fee" data-i="3" role="tab">紹介料</a><a href="#texts" data-i="4" role="tab">お繋ぎ文</a><a href="#links" data-i="5" role="tab">リンク</a></nav>
+  <div class="prog"><i id="prog"></i></div>
+</header>
+<main class="deck" id="deck">
+<section class="s" id="top" aria-label="表紙">
+<section class="hero" aria-labelledby="name">
+  <div class="wrap">
+    <img src="img/nemoto.jpg" alt="根本翔の写真" width="600" height="800">
+    <div class="hero-text">
+      <p class="copy">悩みは、いつか<br class="sp">誰かを救う力になる。</p>
+      <h1 id="name">根本 翔<small>ねもと かける ／ エッセンシャルパートナーズ合同会社 代表社員</small></h1>
+      <ul class="roles">
+        <li>二子玉川の肌質改善サロン「美yond」を、妹と2人で運営</li>
+        <li>オゾンの泡の美容機器「ソラスパ」の、サロンへの導入支援</li>
+        <li>お店の口コミ・SNS・Google を整える「3点セット」の提供</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="sec go-sec" aria-labelledby="go-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Find quickly</div>
+      <h2 id="go-title">目的から選ぶ</h2>
+      <p>横にスワイプしても、上のタブからも、セクションを切り替えられます。</p>
+    </div>
+    <div class="go">
+      <div>
+        <h3>このページで見る</h3>
+        <ul>
+          <li><a href="#texts"><b>紹介文をコピーしたい</b><span>お繋ぎ文3つ</span></a></li>
+          <li><a href="#who"><b>誰を紹介すればいいか知りたい</b><span>紹介先の一覧</span></a></li>
+          <li><a href="#fee"><b>紹介料を知りたい</b><span>ご紹介のお礼</span></a></li>
+          <li><a href="https://www.zeroworks.biz/zukan/essentialpartners-nemoto/" target="_blank" rel="noopener"><b>根本のことを知りたい</b><span>Z図鑑の記事 ↗</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>お相手に送るページ</h3>
+        <ul>
+          <li><a href="https://beyond-essential.jp/" target="_blank" rel="noopener"><b>肌や体の悩みがある方に</b><span>美yond ↗</span></a></li>
+          <li><a href="https://essential-partners.co.jp/homme/" target="_blank" rel="noopener"><b>見た目を整えたい男性に</b><span>美yond Homme ↗</span></a></li>
+          <li><a href="https://essential-partners.co.jp/gift/" target="_blank" rel="noopener"><b>プレゼントを探している方に</b><span>ギフト券 ↗</span></a></li>
+          <li><a href="https://essential-partners.co.jp/soraspa/" target="_blank" rel="noopener"><b>サロンのオーナーに</b><span>ソラスパ ↗</span></a></li>
+          <li><a href="https://claude.ai/artifact/RwT5TjJo6G8q5ZihauvZd3" target="_blank" rel="noopener"><b>口コミや SNS に悩むお店に</b><span>3点セット ↗</span></a></li>
+          <li><a href="https://essential-partners.co.jp/kenko/" target="_blank" rel="noopener"><b>中小企業の社長に</b><span>社員の健康づくり ↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+<section class="s" id="about" aria-label="根本のこと">
+<section class="sec" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">About me</div>
+      <h2 id="about-title">わたしのこと</h2>
+    </div>
+    <div class="about">
+      <div class="body">
+        <p>22歳ごろまで肌荒れに悩み、高いコスメやレーザーでも変われなかったところを、肌質改善のエステで変われました。その経験から、23歳で起業しました。</p>
+        <p>いまは二子玉川のサロン「美yond」で、肌・小顔・痩身の悩みを、その場しのぎではなく土台から整えるお手伝いをしています。自分で受けて納得したものしか扱いません。</p>
+        <p>生い立ちや起業の理由、これからのことは、経営者インタビューの「Z図鑑」に詳しく載っています。ぜひ読んでみてください。</p>
+      </div>
+      <div>
+        <a class="zukan" href="https://www.zeroworks.biz/zukan/essentialpartners-nemoto/" target="_blank" rel="noopener">
+          <span class="k">INTERVIEW ／ Z図鑑</span>
+          <b>根本翔のインタビュー記事</b>
+          <span>肌の悩みから起業するまで、大切にしていること、目指す姿</span>
+          <span class="go">記事を読む →</span>
+        </a>
+        <div class="sub-links">
+          <a href="https://essential-partners.co.jp/kakeru/" target="_blank" rel="noopener">自己紹介動画（2分）</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+<section class="s" id="who" aria-label="紹介先">
+<section class="sec" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Who to introduce</div>
+      <h2 id="who-title">こんな方が周りにいたら、<br>ご紹介ください</h2>
+      <p>お相手には、それぞれのボタンのページをそのまま送っていただけます。説明から、その後のフォローまで、すべて根本が引き受けます。</p>
+    </div>
+    <div class="who">
+      <article>
+        <div>
+          <span class="tag">美yond ／ お客さまとして</span>
+          <h3>肌や体の悩みがある方</h3>
+          <p class="what">毛穴・ニキビ・くすみ、フェイスラインのもたつき、部分痩せ、結婚式を控えた方など。初回は2施術を10,000円（税込）でお試しいただけます。</p>
+        </div>
+        <p class="voice"><b>こんな声を聞いたら</b>「肌荒れがなかなか治らない」「エステに行ってみたいけど、どこがいいか分からない」</p>
+        <div class="lp-col">
+          <a class="lp" href="https://beyond-essential.jp/" target="_blank" rel="noopener">美yond のホームページ</a>
+          <a class="lp" href="https://essential-partners.co.jp/hadaiku/" target="_blank" rel="noopener">肌育ピーリング</a>
+        </div>
+      </article>
+      <article>
+        <div>
+          <span class="tag">美yond ／ 男性のお客さま</span>
+          <h3>見た目を整えたい男性</h3>
+          <p class="what">肌・眉・清潔感を整えたい方に。男性向けのメニューをまとめたページがあります。</p>
+        </div>
+        <p class="voice"><b>こんな声を聞いたら</b>「肌をきれいにしたいけど、男ひとりで行けるお店が分からない」</p>
+        <div class="lp-col"><a class="lp" href="https://essential-partners.co.jp/homme/" target="_blank" rel="noopener">美yond Homme</a></div>
+      </article>
+      <article>
+        <div>
+          <span class="tag">美yond ／ ギフト</span>
+          <h3>プレゼントを探している方</h3>
+          <p class="what">4,900円のギフト券（2027年3月31日まで）。受け取った方が施術か、おうちで使えるセットを選べます。</p>
+        </div>
+        <p class="voice"><b>こんな声を聞いたら</b>「妻（彼女・母）へのプレゼント、何がいいかな」</p>
+        <div class="lp-col"><a class="lp" href="https://essential-partners.co.jp/gift/" target="_blank" rel="noopener">ギフト券のページ</a></div>
+      </article>
+      <article>
+        <div>
+          <span class="tag">ソラスパ ／ サロンのオーナー</span>
+          <h3>売上をもう一段上げたいサロンのオーナー</h3>
+          <p class="what">フェイシャル・眉毛・まつ毛・脱毛サロン、美容院・理容室など。いまのメニューに足すだけで、新規・リピート・客単価に。まず無料で体験していただけます。</p>
+        </div>
+        <p class="voice"><b>こんな声を聞いたら</b>「新しいメニューを考えている」「値下げせずに単価を上げたい」</p>
+        <div class="lp-col">
+          <a class="lp" href="https://essential-partners.co.jp/soraspa/" target="_blank" rel="noopener">ソラスパ 導入のご案内</a>
+          <a class="lp" href="https://essential-partners.co.jp/soraspa/referral/" target="_blank" rel="noopener">合うサロンの一覧</a>
+        </div>
+      </article>
+      <article>
+        <div>
+          <span class="tag">3点セット ／ お店のオーナー</span>
+          <h3>口コミや SNS に手が回らないお店のオーナー</h3>
+          <p class="what">AI でおすすめされるための口コミを書いてもらえる仕組み、SNS の投稿づくりと予約、Google への自動反映をセットで。ご紹介のお店は月14,000円（税抜）です。</p>
+        </div>
+        <p class="voice"><b>こんな声を聞いたら</b>「AI で探しても、うちが出てこない」「SNS を続けられない」</p>
+        <div class="lp-col"><a class="lp" href="https://claude.ai/artifact/RwT5TjJo6G8q5ZihauvZd3" target="_blank" rel="noopener">ご紹介くださる方向けの説明</a></div>
+      </article>
+      <article>
+        <div>
+          <span class="tag">法人 ／ 社長さま</span>
+          <h3>社員を雇っている都内の中小企業の社長</h3>
+          <p class="what">東京都の返済のいらない奨励金を使って、社員の健康づくりの制度を整えるお手伝いをしています。</p>
+        </div>
+        <p class="voice"><b>こんな声を聞いたら</b>「社員の福利厚生を増やしたい」「健康経営に興味がある」</p>
+        <div class="lp-col"><a class="lp" href="https://essential-partners.co.jp/kenko/" target="_blank" rel="noopener">社員の健康づくり支援</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+</section>
+<section class="s dark" id="fee" aria-label="紹介料">
+<div class="fee-band">
+  <section class="sec" aria-labelledby="fee-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Referral fee</div>
+        <h2 id="fee-title">ご紹介のお礼（紹介料）</h2>
+        <p>自分の仕事でなくても、紹介でチームに収入が生まれる。そんな会にしたくて、まず自分の事業で仕組みを用意しました。続くかぎり毎月入るものもあります。</p>
+      </div>
+      <div class="fees">
+        <div class="fee">
+          <span class="what">美yond の月額プラン</span>
+          <span class="big">毎月 2,000<small>円</small></span>
+          <p>ご紹介のお客さまが続けているあいだ、お一人につき毎月。5人続けば毎月1万円です。</p>
+        </div>
+        <div class="fee">
+          <span class="what">美yond のコース契約</span>
+          <span class="big">ご成約額の 15<small>%</small></span>
+          <p>全コースが対象です。例: 30万円のコースなら 45,000円。</p>
+        </div>
+        <div class="fee">
+          <span class="what">美yond の物販</span>
+          <span class="big">ご購入額の 10<small>%</small></span>
+          <p>玄米酵素・サプリメント・酵素ドリンクなど。通えない方にもオンラインでお届けできます。</p>
+        </div>
+        <div class="fee">
+          <span class="what">ソラスパの導入</span>
+          <span class="big">1件 50,000<small>円</small></span>
+          <p>ご紹介のサロンが導入を決めたとき。</p>
+        </div>
+        <div class="fee">
+          <span class="what">3点セット</span>
+          <span class="big">毎月 5,000<small>円</small></span>
+          <p>ご紹介のお店1店舗につき、お店が続けているあいだ毎月。</p>
+        </div>
+      </div>
+      <div class="fee-note">
+        <p>計算の例は目安で、収入をお約束するものではありません。</p>
+        <p>お支払いの時期・方法は、始める前に根本からご案内します。</p>
+        <p>お繋ぎ文には紹介料のことは書いていません。お相手に伝える必要はありません。</p>
+      </div>
+    </div>
+  </section>
+</div>
+</section>
+<section class="s" id="texts" aria-label="お繋ぎ文">
+<section class="sec" aria-labelledby="texts-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Copy &amp; paste</div>
+      <h2 id="texts-title">コピーして使えるお繋ぎ文</h2>
+      <p>ボタンを押すとコピーされます。<span class="red" style="color:#C0392B;font-weight:700">🔴</span> と【 】のところだけ書き換えて、LINE に貼り付けてください。</p>
+    </div>
+    <ol class="steps">
+      <li><span><b>まず個別に打診</b><br>お相手に ①〜③ のどれかを送り、了承をもらう</span></li>
+      <li><span><b>グループを作る</b><br>名前は「〇〇さん×根本さん【あなたのお名前より】」</span></li>
+      <li><span><b>グループでお繋ぎ</b><br>根本とお相手を、ひと言ずつ紹介</span></li>
+    </ol>
+
+    <div class="tabs" role="tablist" aria-label="お繋ぎ文の種類">
+      <button role="tab" id="tab-salon" aria-controls="box-salon" aria-selected="true">① サロンのご紹介（美yond）</button>
+      <button role="tab" id="tab-soraspa" aria-controls="box-soraspa" aria-selected="false" tabindex="-1">② ソラスパのご紹介</button>
+      <button role="tab" id="tab-group" aria-controls="box-group" aria-selected="false" tabindex="-1">③ 根本翔のご紹介</button>
+    </div>
+
+    <div class="copybox" id="box-salon" role="tabpanel" aria-labelledby="tab-salon">
+      <div class="bar"><span>送る相手: 肌や体の悩みがある方、美容が好きな方</span><button class="btn" type="button" data-copy="t-salon">コピーする</button></div>
+<pre id="t-salon">🔴さん、いつもお世話になっております！
+よろしければご紹介いかがでしょうか？
+
+二子玉川のサロン「美yond」の
+根本翔（かける）さんです！
+肌質改善・小顔・痩身のプロです！
+
+サロン経営6年目で、
+妹さんと2人で営む完全個室のサロンです。
+自分で体験して納得した施術だけを
+約20種類そろえています。
+
+毛穴・ニキビ・くすみなどの肌の悩みを、
+その場しのぎではなく
+荒れにくい肌の土台から整え、
+サロンでの施術と
+おうちでのケアの両方で
+支えてくれる、
+とても頼もしい方です✨
+
+大事にしているのは、
+5年後・10年後も、
+鏡を見るたびに好きでいられる自分を
+一緒につくることです。
+
+まずは「初回2施術1万円（税込）」で
+お試しも可能です☺️
+▼詳しくはこちら
+https://beyond-essential.jp/
+
+ご興味があれば、お繋ぎします！
+もしご不要であれば遠慮なくお申し付けください🙌</pre>
+    </div>
+
+    <div class="copybox" id="box-soraspa" role="tabpanel" aria-labelledby="tab-soraspa" hidden>
+      <div class="bar"><span>送る相手: サロン・美容院・理容室のオーナー</span><button class="btn" type="button" data-copy="t-soraspa">コピーする</button></div>
+<pre id="t-soraspa">🔴さん、いつもお世話になっております！
+よろしければご紹介いかがでしょうか？
+
+エッセンシャルパートナーズ合同会社の
+根本翔（かける）さんです！
+オゾンの泡で洗う美容機器「ソラスパ」で、
+サロンの売上アップを支えるプロです！
+
+ソラスパを入れたメンズ眉毛サロンでは、
+眉だけでなく顔もきれいになるサロンに変わり、
+売上が月70万円から
+240万円まで上がりました。
+
+美容室では、オゾンシャンプーや
+ヘッドスパを定番メニューにして、
+客単価が平均1,500円上がりました。
+
+新規集客・リピート・客単価アップ・差別化を、
+月1万円台から始められるのが強みです。
+ご自身も二子玉川でサロンを経営していて、
+メニュー作りや集客まで
+一緒に考えてくれる、
+とても頼もしい方です✨
+
+大事にしているのは、
+導入がゴールではなく、
+導入したサロンが
+売上を上げられることです。
+
+まずは「無料体験」で
+お試しも可能です☺️
+▼詳しくはこちら
+https://essential-partners.co.jp/soraspa/
+
+ご興味があれば、お繋ぎします！
+もしご不要であれば遠慮なくお申し付けください🙌</pre>
+    </div>
+
+    <div class="copybox" id="box-group" role="tabpanel" aria-labelledby="tab-group" hidden>
+      <div class="bar"><span>送る相手: お仕事を問わず、根本とつながってほしい方</span><button class="btn" type="button" data-copy="t-group">コピーする</button></div>
+<pre id="t-group">🔴さん、いつもお世話になっております！
+よろしければお繋ぎいかがでしょうか？
+
+エッセンシャルパートナーズ合同会社の
+根本翔（かける）さんです！
+
+二子玉川で肌質改善のサロン「美yond」を
+妹さんと営みながら、
+オゾンの泡の美容機器「ソラスパ」の
+サロンへの導入支援や、
+お店の口コミ・SNSの仕組みづくりも
+されています。
+
+ご自身も22歳まで肌荒れに悩み、
+エステで変われた経験から
+23歳で起業された方です。
+ご縁をとても大切にされている、
+とても信頼できる方です✨
+
+▼根本さんのことは、こちらの記事に詳しく載っています
+https://www.zeroworks.biz/zukan/essentialpartners-nemoto/
+
+ご興味があれば、お繋ぎします！
+もしご不要であれば遠慮なくお申し付けください🙌</pre>
+    </div>
+    <p class="hint">迷ったら、根本に「〇〇さんを紹介したい」と LINE をいただくだけでも大丈夫です。</p>
+  </div>
+</section>
+</section>
+<section class="s" id="links" aria-label="リンク">
+<section class="sec" aria-labelledby="links-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Links</div>
+      <h2 id="links-title">お店と会社のページ</h2>
+    </div>
+    <div class="links">
+      <a href="https://beyond-essential.jp/" target="_blank" rel="noopener"><b>美yond（二子玉川のサロン）</b><span>ホームページ</span></a>
+      <a href="https://lin.ee/34Uuw1L" target="_blank" rel="noopener"><b>美yond 公式LINE</b><span>ご予約・ご相談</span></a>
+      <a href="https://www.instagram.com/keana_hadakanri_beyond/" target="_blank" rel="noopener"><b>美yond の Instagram</b><span>施術の様子</span></a>
+      <a href="https://essential-partners.co.jp/soraspa/" target="_blank" rel="noopener"><b>ソラスパ 導入のご案内</b><span>サロンオーナー向け</span></a>
+      <a href="https://essential-partners.co.jp/" target="_blank" rel="noopener"><b>エッセンシャルパートナーズ合同会社</b><span>会社のホームページ</span></a>
+      <a href="https://www.zeroworks.biz/zukan/essentialpartners-nemoto/" target="_blank" rel="noopener"><b>Z図鑑のインタビュー</b><span>根本翔のこと</span></a>
+    </div>
+  </div>
+</section>
+<footer class="foot"><div class="wrap">エッセンシャルパートナーズ合同会社 ／ 根本 翔</div></footer>
+</section>
+</main>
+<div class="dock">
+  <button class="arrow" id="prev" type="button" aria-label="前へ">‹</button>
+  <a class="line-cta" href="https://line.me/ti/p/E30fE-GkL4" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.6 2 11.04c0 3.98 3.55 7.31 8.35 7.94.33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2.99.87.54 1.07-.45 5.76-3.39 7.86-5.8C21.3 14.4 22 12.8 22 11.04 22 6.6 17.52 3 12 3z"/></svg>
+    LINE で連絡
+  </a>
+  <button class="arrow" id="next" type="button" aria-label="次へ">›</button>
+</div>
+
+<script>
+
+// スワイプ（セクションごと）
+const deck=document.getElementById('deck'), S=[...deck.children], N=S.length;
+const T=[...document.querySelectorAll('.tabsnav a')], prev=document.getElementById('prev'), next=document.getElementById('next');
+let idx=0;
+function setIdx(i){
+  if(i===idx&&T[i].getAttribute('aria-selected')==='true')return;
+  idx=i;
+  T.forEach((t,k)=>t.setAttribute('aria-selected',k===i));
+  T[i].scrollIntoView({inline:'center',block:'nearest'});
+  document.getElementById('prog').style.width=((i+1)/N*100)+'%';
+  prev.disabled=i===0; next.disabled=i===N-1;
+  history.replaceState(null,'',i?'#'+S[i].id:location.pathname);
+}
+let lock=0,lockT;
+function go(i,smooth=true){ i=Math.max(0,Math.min(N-1,i)); lock=1; clearTimeout(lockT); lockT=setTimeout(()=>lock=0,700); S[i].scrollTop=0; setIdx(i); deck.scrollTo({left:i*deck.clientWidth,behavior:smooth?'smooth':'auto'}); }
+let raf; deck.addEventListener('scroll',()=>{ if(lock){clearTimeout(lockT);lockT=setTimeout(()=>lock=0,150);return;} cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>setIdx(Math.round(deck.scrollLeft/deck.clientWidth)));},{passive:true});
+addEventListener('resize',()=>{deck.scrollLeft=idx*deck.clientWidth;});
+prev.addEventListener('click',()=>go(idx-1)); next.addEventListener('click',()=>go(idx+1));
+addEventListener('keydown',e=>{ if(e.target.closest('[role="tablist"]:not(.tabsnav)'))return; if(e.key==='ArrowRight')go(idx+1); if(e.key==='ArrowLeft')go(idx-1); });
+// ページの中のリンク（#texts など）はそのセクションへ
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a)return;
+  const k=S.findIndex(x=>'#'+x.id===a.getAttribute('href')); if(k<0)return;
+  e.preventDefault(); go(k);
+});
+{const k=S.findIndex(x=>'#'+x.id===location.hash); requestAnimationFrame(()=>go(k<0?0:k,false));}
+// お繋ぎ文のタブ
+const tabs=[...document.querySelectorAll('.tabs [role="tab"]')];
+function select(t){
+  tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>select(t));
+  t.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return; e.stopPropagation();
+    const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];select(n);n.focus();
+  });
+});
+// コピー（LINE のアプリ内ブラウザなど clipboard が使えないときは、選んでコピーする）
+document.querySelectorAll('[data-copy]').forEach(btn=>{
+  btn.addEventListener('click',async()=>{
+    const text=document.getElementById(btn.dataset.copy).textContent;
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true;}catch(e){
+      const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+      try{ok=document.execCommand('copy');}catch(_){}
+      ta.remove();
+    }
+    btn.textContent=ok?'コピーしました':'長押しで選んでコピーしてください';
+    btn.classList.toggle('done',ok);
+    setTimeout(()=>{btn.textContent='コピーする';btn.classList.remove('done');},2500);
+  });
+});
+</script>
+</body>
+</html>
