@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美yond グループファスティング</title>
+<meta name="description" content="準備2日・断食3日・回復2日。初めての方も仲間と一緒に進める、美yondのオンラインのグループファスティングです。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="美yond グループファスティング">
+<meta property="og:description" content="準備2日・断食3日・回復2日。初めての方も仲間と一緒に進める、オンラインのグループファスティングです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essential-partners.co.jp/group-fasting/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1f1f);--ink:light-dark(#1d2b2a,#eaf4f2);--sub:light-dark(#51635f,#a9c0bc);
+--field:light-dark(#0a5f5c,#083f3e);--soft:light-dark(#e4f5f3,#123130);--line:light-dark(#c3e0dc,#2a4d4b);
+--teal:light-dark(#08706c,#6fd6cf);--amber:#f0a531;--no:light-dark(#b3372b,#ff9d8f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.35;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(33px,4.6vw,52px);line-height:1.25}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:12px}
+h3{font-size:19px;line-height:1.5}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,80px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.lead{color:var(--sub);max-width:44em;margin-bottom:28px}
+.soft{background:var(--soft)}
+.field{background:var(--field);color:#fff}
+.small{font-size:14px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 28px;border-radius:999px;background:var(--amber);color:#2b1b00;font-weight:700;text-decoration:none;line-height:1.4}
+.btn:hover{filter:brightness(1.07)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px max(5vw,16px);max-width:1240px}
+.logo{font:700 21px "Noto Serif JP",serif}
+header .btn{min-height:44px;padding:4px 20px;font-size:15px}
+
+.hero .wrap{display:grid;gap:clamp(28px,4vw,48px)}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end}
+.top p{margin-bottom:18px}
+.top b{font-size:1.15em}
+.table{display:grid;grid-template-columns:2fr 3fr 2fr;gap:10px}
+.set{border-radius:18px;background:rgba(255,255,255,.1);padding:18px 12px 14px;text-align:center}
+.set.main{background:#fff4de;color:#33230a}
+.set div{display:flex;justify-content:center;gap:clamp(6px,1.4vw,20px)}
+.set svg{width:100%;max-width:92px;height:auto}
+.set strong{display:block;margin-top:8px;font-size:18px}
+.set span{font-size:14px}
+
+.phase{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 48px;padding:34px 0;border-top:1px solid var(--line)}
+.phase .day{font-weight:700;color:var(--teal)}
+.phase h3{font:700 27px/1.4 "Noto Serif JP",serif;margin-bottom:8px}
+.phase dl{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:0 14px}
+.phase dt,.phase dd{padding:10px 0;border-bottom:1px solid var(--line)}
+.phase dt{font-weight:700;color:var(--teal)}
+.menu{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--soft)}
+.fast{background:light-dark(#fff4de,#33270f);border:0;border-radius:22px;padding:30px clamp(18px,3vw,36px)}
+.fast .menu{background:light-dark(#ffe2ab,#4a3712)}
+.fast .day,.fast dt{color:light-dark(#8a5200,#ffc56b)}
+.fast dt,.fast dd{border-color:light-dark(#efd6a6,#5a4520)}
+.fast+.phase{border:0}
+
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--bg);border-radius:16px;overflow:hidden}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center;font-size:15px;line-height:1.5;vertical-align:middle}
+thead th{background:var(--field);color:#fff}
+tbody th{text-align:left;width:31%;word-break:auto-phrase}
+th:first-child{width:31%}
+td b{display:block;font-size:20px;line-height:1.2}
+.o b{color:var(--teal)}.x b,.x{color:var(--no)}
+.x{font-weight:500}
+
+.meals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.meals li{background:var(--soft);border-radius:18px;padding:20px}
+.meals .hard{background:light-dark(#fff4de,#33270f)}
+.meals .day{font-weight:700;font-size:14px;color:var(--teal)}.meals .hard .day{color:light-dark(#8a5200,#ffc56b)}
+.meals h3{margin:2px 0 8px;word-break:auto-phrase}.meals p:last-child{font-size:15px}
+.menu.say{margin-top:18px;padding:16px 18px;border-left:0;border-radius:14px;border:1px solid var(--line)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:20px}
+.three h3{padding-bottom:12px;border-bottom:3px solid var(--amber);word-break:auto-phrase}
+.three dt{font-weight:700;color:var(--teal);font-size:14px;margin-top:14px}
+.more{display:block;margin-top:32px;padding:20px 24px;border:2px solid var(--teal);border-radius:16px;text-decoration:none}
+.more:hover{background:var(--soft)}.more b{display:block;color:var(--teal);font-size:18px;text-decoration:underline;text-underline-offset:4px}.more span{font-size:15px;color:var(--sub)}
+.span{display:flex;gap:8px;margin-top:32px}
+.span li{background:rgba(255,255,255,.14);border-radius:14px;padding:16px 12px}
+.span .main{background:var(--amber);color:#2b1b00}.span b,.span span{display:block}.span span{font-size:14px}
+.vs td{text-align:left;padding-inline:14px}.vs td:last-child{font-weight:700;color:var(--teal)}.vs tbody th,.vs th:first-child{width:26%}.span b{word-break:keep-all}
+.dots.no li::before{background:var(--no)}
+.mago{margin-top:20px;padding-top:34px;border-top:1px solid var(--line)}
+.mago h3{font:700 clamp(23px,2.6vw,27px)/1.4 "Noto Serif JP",serif;margin-bottom:8px;word-break:auto-phrase}
+.mago ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 16px}
+.mago li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px}
+.mago i{grid-row:span 2;display:grid;place-items:center;height:52px;border-radius:50%;background:var(--field);color:#fff;font:700 25px/1 "Noto Serif JP",serif}
+.mago li b{line-height:1.4;align-self:end}.mago li span{font-size:14px;line-height:1.45;color:var(--sub);align-self:start}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
+.dots li{padding:9px 0 9px 24px;position:relative;border-bottom:1px solid var(--line)}
+.dots li::before{content:"";position:absolute;left:4px;top:1.2em;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.stop{margin-top:36px;border-radius:20px;padding:26px clamp(18px,3vw,34px);background:light-dark(#fdeae7,#3c1c18)}
+.stop h3{color:var(--no);margin-bottom:6px}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;margin-bottom:10px;padding:0}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.seg input{position:absolute;opacity:0}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid rgba(255,255,255,.55);border-radius:14px;cursor:pointer;font-weight:700;position:relative}
+.seg input:checked+span{color:#2b1b00}
+.seg label:has(:checked){background:var(--amber);border-color:var(--amber)}
+.seg label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.now{margin-top:22px;font-size:15px}
+.now output{display:block;font:700 clamp(46px,7vw,68px)/1.15 "Noto Serif JP",serif;white-space:nowrap}
+.now output small{font-size:.42em}
+.bars li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;align-items:center;padding:6px 0}
+.bars i{display:flex;align-items:center;justify-content:flex-end;height:44px;border-radius:10px;padding-right:14px;background:rgba(255,255,255,.2);font-style:normal;font-weight:700;white-space:nowrap}
+.bars .on i{background:var(--amber);color:#2b1b00}
+.field .small{color:#d5ebe8;margin-top:16px}
+
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;min-height:44px}
+.faq p{padding:0 0 20px;max-width:46em}
+.when span{display:inline-block}.when td,.when td:last-child{font-weight:700;color:var(--ink)}.when .on th,.when .on td,.when .on td:last-child{background:var(--amber);color:#2b1b00}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{border-top:3px solid var(--amber);padding-top:14px}
+.end{text-align:center}
+.end p{margin-bottom:22px}
+footer{padding:28px max(5vw,16px) 40px;text-align:center;font-size:14px;color:var(--sub)}
+@media(max-width:760px){
+.mago ul{grid-template-columns:repeat(2,minmax(0,1fr))}.mago li{grid-template-columns:40px minmax(0,1fr);gap:0 9px;padding:10px 8px}.mago i{height:40px;font-size:20px}.mago li span{font-size:13px}
+.vs td{padding-inline:8px}.span li{padding:12px 8px}.span b{font-size:14px}.span span{font-size:13px}
+.top,.phase,.cols,.calc,.steps,.three,.meals{grid-template-columns:minmax(0,1fr)}
+.table{grid-template-columns:minmax(0,1fr)}
+.set{display:grid;grid-template-columns:138px minmax(0,1fr);column-gap:14px;text-align:left;align-items:center;padding:12px 14px}
+.set div{grid-row:span 2}.set strong{margin:0;align-self:end;font-size:17px}.set span{align-self:start}
+.set svg{max-width:42px}
+.fast{margin-inline:-6px}
+th,td{padding:10px 4px;font-size:13px}td b{font-size:18px}tbody th{padding-left:10px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo">美yond</span><a class="btn" href="#join">参加する</a></div></header>
+
+<main id="basic">
+<section class="band field hero"><div class="wrap">
+  <div class="top">
+    <h1>初めての断食を、<br>仲間と7日間で。</h1>
+    <div>
+      <p>食べない日は3日間だけ。前後の食事まで、LINEで一緒に進めるオンラインのグループファスティングです。<br><b>1月19日(火)〜25日(月)<br>2月16日(火)〜22日(月)</b><br><b>参加費 19,800円</b>（お友達を誘うと最安 15,000円）</p>
+      <a class="btn" href="#join">LINEで参加を相談する</a>
+    </div>
+  </div>
+  <div class="table" id="table"></div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>ファスティングは、胃腸を休ませる7日間です</h2>
+    <p>何も口にしない我慢大会ではありません。断食の3日間は、酵素ドリンクと水で水分と糖分を補いながら過ごします。食事を少しずつ軽くして、休ませて、やさしいものから戻す。ここまでで1回です。</p>
+  </div>
+  <div>
+    <h3>参加費に含まれるもの</h3>
+    <ul class="dots">
+      <li>酵素ドリンク「断食人間」1本（720ml）</li>
+      <li>7日間のLINEサポート</li>
+      <li>準備食と回復食のご案内</li>
+    </ul>
+    <h3 style="margin-top:22px">ご自身で用意するもの</h3>
+    <ul class="dots">
+      <li>大根、梅干し、塩、無添加の味噌</li>
+      <li>豆腐や納豆など、体にやさしい食材</li>
+      <li>ドリンクを持ち歩く水筒（保冷・保温できるもの）</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>7日間の過ごし方</h2>
+  <p class="lead">時刻は目安です。食事は8時間の中で済ませ、残りの16時間はお腹を休ませます。</p>
+
+  <article class="phase">
+    <div><p class="day">1〜2日目</p><h3>準備期間</h3><p>体を断食に慣らす2日間です。食べるのは朝と昼だけ、腹八分目でやめます。</p></div>
+    <div>
+      <dl>
+        <dt>7:00ごろ</dt><dd>朝食。味噌汁や豆腐など、軽めに。</dd>
+        <dt>15:00まで</dt><dd>昼食を済ませます。この日の食事はここまでです。</dd>
+        <dt>15:00以降</dt><dd>夕食は抜きます。水やノンカフェインのお茶を飲んで、早めに休みます。</dd>
+      </dl>
+      <p class="menu"><b>食事の例</b><br>豆腐と納豆／温かいうどんと納豆／ごはんと具だくさんの味噌汁</p>
+    </div>
+  </article>
+
+  <article class="phase fast">
+    <div><p class="day">3〜5日目</p><h3>断食期間</h3><p>固形の食事はお休みです。薄めた酵素ドリンクを、1日かけて少しずつ飲みます。</p></div>
+    <div>
+      <dl>
+        <dt>朝</dt><dd>1日分のドリンクを作り、水筒に入れます。</dd>
+        <dt>日中</dt><dd>一気に飲まず、少しずつ。仕事や家事は、無理のない範囲でいつも通りに。</dd>
+        <dt>こまめに</dt><dd>ドリンクとは別に、水を1日1.5〜2リットル。塩や梅干しも少し取ります。</dd>
+        <dt>夜</dt><dd>お風呂は短めに。その日の体調をLINEで伝えて、早めに寝ます。</dd>
+      </dl>
+      <p class="menu"><b>1日分の作り方</b><br>断食人間 200ml ＋ 水 700ml<br>お湯や炭酸水で割っても、レモンを搾っても大丈夫です。薄めたあとも発酵が進むので、保冷・保温できる水筒に入れて持ち歩き、その日のうちに飲み切ります。</p>
+    </div>
+  </article>
+
+  <article class="phase">
+    <div><p class="day">6〜7日目</p><h3>回復期間</h3><p>休ませた胃腸を、やさしい食事で起こします。ここで急に戻さないことが一番大切です。</p></div>
+    <div>
+      <dl>
+        <dt>最初の1食</dt><dd>やわらかく煮た大根を、ゆっくり食べます。その後3時間ほどはお手洗いがかなり近くなるので、<b>外出の予定がない時間</b>にしてください。</dd>
+        <dt>15:00まで</dt><dd>朝と昼の2食を、腹八分目で。</dd>
+        <dt>15:00以降</dt><dd>準備期間と同じく、夕食は抜きます。</dd>
+      </dl>
+      <p class="menu"><b>食事の例</b><br>煮大根と白湯／具の少ない味噌汁／おかゆと梅干し／湯豆腐<br><b>8日目からも数日は</b>、揚げ物と食べすぎを避けて、少しずつ普段の食事に戻します。</p>
+    </div>
+  </article>
+
+  <div class="mago">
+    <h3>食事は「まごはやさしいわ」を意識します</h3>
+    <p>準備の2日間と、8日目からの食事選びの合言葉です。1食で全部そろえなくても、1日の中で少しずつ取り入れれば大丈夫です。</p>
+    <ul id="mago"></ul>
+    <p class="small">回復の2日間は、豆腐、味噌、やわらかく煮た野菜や芋を中心に。ごま、魚、きのこ、海藻は、消化に負担がかかりやすいので8日目から少しずつ戻します。</p>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="wrap">
+  <h2>期間中に、できること・できないこと</h2>
+  <p class="lead">断食の3日間は固形物を食べません。お酒、肉、揚げ物、乳製品は、7日間ともお休みです。</p>
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">準備<br>1〜2日目</th><th scope="col">断食<br>3〜5日目</th><th scope="col">回復<br>6〜7日目</th></tr></thead>
+    <tbody id="rules"></tbody>
+  </table>
+  <p class="small" style="margin-top:14px">断食期間は車の長い運転や高い所での作業を避け、ふらつきを感じたら運転しないでください。</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>会食や友達との食事は、どこまでできますか？</h2>
+  <p class="lead">夜の会食は、7日間ともお休みです。昼なら参加できる日もあります。予定を動かせないときは、先に日程をご相談ください。</p>
+  <ul class="meals">
+    <li><p class="day">1〜2日目　準備</p><h3>昼の食事なら行けます</h3><p>15時までに終わる席で、和定食や温かいうどんなどを腹八分目に。肉、揚げ物、乳製品、デザート、お酒はなしです。</p></li>
+    <li class="hard"><p class="day">3〜5日目　断食</p><h3>食事の席は入れません</h3><p>一口だけ、もお休みです。どうしても外せない席は、水か炭酸水だけで同席します。目の前に食事があるとつらいので、おすすめはしません。</p></li>
+    <li><p class="day">6〜7日目　回復</p><h3>6日目は家で、7日目は昼だけ</h3><p>6日目はお手洗いが近くなるので、外食は避けます。7日目は、おかゆや豆腐、煮物などを選べるお店の昼食なら行けます。</p></li>
+    <li><p class="day">8日目から</p><h3>軽い食事から再開できます</h3><p>数日は和食を中心に、量を控えめに。お酒が入る会食は、7日間が終わって1週間たってからにしてください。</p></li>
+  </ul>
+  <p class="menu say"><b>誘われたときは、こう伝えると角が立ちません</b><br>「今週はファスティングに取り組んでいるので、来週以降にご一緒させてください」</p>
+
+  <h2 style="margin-top:64px">お酒、カフェイン、たばこの決まり</h2>
+  <div class="three">
+    <div><h3>お酒は、7日間飲みません</h3>
+      <dl><dt>始まる前</dt><dd>前日から控えます。</dd><dt>期間中</dt><dd>一杯だけ、もなしです。空腹で飲むと胃が荒れやすく、酔いも早く回ります。</dd><dt>終わった後</dt><dd>1週間は控え、少ない量から戻します。</dd></dl></div>
+    <div><h3>カフェインは、断食の前から減らします</h3>
+      <dl><dt>始まる前</dt><dd>1週間前から少しずつ。急にやめると、頭が痛くなる方がいます。</dd><dt>期間中</dt><dd>準備の2日間でやめ、3日目からはお休み。コーヒー、紅茶、緑茶、エナジードリンクが対象です。</dd><dt>終わった後</dt><dd>8日目までは休み、薄めの1杯から戻します。</dd></dl></div>
+    <div><h3>たばこは、できるだけ吸いません</h3>
+      <dl><dt>始まる前</dt><dd>本数を少しずつ減らします。</dd><dt>期間中</dt><dd>禁止ではありませんが、断食の3日間はお休みをおすすめします。空腹で吸うと、気分が悪くなる方がいます。加熱式や電子たばこも同じです。</dd><dt>つらいとき</dt><dd>無理に我慢せず最小限に。クラッとしたらすぐやめて、休んでください。</dd></dl></div>
+  </div>
+  <p class="small" style="margin-top:20px">飲んでもよいのは、水、白湯、炭酸水（無糖）、麦茶、ルイボスティーなどです。うっかり飲んだり食べたりしたときも、隠さずLINEで教えてください。続け方を一緒に決めます。</p>
+  <a class="more" id="more" href="#strict"><b>もっと徹底して取り組みたい方へ</b><span>食材、生活、前後の日数まで厳しくする条件を見る</span></a>
+</div></section>
+
+<section class="band" id="health"><div class="wrap">
+  <h2>始める前に、体のことを確かめてください</h2>
+  <p class="lead">ファスティングは、誰にでも向くものではありません。</p>
+  <div class="cols">
+    <div><h3>参加をお断りしている方</h3>
+      <ul class="dots"><li>妊娠中、授乳中の方</li><li>18歳未満の方</li><li>糖尿病の治療をしている方</li><li>摂食障害になったことがある方</li><li>やせ気味の方（BMI 18.5未満）</li></ul></div>
+    <div><h3>先に医師へ相談が必要な方</h3>
+      <ul class="dots"><li>心臓、腎臓、肝臓などに持病がある方</li><li>毎日飲んでいる薬がある方</li><li>低血圧や貧血がある方</li><li>ご高齢の方、体調に不安がある方</li></ul>
+      <p class="small" style="margin-top:12px">お薬は、ご自身の判断で止めないでください。生理中や体調が悪い日と重なるときは、日程をずらせるかご相談ください。</p></div>
+  </div>
+  <div class="stop">
+    <h3>こんなときは、すぐに中止します</h3>
+    <p>めまい、冷や汗、手の震え、動悸、強い頭痛、吐き気、強いだるさ。我慢せず断食をやめて、ジュースなどで糖分を取り、休んでください。よくならないときは医療機関へ。意識がぼんやりする、呼びかけへの反応がおかしいときは、周りの方が119番に連絡してください。</p>
+  </div>
+</div></section>
+
+<section class="band field" id="price"><div class="wrap">
+  <h2>お友達と参加すると、2人とも2,000円引き</h2>
+  <p style="margin-bottom:28px">誘われた方は、いつでも17,800円。誘った方は人数が増えるほど下がり、3人誘うと最安の15,000円になります。</p>
+  <div class="calc">
+    <div>
+      <fieldset><legend>誘うお友達の人数</legend><div class="seg" id="seg"></div></fieldset>
+      <p class="now" aria-live="polite">あなたの参加費<output id="fee"></output><span id="off"></span></p>
+    </div>
+    <ul class="bars" id="bars"></ul>
+  </div>
+  <p class="small">価格は税込です。誘った方の割引は、1人目が2,000円、2人目と3人目が1,400円ずつです。4人以上誘っても15,000円です。</p>
+</div></section>
+
+<section class="band faq"><div class="wrap">
+  <h2>初めての方からの質問</h2>
+  <details open><summary>お腹が空いて、つらくなりませんか？</summary><p>感じ方には個人差があります。代表のかけるの場合、一番お腹が空いたのは断食中ではなく、その前の準備食の期間でした。つらいときは水を飲み、塩をひと舐めして、LINEで声をかけてください。</p></details>
+  <details><summary>仕事をしながらでもできますか？</summary><p>デスクワークや普段の家事なら、続けながら参加できます。体を使うお仕事の方や、長く運転する方は、断食の3日間がお休みに重なる日程を選んでください。</p></details>
+  <details><summary>途中で食べてしまったら？</summary><p>そこで終わりではありません。何をどのくらい食べたかをLINEで教えてください。その後の進め方をご案内します。</p></details>
+  <details><summary>体重はどのくらい減りますか？</summary><p>個人差が大きく、結果のお約束はしていません。体重の数字よりも、終わったあとに食べるものを自分で選べるようになることを大切にしています。</p></details>
+</div></section>
+
+<section class="band soft" id="join"><div class="wrap">
+  <h2>参加までの流れ</h2>
+  <p class="lead">2027年1月19日(火)〜25日(月)と、2月16日(火)〜22日(月)の2回開催します。ご都合のよい回を選んでください。</p>
+  <table class="vs when">
+    <thead><tr><th scope="col"></th><th scope="col">1月の回</th><th scope="col">2月の回</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">申込の締切</th><td>1月12日(火)</td><td>2月9日(火)</td></tr>
+      <tr><th scope="row">カフェインを減らす</th><td><span>1月12日(火)</span><span>ごろから</span></td><td><span>2月9日(火)</span><span>ごろから</span></td></tr>
+      <tr><th scope="row">準備</th><td><span>19日(火)・</span><span>20日(水)</span></td><td><span>16日(火)・</span><span>17日(水)</span></td></tr>
+      <tr class="on"><th scope="row">断食</th><td><span>21日(木)〜</span><span>23日(土)</span></td><td><span>18日(木)〜</span><span>20日(土)</span></td></tr>
+      <tr><th scope="row">回復</th><td><span>24日(日)・</span><span>25日(月)</span></td><td><span>21日(日)・</span><span>22日(月)</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin:12px 0 44px">回復の1日目は日曜です。お手洗いが近くなるので、朝は家で過ごしてください。</p>
+  <ol class="steps">
+    <li><h3>LINEで「参加したい」と送る</h3><p>1月と2月のどちらの回がよいかを書いてください。お友達と参加する方は、お友達のお名前も教えてください。</p></li>
+    <li><h3>体調と日程を確かめる</h3><p>持病やお薬、お仕事のことをうかがい、参加できるかを一緒に確認します。</p></li>
+    <li><h3>ドリンクを受け取って始める</h3><p>食材をそろえて、1日目の準備食から一緒にスタートします。</p></li>
+  </ol>
+  <div class="end" style="margin-top:40px"><a class="btn" href="https://line.me/R/ti/p/@303azarf">LINEで参加を相談する</a><p class="small" style="margin:12px 0 0">LINE ID：@303azarf（美yond 腸活ファスティング）</p></div>
+</div></section>
+</main>
+
+<main id="strict-view" hidden>
+<section class="band field"><div class="wrap">
+  <p><a href="#more">基本の7日間に戻る</a></p>
+  <h1 style="margin:18px 0">もっと徹底して<br>取り組みたい方へ</h1>
+  <p style="max-width:42em">直近で劇的な変化を求めている方や、より高みを目指す方は、この条件で取り組むとより効果的です。断食の3日間はそのままに、食べるものと生活、前後の日数を厳しくします。</p>
+  <ol class="span">
+    <li style="flex:5"><b>準備 5日間</b><span>3日早く始める</span></li>
+    <li class="main" style="flex:3"><b>断食 3日間</b><span>同じ</span></li>
+    <li style="flex:5"><b>回復 5日間</b><span>3日長く続ける</span></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>基本と徹底版の違い</h2>
+  <p class="lead">全部で13日間です。グループの開始日の3日前から始め、終わったあとも3日続けます。1月の回は1月16日(土)〜28日(木)、2月の回は2月13日(土)〜25日(木)です。カフェインとお酒は、1月の回なら1月9日(土)、2月の回なら2月6日(土)からやめます。申込の締切は、1月の回が1月8日(金)、2月の回が2月5日(金)です。</p>
+  <table class="vs">
+    <thead><tr><th scope="col"></th><th scope="col">基本</th><th scope="col">徹底版</th></tr></thead>
+    <tbody id="vs"></tbody>
+  </table>
+</div></section>
+
+<section class="band soft"><div class="wrap cols">
+  <div><h2>準備と回復で食べるもの</h2>
+    <p style="margin-bottom:10px">合言葉は「まごはやさしいわ」から、魚の「さ」を抜いた形です。</p>
+    <ul class="dots">
+      <li>玄米、白米、おかゆ、芋</li><li>豆腐、納豆、味噌などの大豆のもの</li><li>野菜、きのこ、海藻（回復では、きのこと海藻は8日目から）</li><li>梅干し、塩、昆布やしいたけのだし</li><li>ごまを少し（回復では8日目から）</li>
+    </ul></div>
+  <div><h2>口にしないもの</h2>
+    <ul class="dots no">
+      <li>肉、魚、卵、乳製品</li><li>パン、麺、お菓子などの小麦</li><li>砂糖、甘い飲み物、人工甘味料</li><li>揚げ物、炒め物などの油を使う料理</li><li>加工食品、レトルト、インスタント</li><li>お酒、カフェイン</li>
+    </ul></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>毎日の過ごし方もそろえます</h2>
+  <div class="three">
+    <div><h3>眠る</h3><p>23時までに布団に入り、7時間以上眠ります。寝る1時間前からスマホを見ません。</p></div>
+    <div><h3>歩く</h3><p>1日20〜30分、ゆっくり歩きます。断食の3日間は、体調が悪い日は休みます。</p></div>
+    <div><h3>記録する</h3><p>毎朝、体重、眠り、お通じ、体調を書き、LINEで送ります。小さな変化に気づきやすくなります。</p></div>
+  </div>
+  <div class="stop">
+    <h3>厳しくしてはいけないこと</h3>
+    <p>断食を4日以上に延ばさないでください。酵素ドリンク、水、塩を減らすのも、サウナや激しい運動を足すのも危険です。めまい、冷や汗、手の震え、動悸、強い頭痛、吐き気が出たら、すぐに中止して糖分を取り、よくならなければ医療機関へ。</p>
+    <p style="margin-top:12px">初めての方、体力に自信のない方は、まず基本の7日間をおすすめします。途中で基本に戻しても大丈夫です。<a href="#health">参加できない方と、医師への相談が必要な方</a>は、基本と同じです。</p>
+  </div>
+  <div class="end" style="margin-top:40px"><p>LINEで「徹底版でやりたい」と送ってください。体調をうかがってから、始める日をご案内します。</p><a class="btn" href="https://line.me/R/ti/p/@303azarf">LINEで相談する</a><p class="small" style="margin:14px 0 0">感じ方や結果には個人差があり、変化をお約束するものではありません。</p></div>
+</div></section>
+</main>
+<footer>美yond（二子玉川）<br>ファスティングは、病気の治療や予防を目的とするものではありません。酵素ドリンクは食品です。感じ方や結果には個人差があります。</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const bowl=(food)=>`<svg viewBox="0 0 90 100" aria-hidden="true"><ellipse cx="45" cy="92" rx="34" ry="5" fill="#000" opacity=".18"/>${food}<path d="M7 50h76c0 24-14 38-28 40H35C21 88 7 74 7 50z" fill="#f7f3ea"/><path d="M60 50h23c0 24-14 38-28 40H45c10-5 15-20 15-40z" fill="#d9d2c2"/><rect x="4" y="46" width="82" height="7" rx="3.5" fill="#fff"/></svg>`;
+const tofu=bowl('<rect x="20" y="24" width="30" height="26" rx="3" fill="#fffdf6"/><path d="M50 24l9 5v21h-9z" fill="#e4dcc8"/><g fill="#c98a3a"><circle cx="58" cy="42" r="6"/><circle cx="68" cy="44" r="6"/><circle cx="63" cy="35" r="6"/></g><path d="M27 24c4-8 12-8 15 0z" fill="#6fa44a"/>');
+const daikon=bowl('<g stroke="#e3dcc9" stroke-width="2"><ellipse cx="32" cy="42" rx="19" ry="11" fill="#fffef8"/><ellipse cx="59" cy="42" rx="18" ry="11" fill="#f8f3e4"/><ellipse cx="45" cy="33" rx="18" ry="10" fill="#fffef8"/></g><circle cx="45" cy="28" r="6" fill="#c8402f"/>');
+const glass=`<svg viewBox="0 0 90 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b84a"/><stop offset="1" stop-color="#c5641a"/></linearGradient></defs><ellipse cx="45" cy="93" rx="28" ry="5" fill="#8a5200" opacity=".22"/><path d="M18 8h54l-7 84H25z" fill="#fff" opacity=".75"/><path d="M20 30h50l-5 58H25z" fill="url(#g)"/><path d="M56 30h14l-5 58h-13z" fill="#9c4a10" opacity=".3"/><ellipse cx="45" cy="30" rx="25" ry="4" fill="#ffd384"/><path d="M27 38l3 38" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/><path d="M18 8h54l-7 84H25z" fill="none" stroke="#c9a56a" stroke-width="2"/></svg>`;
+$('table').innerHTML=[['1〜2日目　準備','朝と昼だけ、軽い食事',tofu,2],['3〜5日目　断食','酵素ドリンクと水で過ごす',glass,3],['6〜7日目　回復','煮大根から少しずつ',daikon,2]]
+ .map(([t,s,g,n])=>`<div class="set${n==3?' main':''}"><div>${g.repeat(n)}</div><strong>${t}</strong><span>${s}</span></div>`).join('');
+
+const mark={o:['○','できる'],s:['△','控えめ'],x:['×','できない']};
+$('rules').innerHTML=[
+ ['固形の食事','o朝と昼だけ','x食べない','o朝と昼だけ'],
+ ['お酒','xなし','xなし','xなし'],
+ ['肉、揚げ物、乳製品','x食べない','x食べない','x食べない'],
+ ['お菓子、飴、ガム、甘い飲み物','xなし','xなし','xなし'],
+ ['コーヒー、緑茶','s減らす','xお休み','xまだお休み'],
+ ['水、白湯、麦茶、ルイボスティー','oたっぷり','oたっぷり','oたっぷり'],
+ ['激しい運動','s軽めに','xしない','s軽めに'],
+ ['散歩、ストレッチ','oできる','o体調を見て','oできる'],
+ ['仕事、家事','oいつも通り','o無理なく','oいつも通り'],
+ ['お風呂','oできる','s短めに','oできる'],
+ ['サウナ、長風呂','s控えめに','xしない','s控えめに'],
+].map(([h,...c])=>`<tr><th scope="row">${h}</th>${c.map(v=>`<td class="${v[0]}"><b aria-label="${mark[v[0]][1]}">${mark[v[0]][0]}</b>${v.slice(1)}</td>`).join('')}</tr>`).join('');
+
+$('mago').innerHTML=[['ま','豆','豆腐、納豆、味噌'],['ご','ごま','すりごまを少し'],['は','発酵食品','ぬか漬け、味噌、納豆'],['や','野菜','大根、にんじん、葉物'],['さ','魚','焼き魚、煮魚'],['し','しいたけ','きのこ全般'],['い','いも','里芋、さつまいも'],['わ','わかめ','海藻全般']]
+ .map(([k,n,e])=>`<li><i>${k}</i><b>${n}</b><span>${e}</span></li>`).join('');
+
+$('vs').innerHTML=[
+ ['準備','2日間','5日間。最後の2日は夕食を抜く'],
+ ['断食','3日間','3日間（延ばさない）'],
+ ['回復','2日間','5日間。最初の2日は夕食を抜き、残りの3日は夕食も軽く食べる'],
+ ['食べるもの','肉、揚げ物、乳製品はなし','魚、卵、小麦、砂糖、油、加工食品もなし'],
+ ['カフェイン','始める1週間前から減らす','始める1週間前にやめ、13日間なし'],
+ ['お酒','7日間と、その後1週間なし','始める1週間前から、終わって2週間後までなし'],
+ ['たばこ','できるだけ控える','13日間吸わない'],
+ ['会食','昼なら行ける日もある','13日間入れない'],
+].map(([h,a,b])=>`<tr><th scope="row">${h}</th><td>${a}</td><td>${b}</td></tr>`).join('');
+
+const view=()=>{const h=location.hash.slice(1),x=h==='strict';
+ $('strict-view').hidden=!x;$('basic').hidden=x;
+ if(x)scrollTo(0,0);else if(h)$(h)?.scrollIntoView();};
+addEventListener('hashchange',view);view();
+
+const FEES=[19800,17800,16400,15000],FULL=FEES[0],FRIEND=17800,yen=n=>n.toLocaleString('ja-JP');
+const fee=n=>FEES[n];
+const names=['0人','1人','2人','3人〜'];
+$('seg').innerHTML=names.map((t,n)=>`<label><input type="radio" name="n" id="n${n}" value="${n}"${n?'':' checked'}><span>${t}</span></label>`).join('');
+$('bars').innerHTML=names.map((t,n)=>`<li><span>${n?t.replace('〜','以上')+'誘う':'1人で参加'}</span><i style="width:${fee(n)/FULL*100}%">${yen(fee(n))}円</i></li>`).join('');
+const show=()=>{const n=+document.querySelector('[name=n]:checked').value,p=fee(n);
+ $('fee').innerHTML=`${yen(p)}<small>円</small>`;
+ $('off').textContent=n?`通常より ${yen(FULL-p)}円引き。お友達は1人 ${yen(FRIEND)}円です`:'お友達を1人誘うと、2人とも 17,800円になります';
+ [...$('bars').children].forEach((e,i)=>e.classList.toggle('on',i===n));};
+$('seg').addEventListener('change',show);show();
+}
+</script>
+</body>
+</html>
