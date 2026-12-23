@@ -39,6 +39,7 @@ a{color:inherit}
 header{flex:none;background:var(--bg)}
 header .bar{display:flex;align-items:center;justify-content:space-between;padding:8px max(6vw,20px) 0}
 .logo{font:500 21px/1.6 var(--min);letter-spacing:.08em}
+header .right{display:flex;align-items:center;gap:16px}#to-guide{font-size:14px;line-height:2.4;color:var(--teal);text-underline-offset:4px}
 #count{font:500 18px/1 var(--num);color:var(--sub);font-variant-numeric:lining-nums tabular-nums}
 #tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 max(calc(6vw - 10px),10px)}
 #tabs::-webkit-scrollbar,.deck::-webkit-scrollbar{display:none}
@@ -51,7 +52,7 @@ header .bar{display:flex;align-items:center;justify-content:space-between;paddin
 .deck[hidden]{display:none}
 .deck>.band{position:relative;flex:0 0 100%;height:100%;overflow:hidden auto;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding-block:clamp(24px,4vw,52px)}
 .deck>.band>.wrap{width:100%;margin:auto}
-#strict-view{flex:1;min-height:0;overflow:hidden auto}
+#strict-view,#guide-view{flex:1;min-height:0;overflow:hidden auto}
 .foot{flex:none;position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:8px max(5vw,14px) calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .foot[hidden]{display:none}
 .foot button{min-height:48px;padding:0 8px;border:0;background:none;color:var(--teal);font:700 15px/1.3 "Zen Kaku Gothic New",sans-serif;cursor:pointer}
@@ -77,6 +78,35 @@ header .bar{display:flex;align-items:center;justify-content:space-between;paddin
 .hero dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;margin-top:8px}
 .hero dt{font-size:14px;color:var(--sub);line-height:1.9}.hero dd{font-weight:700;line-height:1.7}.hero dd small{font-weight:400;font-size:14px;display:inline-block}
 .hero .small{margin-top:6px;font-size:12px}
+
+/* くわしく見るリンク */
+.go{display:inline-block;margin:10px 22px 0 0;padding:6px 0;color:var(--teal);font-weight:700;font-size:15px;text-underline-offset:5px;text-decoration-thickness:1px}
+.go+.small{margin-top:6px}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 64px}
+.who>div{border-top:1px solid var(--line);padding-top:12px}
+.who h3{font:500 20px/1.5 var(--min)}.who h3 small{font:400 14px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:.7em}
+.who .total p{font-size:14px;color:var(--sub)}.who .total p>span{display:block;margin-top:4px;color:var(--ink);font-size:15px}
+.quotes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
+.quotes li:last-child{border-bottom:1px solid var(--line)}
+.quotes p{font:500 19px/1.6 var(--min);color:var(--teal);word-break:auto-phrase}.quotes span{font-size:14px;color:var(--sub)}
+.days{margin-bottom:12px}
+.days li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:11px 12px;border-top:1px solid var(--line)}
+.days li>b{color:var(--teal);font-size:15px;line-height:1.9}.days h3{font:500 19px/1.5 var(--min)}.days p{font-size:15px;line-height:1.7;color:var(--sub)}
+.days .on{background:var(--blush);border-color:#ecd3c8}.days .on>b{color:var(--rose)}
+.note{padding:14px 18px;background:#fff}.note h3{font-size:15px;color:var(--no)}.note p{font-size:14px;line-height:1.75}
+
+/* くわしいご案内 */
+#guide-view>.wrap{padding:32px max(6vw,20px) 60px;max-width:900px}
+#guide-view h1{font-size:28px;margin-bottom:4px}
+.g{border-top:1px solid var(--line)}.g:last-of-type{border-bottom:1px solid var(--line)}
+.g>summary{position:relative;display:block;padding:15px 40px 15px 0;cursor:pointer;list-style:none}
+.g>summary::-webkit-details-marker{display:none}
+.g>summary b{display:block;font:500 18px/1.6 var(--min)}.g>summary span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.g>summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;border:solid var(--teal);border-width:0 1.5px 1.5px 0;rotate:45deg;translate:0 -75%}
+.g[open]>summary::after{rotate:225deg;translate:0 -25%}.g[open]>summary b{color:var(--teal)}
+.part{padding:14px 0 34px}.part+.part{border-top:1px solid var(--line);padding-top:30px}
+.part h2{font-size:23px}.part .total b{font-size:44px;white-space:nowrap}.part.fast{margin-inline:calc(-1*max(6vw,20px));padding-inline:max(6vw,20px)}
+.part .rest i:not(.off){background:var(--mist)}
 
 /* 写真と文 */
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,80px);align-items:center}
@@ -153,7 +183,7 @@ td b{display:block;font-size:19px;line-height:1.2}
 .stop{margin-top:30px;padding:22px clamp(18px,3vw,32px);background:var(--blush)}
 .stop h3{font:500 20px/1.55 var(--min);color:var(--no);margin-bottom:4px}
 
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 56px;align-items:center}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:center}
 fieldset{border:0;margin:0;padding:0}
 legend{font-weight:700;margin-bottom:8px;padding:0}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -190,18 +220,25 @@ footer{padding:28px 0 8px;text-align:center;font-size:14px;color:var(--sub)}
 }
 @media(max-width:760px){
 .split,.rec,.phase,.cols,.calc,.steps,.three,.meals,.aim{grid-template-columns:minmax(0,1fr)}
-.split{gap:22px}.deck>.pic{padding-top:0}.pic .split>img{width:calc(100% + 2*max(6vw,20px));margin-inline:calc(-1*max(6vw,20px));max-width:none;aspect-ratio:5/4}
+.split{gap:18px}.deck>.pic{padding-top:0}.pic .split>img{width:calc(100% + 2*max(6vw,20px));margin-inline:calc(-1*max(6vw,20px));max-width:none;aspect-ratio:auto;height:clamp(140px,calc(100svh - 590px),320px)}
 .deck>.pic>.wrap{margin-block:0 auto}
 .mago ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.mago li{padding:9px 0}.mago i{font-size:32px}.mago li span{font-size:13px}
 .aim{gap:14px}.rest li{grid-template-columns:minmax(0,1fr);gap:3px}.rest li>span small{display:inline;margin-left:.6em}
 .vs td{padding-inline:8px}.span li{padding:12px 8px}.span b{font-size:14px}.span span{font-size:13px}
 th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
 .rec{gap:8px}
+#tabs{justify-content:space-between;gap:0;padding:0 14px}#tabs button{font-size:13px;padding:0 5px}
+.deck>.band{padding-block:20px}.deck>.hero{padding:0}.deck>.pic{padding-block:0 14px}#effect .split>img{height:clamp(110px,calc(100svh - 625px),300px)}#flow .split>img{height:clamp(90px,calc(100svh - 660px),300px)}.split{gap:14px}.days li{grid-template-columns:4.6em minmax(0,1fr);padding:8px 10px}.days p{font-size:14px}.deck .go{margin-top:6px}.deck .small{font-size:13px;line-height:1.65}.deck .note{padding:11px 14px}.deck .note p{font-size:13px}.deck h2{font-size:24px;margin-bottom:10px}
+.talk{gap:8px}.talk li{padding:7px 18px;font-size:16px}
+.deck .gain li{padding:10px 0}.deck .gain li b{font-size:18px}.deck .gain li span{font-size:14px;line-height:1.65;margin-top:0}
+.deck .say{margin-bottom:18px}
+.who{grid-template-columns:minmax(0,1fr);gap:16px}.who .total b{font-size:44px}
+.deck .bars{display:none}.quotes p{font-size:18px}
 }
 </style>
 </head>
 <body>
-<header><div class="bar"><span class="logo">美yond</span><span id="count"></span></div><nav id="tabs" aria-label="ページの目次"></nav><div class="prog"><i id="prog"></i></div></header>
+<header><div class="bar"><span class="logo">美yond</span><span class="right"><a id="to-guide" href="#guide-view">くわしいご案内</a><span id="count"></span></span></div><nav id="tabs" aria-label="ページの目次"></nav><div class="prog"><i id="prog"></i></div></header>
 
 <main id="basic" class="deck">
 <section class="band hero" id="top" data-t="はじめに">
@@ -215,21 +252,108 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
 </section>
 
 <section class="band pic" id="worry" data-t="お悩み"><div class="wrap split">
-  <img src="img/talk.jpg" alt="こちらを見て話しかける女性">
+  <img src="img/talk.jpg" alt="こちらを見て話しかける女性" style="object-position:50% 18%">
   <div>
-    <h2>最近、こんなことありませんか？</h2>
+    <h2>こんなこと、ありませんか？</h2>
     <ul class="talk">
       <li>去年の服が、少しきつい</li>
-      <li>お腹が空いていなくても、夜につい食べる</li>
-      <li>甘いものをやめたいのに、毎日続いている</li>
-      <li>ダイエットは、一人だといつも途中で終わる</li>
+      <li>夜に、つい食べてしまう</li>
+      <li>甘いものが、毎日やめられない</li>
+      <li>ダイエットは、一人だと続かない</li>
       <li>ひとつでも当てはまったら、一度、食べることをお休みしてみませんか？</li>
     </ul>
-    <p class="small" style="margin-top:14px">体の状態によっては参加できません。<a href="#health">参加できない方を確かめる</a></p>
   </div>
 </div></section>
 
-<section class="band field" id="why" data-say="「食べないのって、体に悪くない？」と思いますよね。まず、理由からお話しします。" data-t="目的"><div class="wrap">
+<section class="band pic" id="effect" data-t="効果"><div class="wrap split">
+  <img src="img/dress.jpg" alt="春のワンピースで窓辺を歩く女性" style="object-position:50% 12%">
+  <div>
+    <h2>胃腸を休ませると、期待できること</h2>
+    <div class="gain"><ul>
+      <li><b>胃腸の負担が軽くなる</b><span>毎日続く消化の仕事を、数日だけ減らします。</span></li>
+      <li><b>蓄えた脂肪がエネルギーに使われる</b><span>減る体重には水分も含まれ、一部は戻ります。</span></li>
+      <li><b>食べるものを選べるようになる</b><span>間食や食べすぎのクセに気づけます。</span></li>
+    </ul></div>
+    <a class="go" href="#g-why">なぜ食べない時間をつくるのか</a>
+    <p class="small">感じ方には個人差があり、結果をお約束するものではありません。</p>
+  </div>
+</div></section>
+
+<section class="band" id="record" data-t="実績"><div class="wrap">
+  <h2>実際に、数字も変わりました</h2>
+  <div class="who">
+    <div><h3>かける<small>代表・2回</small></h3>
+      <div class="total"><p>体重<b>−7.6<small>kg</small></b><span>73.0 → 65.4kg</span></p><p>体脂肪率<b>−8.1<small>ポイント</small></b><span>20.0 → 11.9%</span></p></div>
+      <p class="small">4月19日から9月13日まで</p></div>
+    <div><h3>栞<small>美yond・1回</small></h3>
+      <div class="total"><p>体重<b>−2.1<small>kg</small></b><span>59.5 → 57.4kg</span></p><p>体脂肪率<b>−3.3<small>ポイント</small></b><span>26.9 → 23.6%</span></p></div>
+      <p class="small">10月21日から27日まで</p></div>
+  </div>
+  <a class="go" href="#g-data">グラフと測定日を見る</a>
+  <p class="small">2026年の個人の記録です。かけるの数字は、ファスティングをしていない期間の変化も含みます。減った体重には水分も含まれます。結果には個人差があり、お約束するものではありません。</p>
+</div></section>
+
+<section class="band soft" id="voice" data-t="感想" data-say="つらくなかったのか、気になりますよね。"><div class="wrap">
+  <h2>やってみた人の実際の声</h2>
+  <ul class="quotes">
+    <li><p>断食2日目くらいから、無双状態に入ります</p><span>かける</span></li>
+    <li><p>夜ご飯抜きダイエットを続けるより、ずっと楽でした</p><span>栞</span></li>
+    <li><p>身体が軽くて調子がよくなるので、癖になります笑</p><span>かける</span></li>
+    <li><p>我慢ではなく、ゲームをしている感覚で挑めます</p><span>栞</span></li>
+  </ul>
+  <a class="go" href="#g-voice">感想をぜんぶ読む</a>
+  <p class="small">個人の感想です。感じ方には個人差があります。</p>
+</div></section>
+
+<section class="band pic" id="flow" data-t="7日間"><div class="wrap split">
+  <img src="img/table.jpg" alt="薄めたドリンク、煮大根、梅干し、白湯" style="object-position:50% 78%">
+  <div>
+    <h2>断食するのは、真ん中の3日間だけ</h2>
+    <ol class="days">
+      <li><b>1〜2日目</b><div><h3>準備</h3><p>朝と昼だけ、軽めに食べます。</p></div></li>
+      <li class="on"><b>3〜5日目</b><div><h3>断食</h3><p>酵素ドリンクと水で過ごします。</p></div></li>
+      <li><b>6〜7日目</b><div><h3>回復</h3><p>煮大根から、食事に戻します。</p></div></li>
+    </ol>
+    <p class="small">酵素ドリンク1本と、7日間のLINEサポートつきです。</p>
+    <a class="go" href="#g-days">くわしい過ごし方</a><a class="go" href="#g-ok">できること・できないこと</a>
+  </div>
+</div></section>
+
+<section class="band field" id="price" data-t="料金" data-say="お一人でも参加できます。お友達と一緒だと、2人ともお得です。"><div class="wrap">
+  <h2>お友達と参加すると、2人とも2,000円引き</h2>
+  <p style="margin-bottom:22px">誘われた方は、いつでも17,800円。誘った方は、3人誘うと最安の15,000円になります。</p>
+  <div class="calc">
+    <div>
+      <fieldset><legend>誘うお友達の人数</legend><div class="seg" id="seg"></div></fieldset>
+      <p class="now" aria-live="polite">あなたの参加費<output id="fee"></output><span id="off"></span></p>
+    </div>
+    <ul class="bars" id="bars"></ul>
+  </div>
+  <p class="small">価格は税込です。誘った方の割引は、1人目が2,000円、2人目と3人目が1,400円ずつです。4人以上誘っても15,000円です。</p>
+</div></section>
+
+<section class="band soft" id="join" data-t="申込" data-say="わからないことは、何でも聞いてくださいね。"><div class="wrap">
+  <h2>LINEで「参加したい」と送ってください</h2>
+  <p style="font-size:15px">体調と日程を、一緒に確かめて始めます。</p>
+  <table class="vs when" style="margin:14px 0 18px">
+    <thead><tr><th scope="col"></th><th scope="col">1月の回</th><th scope="col">2月の回</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">開催</th><td><span>1月19日(火)〜</span><span>25日(月)</span></td><td><span>2月16日(火)〜</span><span>22日(月)</span></td></tr>
+      <tr><th scope="row">申込の締切</th><td>1月12日(火)</td><td>2月9日(火)</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><h3>参加できない方</h3><p>妊娠中・授乳中、18歳未満、糖尿病の治療中、摂食障害の経験がある方、やせ気味（BMI 18.5未満）の方。持病やお薬のある方は、先に医師へ相談してください。</p></div>
+  <a class="go" href="#g-health">体の確認と、中止の目安</a><a class="go" href="#g-faq">よくある質問</a>
+  <p class="small">LINE ID：@303azarf（美yond 腸活ファスティング）<br>病気の治療や予防を目的とするものではありません。酵素ドリンクは食品です。</p>
+</div></section>
+</main>
+
+<main id="guide-view" hidden>
+<div class="wrap">
+  <h1>くわしいご案内</h1>
+  <p class="lead">気になるところを押すと、開きます。</p>
+<details class="g" name="g" id="g-why"><summary><b>なぜ食べない時間をつくるのか</b><span>目的、体の中のこと、終わったあと</span></summary>
+<div class="part" id="why">
   <h2>なぜ、わざわざ食べない時間をつくるのか</h2>
   <p style="max-width:42em">朝、昼、間食、夜。食べるたびに、胃腸は消化のために働いています。夕食が遅い日や間食の多い日が続くと、休める時間は短くなります。だから期間を決めて食事を休み、胃腸を休ませます。</p>
   <ul class="rest">
@@ -242,9 +366,7 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
     <li><h3>食べ方のクセに気づく</h3><p>なんとなくの間食、遅い夕食、食べすぎ。一度止まると見えてきます。</p></li>
     <li><h3>食べるものを選べるようになる</h3><p>終わったあとに何を食べるか。この「食選力」を、体重の数字より大切にしています。</p></li>
   </ol>
-</div></section>
-
-<section class="band" id="effect" data-say="体の中で何が起きるのか、順番に見ていきましょう。" data-t="効果"><div class="wrap">
+</div><div class="part" id="effect-more">
   <h2>体の中で、期待できること</h2>
   <p class="lead">食事を休むと、体の中ではこんなことが起きます。感じ方には個人差があります。</p>
   <div class="gain">
@@ -255,11 +377,7 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
     </ul>
   </div>
   <p class="small" style="margin-top:14px">病気の治療や予防を目的とするものではなく、体重や体調の変化をお約束するものでもありません。</p>
-</div></section>
-
-<section class="band pic" id="merit"><div class="wrap split">
-  <img src="img/dress.jpg" alt="春のワンピースで窓辺を歩く女性" style="object-position:50% 12%">
-  <div>
+</div><div class="part" id="merit">
   <h2>終わったあとの暮らしに残ること</h2>
   <p class="lead">7日間で終わりではなく、その後の食べ方に残るものがあります。</p>
   <div class="gain">
@@ -269,10 +387,10 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
       <li><b>仲間がいるので、続けやすい</b><span>一人だと迷うところも、LINEで聞きながら進められます。</span></li>
     </ul>
   </div>
-  </div>
-</div></section>
-
-<section class="band" id="record" data-t="実績" data-say="代表のかけるが、2回やってみた記録です。数字をそのままお見せします。"><div class="wrap">
+</div>
+</details>
+<details class="g" name="g" id="g-data"><summary><b>体重と体脂肪率の記録</b><span>測定日とグラフ</span></summary>
+<div class="part" id="data">
   <h2>かけるの記録、4月から9月まで</h2>
   <div class="rec">
     <div>
@@ -287,9 +405,7 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
       <p class="small">2026年、かける個人の記録です。ファスティングをしていない期間の変化も含みます。減った体重には水分も含まれます。結果には個人差があり、同じ変化をお約束するものではありません。</p>
     </div>
   </div>
-</div></section>
-
-<section class="band field" id="record-shiori" data-t="実績"><div class="wrap">
+</div><div class="part" id="record-shiori">
   <h2>栞の記録、10月の1週間</h2>
   <p style="margin-bottom:22px">かけるの妹で、美yondの栞が1回行ったときの、前と後の数字です。</p>
   <div class="rec">
@@ -300,8 +416,10 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
       <p class="small">2026年、栞個人の記録です。体脂肪率と筋肉量は、体の水分量や測る時間でも変わります。減った体重には水分も含まれます。結果には個人差があり、同じ変化をお約束するものではありません。</p>
     </div>
   </div>
-</div></section>
-<section class="band soft" id="voice" data-t="感想" data-say="つらくなかったのか、気になりますよね。実際の声をどうぞ。"><div class="wrap">
+</div>
+</details>
+<details class="g" name="g" id="g-voice"><summary><b>やってみた人の声をぜんぶ読む</b><span>かけるの感想、栞の感想</span></summary>
+<div class="part" id="voice-kakeru">
   <h2>やってみた人の実際の声</h2>
   <div class="gain"><h3>かける（代表・2回）</h3><ul>
     <li><b>断食2日目くらいから、無双状態に入ります</b><span>いくらでも続けられそうな気分になります。</span></li>
@@ -310,8 +428,7 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
     <li><b>癖になります笑</b><span>身体が軽くて、調子がよくなるので。</span></li>
   </ul></div>
   <p class="small" style="margin-top:14px">個人の感想です。感じ方には個人差があります。調子が良くても、断食は3日で終えます。</p>
-</div></section>
-<section class="band" id="voice-shiori" data-t="感想"><div class="wrap">
+</div><div class="part" id="voice-shiori">
   <h2>我慢ではなく、ゲームをしている感覚</h2>
   <div class="gain"><h3>栞（美yond・1回）</h3><ul>
     <li><b>思っていたより、空腹の辛さがとても少なかった</b><span>夜ご飯抜きダイエットを続けるよりも、ずっと楽でした。</span></li>
@@ -320,8 +437,7 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
     <li><b>毎日数字が変わるのが、楽しかった</b><span>変化が見えるので、モチベーションを保ちやすかったです。</span></li>
   </ul></div>
   <p class="small" style="margin-top:14px">個人の感想です。感じ方には個人差があります。ふらつきなどが出たときは、<a href="#health">すぐに中止してください</a>。</p>
-</div></section>
-<section class="band field" id="recommend" data-t="感想"><div class="wrap">
+</div><div class="part" id="recommend">
   <h2>食べないダイエットで、挫折したことがある方へ</h2>
   <div class="gain"><h3>栞から</h3><ul>
     <li><b>私も、挫折した経験があります</b><span>夜ご飯抜きも、サラダに置き換えるダイエットも、どれも続きませんでした。</span></li>
@@ -330,11 +446,10 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
   </ul></div>
   <p style="margin-top:18px">「〇〇だけダイエット」や夜ご飯抜きを頑張って、うまくいかなかった方に、ぜひ挑戦してみてほしいです。</p>
   <p class="small" style="margin-top:10px">個人の感想です。感じ方や結果には個人差があります。</p>
-</div></section>
-
-<section class="band pic" id="what" data-t="内容"><div class="wrap split">
-  <img src="img/table.jpg" alt="薄めたドリンク、煮大根、梅干し、白湯">
-  <div>
+</div>
+</details>
+<details class="g" name="g" id="g-what"><summary><b>参加費に含まれるもの</b><span>自分で用意するもの</span></summary>
+<div class="part" id="what">
     <h2>何も口にしない我慢大会ではありません</h2>
     <p>断食の3日間は、酵素ドリンクと水で水分と糖分を補いながら過ごします。食事を少しずつ軽くして、休ませて、やさしいものから戻す。ここまでで1回です。</p>
     <h3 style="margin-top:20px">参加費に含まれるもの</h3>
@@ -349,10 +464,10 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
       <li>豆腐や納豆など、体にやさしい食材</li>
       <li>ドリンクを持ち歩く水筒（保冷・保温できるもの）</li>
     </ul>
-  </div>
-</div></section>
-
-<section class="band" id="prep" data-say="最初の2日は、まだ断食しません。豆腐と納豆から始めます。" data-t="7日間"><div class="wrap">
+</div>
+</details>
+<details class="g" name="g" id="g-days"><summary><b>7日間のくわしい過ごし方</b><span>時間、食事の例、ドリンクの作り方</span></summary>
+<div class="part" id="prep">
   <article class="phase">
     <div><p class="day">1〜2日目</p><h2>準備期間</h2><p>体を断食に慣らす2日間です。食べるのは朝と昼だけ、腹八分目でやめます。食事は8時間の中で済ませ、残りの16時間はお腹を休ませます。時刻は目安です。</p></div>
     <div>
@@ -364,9 +479,7 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
       <p class="menu"><b>食事の例</b><br>豆腐と納豆／温かいうどんと納豆／ごはんと具だくさんの味噌汁</p>
     </div>
   </article>
-</div></section>
-
-<section class="band fast" id="fast" data-say="ここからの3日間は、ドリンクを少しずつ飲んで過ごします。"><div class="wrap">
+</div><div class="part fast" id="fast">
   <article class="phase">
     <div><p class="day">3〜5日目</p><h2>断食期間</h2><p>固形の食事はお休みです。薄めた酵素ドリンクを、1日かけて少しずつ飲みます。</p></div>
     <div>
@@ -379,9 +492,7 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
       <p class="menu"><b>1日分の作り方</b><br>断食人間 200ml ＋ 水 700ml<br>お湯で割っても、レモンを搾っても大丈夫です。薄めたあとも発酵が進むので、保冷・保温できる水筒に入れて持ち歩き、その日のうちに飲み切ります。</p>
     </div>
   </article>
-</div></section>
-
-<section class="band" id="recover" data-say="終わった直後こそ大事です。いきなりラーメンは、なしですよ。"><div class="wrap">
+</div><div class="part" id="recover">
   <article class="phase">
     <div><p class="day">6〜7日目</p><h2>回復期間</h2><p>休ませた胃腸を、やさしい食事で起こします。ここで急に戻さないことが一番大切です。</p></div>
     <div>
@@ -393,18 +504,20 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
       <p class="menu"><b>食事の例</b><br>煮大根と白湯／具の少ない味噌汁／おかゆと梅干し／湯豆腐<br><b>8日目からも数日は</b>、揚げ物と食べすぎを避けて、少しずつ普段の食事に戻します。</p>
     </div>
   </article>
-</div></section>
-
-<section class="band" id="food" data-say="何を食べるか迷ったら、この8文字を思い出してください。" data-t="食事"><div class="wrap">
+</div>
+</details>
+<details class="g" name="g" id="g-food"><summary><b>食事の選び方</b><span>合言葉は「まごはやさしいわ」</span></summary>
+<div class="part" id="food">
   <div class="mago">
     <h2>食事は「まごはやさしいわ」を意識します</h2>
     <p>準備の2日間と、8日目からの食事選びの合言葉です。1食で全部そろえなくても、1日の中で少しずつ取り入れれば大丈夫です。</p>
     <ul id="mago"></ul>
     <p class="small">回復の2日間は、豆腐、味噌、やわらかく煮た野菜や芋を中心に。ごま、魚、きのこ、海藻は、消化に負担がかかりやすいので8日目から少しずつ戻します。</p>
   </div>
-</div></section>
-
-<section class="band soft" id="ok" data-say="仕事や家事は続けられます。お休みするものを、先に確認しましょう。" data-t="できること"><div class="wrap">
+</div>
+</details>
+<details class="g" name="g" id="g-ok"><summary><b>できること・できないこと</b><span>仕事、運動、お風呂、飲み物</span></summary>
+<div class="part" id="ok">
   <h2>期間中に、できること・できないこと</h2>
   <p class="lead">断食の3日間は固形物を食べません。お酒、肉、揚げ物、乳製品は、7日間ともお休みです。</p>
   <table>
@@ -412,9 +525,10 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
     <tbody id="rules"></tbody>
   </table>
   <p class="small" style="margin-top:14px">断食期間は車の長い運転や高い所での作業を避け、ふらつきを感じたら運転しないでください。</p>
-</div></section>
-
-<section class="band" id="dining" data-say="もう予定が入っていますか？行ける日と、行けない日があります。" data-t="会食"><div class="wrap">
+</div>
+</details>
+<details class="g" name="g" id="g-dining"><summary><b>会食や友達との食事</b><span>行ける日と、行けない日</span></summary>
+<div class="part" id="dining">
   <h2>会食や友達との食事は、どこまでできますか？</h2>
   <p class="lead">夜の会食は、7日間ともお休みです。昼なら参加できる日もあります。予定を動かせないときは、先に日程をご相談ください。</p>
   <ul class="meals">
@@ -424,9 +538,10 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
     <li><p class="day">8日目から</p><h3>軽い食事から再開できます</h3><p>数日は和食を中心に、量を控えめに。お酒が入る会食は、7日間が終わって1週間たってからにしてください。</p></li>
   </ul>
   <p class="tell"><b>誘われたときは、こう伝えると角が立ちません</b><br>「今週はファスティングに取り組んでいるので、来週以降にご一緒させてください」</p>
-</div></section>
-
-<section class="band" id="habits" data-say="お酒やコーヒーが好きな方は、ここを先に見てくださいね。" data-t="お酒など"><div class="wrap">
+</div>
+</details>
+<details class="g" name="g" id="g-habits"><summary><b>お酒、カフェイン、たばこ</b><span>やめる時期と、戻す時期</span></summary>
+<div class="part" id="habits">
   <h2>お酒、カフェイン、たばこの決まり</h2>
   <div class="three">
     <div><h3>お酒は、7日間飲みません</h3>
@@ -438,9 +553,10 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
   </div>
   <p class="small" style="margin-top:20px">飲み物は、水、白湯、麦茶やルイボスティーなどのノンカフェインのお茶にします。<b>炭酸水は、空腹の胃に負担がかかりやすいので飲みません。</b>うっかり飲んだり食べたりしたときも、隠さずLINEで教えてください。続け方を一緒に決めます。</p>
   <a class="more" id="more" href="#strict"><b>もっと徹底して取り組みたい方へ</b><span>食材、生活、前後の日数まで厳しくする条件を見る</span></a>
-</div></section>
-
-<section class="band" id="health" data-say="大事なお話です。当てはまる方は、無理をしないでください。" data-t="体の確認"><div class="wrap">
+</div>
+</details>
+<details class="g" name="g" id="g-health"><summary><b>参加できない方と、中止の目安</b><span>始める前に必ず読んでください</span></summary>
+<div class="part" id="health">
   <h2>始める前に、体のことを確かめてください</h2>
   <p class="lead">ファスティングは、誰にでも向くものではありません。</p>
   <div class="cols">
@@ -454,32 +570,10 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
     <h3>こんなときは、すぐ中止します</h3>
     <p>めまい、冷や汗、手の震え、動悸、強い頭痛、吐き気、強いだるさ。我慢せず断食をやめて、ジュースなどで糖分を取り、休んでください。よくならないときは医療機関へ。意識がぼんやりする、呼びかけへの反応がおかしいときは、周りの方が119番に連絡してください。</p>
   </div>
-</div></section>
-
-<section class="band field" id="price" data-say="お一人でも参加できます。お友達と一緒だと、2人ともお得です。" data-t="料金"><div class="wrap">
-  <h2>お友達と参加すると、2人とも2,000円引き</h2>
-  <p style="margin-bottom:28px">誘われた方は、いつでも17,800円。誘った方は人数が増えるほど下がり、3人誘うと最安の15,000円になります。</p>
-  <div class="calc">
-    <div>
-      <fieldset><legend>誘うお友達の人数</legend><div class="seg" id="seg"></div></fieldset>
-      <p class="now" aria-live="polite">あなたの参加費<output id="fee"></output><span id="off"></span></p>
-    </div>
-    <ul class="bars" id="bars"></ul>
-  </div>
-  <p class="small">価格は税込です。誘った方の割引は、1人目が2,000円、2人目と3人目が1,400円ずつです。4人以上誘っても15,000円です。</p>
-</div></section>
-
-<section class="band faq" id="faq" data-say="初めての方によく聞かれることを、まとめました。" data-t="質問"><div class="wrap">
-  <h2>初めての方からの質問</h2>
-  <details open><summary>お腹が空いて、つらくなりませんか？</summary><p>感じ方には個人差があります。代表のかけるの場合、一番お腹が空いたのは断食中ではなく、その前の準備食の期間でした。つらいときは水を飲み、塩をひと舐めして、LINEで声をかけてください。</p></details>
-  <details><summary>仕事をしながらでもできますか？</summary><p>デスクワークや普段の家事なら、続けながら参加できます。体を使うお仕事の方や、長く運転する方は、断食の3日間がお休みに重なる日程を選んでください。</p></details>
-  <details><summary>途中で食べてしまったら？</summary><p>そこで終わりではありません。何をどのくらい食べたかをLINEで教えてください。その後の進め方をご案内します。</p></details>
-  <details><summary>体重はどのくらい減りますか？</summary><p>個人差が大きく、結果のお約束はしていません。参考として、<a href="#record">かけるの2回の記録</a>と<a href="#record-shiori">栞の1回の記録</a>を載せています。体重の数字よりも、終わったあとに食べるものを自分で選べるようになることを大切にしています。</p></details>
-</div></section>
-
-<section class="band soft" id="join" data-say="ここまで見てくださって、ありがとうございます。一緒に始めませんか？" data-t="申込"><div class="wrap">
-  <h2>参加までの流れ</h2>
-  <p class="lead">2027年1月19日(火)〜25日(月)と、2月16日(火)〜22日(月)の2回開催します。ご都合のよい回を選んでください。</p>
+</div>
+</details>
+<details class="g" name="g" id="g-dates"><summary><b>日程と、参加までの流れ</b><span>締切、準備、断食、回復の日</span></summary>
+<div class="part" id="dates">
   <table class="vs when">
     <thead><tr><th scope="col"></th><th scope="col">1月の回</th><th scope="col">2月の回</th></tr></thead>
     <tbody>
@@ -490,15 +584,24 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
       <tr><th scope="row">回復</th><td><span>24日(日)・</span><span>25日(月)</span></td><td><span>21日(日)・</span><span>22日(月)</span></td></tr>
     </tbody>
   </table>
-  <p class="small" style="margin:12px 0 44px">回復の1日目は日曜です。お手洗いが近くなるので、朝は家で過ごしてください。</p>
+  <p class="small" style="margin:12px 0 28px">回復の1日目は日曜です。お手洗いが近くなるので、朝は家で過ごしてください。</p>
   <ol class="steps">
     <li><h3>LINEで「参加したい」と送る</h3><p>1月と2月のどちらの回がよいかを書いてください。お友達と参加する方は、お友達のお名前も教えてください。</p></li>
     <li><h3>体調と日程を確かめる</h3><p>持病やお薬、お仕事のことをうかがい、参加できるかを一緒に確認します。</p></li>
     <li><h3>ドリンクを受け取って始める</h3><p>食材をそろえて、1日目の準備食から一緒にスタートします。</p></li>
   </ol>
-  <div class="end" style="margin-top:40px"><a class="btn" href="https://line.me/R/ti/p/@303azarf">LINEで参加を相談する</a><p class="small" style="margin:12px 0 0">LINE ID：@303azarf（美yond 腸活ファスティング）</p></div>
-  <footer>美yond（二子玉川）<br>ファスティングは、病気の治療や予防を目的とするものではありません。酵素ドリンクは食品です。感じ方や結果には個人差があります。</footer>
-</div></section>
+</div>
+</details>
+<details class="g" name="g" id="g-faq"><summary><b>よくある質問</b><span>空腹、仕事、途中で食べたとき</span></summary>
+<div class="part faq" id="faq">
+  <h2>初めての方からの質問</h2>
+  <details open><summary>お腹が空いて、つらくなりませんか？</summary><p>感じ方には個人差があります。代表のかけるの場合、一番お腹が空いたのは断食中ではなく、その前の準備食の期間でした。つらいときは水を飲み、塩をひと舐めして、LINEで声をかけてください。</p></details>
+  <details><summary>仕事をしながらでもできますか？</summary><p>デスクワークや普段の家事なら、続けながら参加できます。体を使うお仕事の方や、長く運転する方は、断食の3日間がお休みに重なる日程を選んでください。</p></details>
+  <details><summary>途中で食べてしまったら？</summary><p>そこで終わりではありません。何をどのくらい食べたかをLINEで教えてください。その後の進め方をご案内します。</p></details>
+  <details><summary>体重はどのくらい減りますか？</summary><p>個人差が大きく、結果のお約束はしていません。参考として、<a href="#data">かけるの2回の記録</a>と<a href="#record-shiori">栞の1回の記録</a>を載せています。体重の数字よりも、終わったあとに食べるものを自分で選べるようになることを大切にしています。</p></details>
+</div>
+</details>
+</div>
 </main>
 
 <main id="strict-view" hidden>
@@ -550,7 +653,7 @@ th,td{padding:9px 4px;font-size:13.5px}td b{font-size:18px}
 </div></section>
 </main>
 
-<div class="foot" id="foot"><button id="prev" type="button">‹ 前へ</button><a class="btn" href="#join">参加する</a><button id="next" type="button">次へ ›</button><span id="more-below" class="off" aria-hidden="true">下に続きます ↓</span></div>
+<div class="foot" id="foot"><button id="prev" type="button">‹ 前へ</button><a class="btn" id="cta" href="#join">参加する</a><button id="next" type="button">次へ ›</button><span id="more-below" class="off" aria-hidden="true">下に続きます ↓</span></div>
 
 <script>
 {
@@ -606,9 +709,13 @@ $('tabs').innerHTML=names7.map(t=>`<button type="button">${t}</button>`).join(''
 const tabs=[...$('tabs').children];
 let idx=-1;
 const below=()=>{const e=S[idx];$('more-below').classList.toggle('off',!e||e.scrollHeight-e.clientHeight-e.scrollTop<72);};
+let page=''; // ''=めくる画面 / guide / strict
+const bar=()=>{const last=!page&&idx===N-1;
+ $('prev').textContent=page?'‹ もどる':'‹ 前へ';$('prev').disabled=!page&&!idx;$('next').disabled=!!page||last;
+ $('cta').textContent=last?'LINEで送る':'参加する';$('cta').href=last?'https://line.me/R/ti/p/@303azarf':'#join';};
 const setIdx=i=>{if(i===idx)return;idx=i;
  $('count').textContent=`${i+1} / ${N}`;$('prog').style.width=(i+1)/N*100+'%';
- $('prev').disabled=!i;$('next').disabled=i===N-1;
+ bar();
  tabs.forEach((b,k)=>{const on=names7[k]===T[i];b.toggleAttribute('aria-current',on);
   if(on)$('tabs').scrollTo({left:b.offsetLeft-($('tabs').clientWidth-b.offsetWidth)/2,behavior:'smooth'});});
  below();
@@ -616,22 +723,23 @@ const setIdx=i=>{if(i===idx)return;idx=i;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const go=(i,smooth=true)=>{i=Math.max(0,Math.min(N-1,i));if(i!==idx)S[i].scrollTop=0;
  deck.scrollTo({left:i*deck.clientWidth,behavior:smooth&&!calm.matches?'smooth':'instant'});};
-deck.addEventListener('scroll',()=>{if(deck.clientWidth)setIdx(Math.round(deck.scrollLeft/deck.clientWidth));},{passive:true});
+deck.addEventListener('scroll',()=>{if(!page&&deck.clientWidth)setIdx(Math.round(deck.scrollLeft/deck.clientWidth));},{passive:true});
 S.forEach(e=>e.addEventListener('scroll',below,{passive:true}));
 let width=innerWidth;
-addEventListener('resize',()=>{if(innerWidth!==width){width=innerWidth;go(idx,false);}below();});
+addEventListener('resize',()=>{if(page)return;if(innerWidth!==width){width=innerWidth;go(idx,false);}below();});
 tabs.forEach((b,k)=>b.addEventListener('click',()=>go(T.indexOf(names7[k]))));
-$('prev').addEventListener('click',()=>go(idx-1));$('next').addEventListener('click',()=>go(idx+1));
+$('prev').addEventListener('click',()=>{if(page)location.hash=page==='strict'?'more':S[Math.max(idx,0)].id;else go(idx-1);});$('next').addEventListener('click',()=>go(idx+1));
 addEventListener('keydown',e=>{if(deck.hidden||e.target.closest('input'))return;
  if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);});
-const view=()=>{const h=location.hash.slice(1),x=h==='strict';
- $('strict-view').hidden=!x;deck.hidden=x;$('foot').hidden=x;$('tabs').hidden=x;$('count').hidden=x;
- $('tabs').style.display=x?'none':'';
- if(x){$('strict-view').scrollTop=0;return;}
- const el=h&&$(h),i=el?S.findIndex(e=>e.contains(el)):0;
- go(Math.max(i,0),false);setIdx(Math.max(i,0));
- if(el&&i>=0&&el!==S[i])S[i].scrollTop=el.offsetTop-S[i].clientHeight/2;
- below();};
+const view=()=>{const h=location.hash.slice(1),el=h&&$(h),G=$('guide-view');
+ page=h==='strict'?'strict':el&&G.contains(el)?'guide':'';
+ $('strict-view').hidden=page!=='strict';G.hidden=page!=='guide';deck.hidden=!!page;
+ for(const i of ['count','to-guide'])$(i).hidden=!!page;$('tabs').style.display=page?'none':'';
+ if(page){$('more-below').classList.add('off');if(idx<0)idx=0;bar();
+  if(page==='strict'){$('strict-view').scrollTop=0;return;}
+  const d=el.closest('.g');if(d){d.open=true;(d===el?d:el).scrollIntoView({block:'start'});}else G.scrollTop=0;return;}
+ const i=el?S.findIndex(e=>e.contains(el)):0;
+ go(Math.max(i,0),false);setIdx(Math.max(i,0));bar();below();};
 addEventListener('hashchange',view);view();document.fonts?.ready.then(below);
 
 const FEES=[19800,17800,16400,15000],FULL=FEES[0],FRIEND=17800,yen=n=>n.toLocaleString('ja-JP');
